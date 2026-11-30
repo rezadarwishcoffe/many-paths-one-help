@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Donation addresses and amount parsing live in src/lib/donation.ts, covered by src/test/donation.test.ts — single source so addresses can't drift.
+- QR codes are generated client-side with qrcode.react (SVG, SSR-safe) — no external QR service.
+- No third-party analytics or cookies on the page — privacy promise stated in the page copy.
