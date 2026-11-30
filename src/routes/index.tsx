@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import streetPhoto from "../assets/noudeh_tous_street_meal.jpg.asset.json";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NETWORKS, SUGGESTED_AMOUNTS, parseAmount, type NetworkId } from "../lib/donation";
 
 export const Route = createFileRoute("/")({
@@ -53,6 +54,8 @@ const T = {
     help: "Questions about this personal request? Message us on Instagram:",
     privacyTitle: "Privacy",
     privacy: "This page uses no cookies, no advertising trackers and no third-party analytics scripts. Your wallet and transaction details are never collected here.",
+    photoAlt: "A woman in a patterned headscarf, seated among stones and rubble outdoors, receives a takeaway food container from a person in a dark suit.",
+    photoCaption: "From the Streets, With Hope",
     discTitle: "Disclaimer",
     disc: "This is a personal request for support to Reza, not a charity or community-aid program. Contributions are voluntary. No charity registration, tax deductibility or endorsements are claimed. Cryptocurrency transfers are irreversible; please contribute only what you can afford.",
   },
@@ -89,6 +92,8 @@ const T = {
     help: "سوالی درباره این درخواست شخصی دارید؟ در اینستاگرام به ما پیام دهید:",
     privacyTitle: "حریم خصوصی",
     privacy: "این صفحه از کوکی، ردیاب تبلیغاتی یا اسکریپت تحلیلی شخص ثالث استفاده نمی‌کند. اطلاعات کیف پول و تراکنش شما اینجا جمع‌آوری نمی‌شود.",
+    photoAlt: "زنی با روسری طرح‌دار که در فضای باز میان سنگ و نخاله نشسته، یک ظرف غذا از فردی با کت‌وشلوار تیره می‌گیرد.",
+    photoCaption: "From the Streets, With Hope — از خیابان‌ها، با امید",
     discTitle: "سلب مسئولیت",
     disc: "این یک درخواست شخصی برای حمایت از رضاست، نه یک خیریه یا برنامه کمک‌رسانی اجتماعی. کمک‌ها داوطلبانه‌اند. هیچ ادعایی درباره ثبت خیریه، معافیت مالیاتی یا تأیید نهادها مطرح نمی‌شود. انتقال رمزارز برگشت‌ناپذیر است؛ فقط به اندازه توان خود کمک کنید.",
   },
@@ -137,6 +142,18 @@ function Index() {
           <h1 className="font-display text-4xl leading-tight sm:text-5xl">{t.title}</h1>
           <p className="mt-4 text-muted-foreground">{t.intro}</p>
         </section>
+
+        <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <img
+            src={streetPhoto.url}
+            alt={t.photoAlt}
+            width={865}
+            height={1536}
+            decoding="async"
+            className="aspect-[4/5] w-full object-cover object-[50%_40%] sm:aspect-[3/2]"
+          />
+          <figcaption className="px-4 py-3 text-sm font-medium text-muted-foreground">{t.photoCaption}</figcaption>
+        </figure>
 
         <section className="space-y-6 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
           <fieldset>
