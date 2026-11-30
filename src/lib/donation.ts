@@ -5,7 +5,7 @@ export const NETWORKS: Record<NetworkId, { label: string; chain: string; fee: st
   bep20: { label: "BEP20", chain: "BNB Smart Chain", fee: "BNB", address: "0x60dBeD7257Ae5848A33e548075A8D5269724aEf5" },
 };
 
-export const SUGGESTED_AMOUNTS = [5, 10, 20, 100] as const;
+export const SUGGESTED_AMOUNTS = [5, 10, 20, 50, 100] as const;
 
 /** Only published contact channel for this initiative. */
 export const INSTAGRAM_URL = "https://www.instagram.com/from.the.streets.with.hope/";

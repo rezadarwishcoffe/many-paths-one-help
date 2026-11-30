@@ -154,13 +154,13 @@ function Index() {
           <fieldset>
             <legend className="mb-1 font-semibold">{t.step2}</legend>
             <p className="mb-3 text-sm text-muted-foreground">{t.suggestedNote}</p>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {SUGGESTED_AMOUNTS.map((a) => (
                 <button
                   key={a}
                   aria-pressed={!custom && preset === a}
                   onClick={() => { setPreset(a); setCustom(""); }}
-                  className={chip(!custom && preset === a)}
+                  className={`${chip(!custom && preset === a)} last:col-span-2 sm:last:col-span-1`}
                 >
                   {a}
                 </button>

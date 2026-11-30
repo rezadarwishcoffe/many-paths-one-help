@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NETWORKS, parseAmount } from "../lib/donation";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NETWORKS, SUGGESTED_AMOUNTS, parseAmount } from "../lib/donation";
 
 describe("donation rules", () => {
   it("uses the exact recipient addresses", () => {
@@ -9,6 +9,9 @@ describe("donation rules", () => {
   it("publishes the Instagram account as the contact channel", () => {
     expect(INSTAGRAM_URL).toBe("https://www.instagram.com/from.the.streets.with.hope/");
     expect(INSTAGRAM_HANDLE).toBe("@from.the.streets.with.hope");
+  });
+  it("offers 5, 10, 20, 50 and 100 as suggested amounts", () => {
+    expect([...SUGGESTED_AMOUNTS]).toEqual([5, 10, 20, 50, 100]);
   });
   it("accepts custom amounts above suggestions (no cap)", () => {
     expect(parseAmount("250")).toBe(250);
