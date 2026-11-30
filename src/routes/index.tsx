@@ -1,15 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { NETWORKS, SUGGESTED_AMOUNTS, parseAmount, type NetworkId } from "../lib/donation";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NETWORKS, SUGGESTED_AMOUNTS, parseAmount, type NetworkId } from "../lib/donation";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Donate USDT — Community Aid Initiative" },
-      { name: "description", content: "Support community aid with USDT on TRC20 (TRON) or BEP20 (BNB Smart Chain). Clear instructions, no wallet connection." },
+      { name: "description", content: "Support community food assistance and winter essentials — meals, blankets and warm clothing — for people facing hardship in Mashhad. Send USDT on TRC20 (TRON) or BEP20 (BNB Smart Chain). No wallet connection." },
       { property: "og:title", content: "Donate USDT — Community Aid Initiative" },
-      { property: "og:description", content: "Support community aid with USDT on TRC20 or BEP20." },
+      { property: "og:description", content: "Community food assistance and winter essentials in Mashhad. Donate USDT on TRC20 or BEP20." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -24,7 +24,7 @@ const T = {
     toggle: "فارسی",
     eyebrow: "Community aid initiative",
     title: "Support community aid with USDT",
-    intro: "Donations go to community aid. This page only shows where to send USDT — it never connects to your wallet or sends anything for you.",
+    intro: "Donations go to community aid: food assistance and winter essentials — meals, blankets and warm clothing — for people facing hardship in Mashhad. This page only shows where to send USDT — it never connects to your wallet or sends anything for you.",
     step1: "1. Choose a network",
     step2: "2. Choose an amount",
     suggestedNote: "These are suggested amounts only. You may give any amount — there is no minimum or maximum set by this page.",
@@ -50,7 +50,7 @@ const T = {
     safeTitle: "Stay safe",
     safe: "We will never ask for your seed phrase, recovery words or private keys. Anyone who asks for them is not us. This page does not request wallet connections.",
     helpTitle: "Contact & help",
-    help: "Contact details for this initiative have not been published on this page yet. If you are unsure about anything, please do not send funds until you can confirm the address through a channel you trust.",
+    help: "Questions about this initiative? Message us on Instagram:",
     privacyTitle: "Privacy",
     privacy: "This page uses no cookies, no advertising trackers and no third-party analytics scripts. Your wallet and transaction details are never collected here.",
     discTitle: "Disclaimer",
@@ -60,7 +60,7 @@ const T = {
     toggle: "English",
     eyebrow: "طرح کمک‌رسانی اجتماعی",
     title: "با USDT از کمک‌رسانی اجتماعی حمایت کنید",
-    intro: "کمک‌ها صرف کمک‌رسانی اجتماعی می‌شود. این صفحه فقط نشان می‌دهد USDT را به کجا بفرستید — هرگز به کیف پول شما وصل نمی‌شود و چیزی را به جای شما ارسال نمی‌کند.",
+    intro: "کمک‌ها صرف کمک‌رسانی اجتماعی می‌شود: کمک غذایی و ضروریات زمستانی — وعده غذایی، پتو و لباس گرم — برای کسانی که در مشهد با سختی روبه‌رو هستند. این صفحه فقط نشان می‌دهد USDT را به کجا بفرستید — هرگز به کیف پول شما وصل نمی‌شود و چیزی را به جای شما ارسال نمی‌کند.",
     step1: "۱. شبکه را انتخاب کنید",
     step2: "۲. مبلغ را انتخاب کنید",
     suggestedNote: "این مبالغ فقط پیشنهادی هستند. می‌توانید هر مبلغی بدهید — این صفحه هیچ حداقل یا حداکثری تعیین نمی‌کند.",
@@ -86,7 +86,7 @@ const T = {
     safeTitle: "ایمن بمانید",
     safe: "ما هرگز عبارت بازیابی (Seed Phrase) یا کلید خصوصی شما را درخواست نمی‌کنیم. هر کس آن را بخواهد از طرف ما نیست. این صفحه درخواست اتصال کیف پول ندارد.",
     helpTitle: "تماس و راهنما",
-    help: "اطلاعات تماس این طرح هنوز در این صفحه منتشر نشده است. اگر درباره چیزی مطمئن نیستید، تا زمانی که آدرس را از راهی مطمئن تأیید نکرده‌اید وجهی ارسال نکنید.",
+    help: "سوالی درباره این طرح دارید؟ در اینستاگرام به ما پیام دهید:",
     privacyTitle: "حریم خصوصی",
     privacy: "این صفحه از کوکی، ردیاب تبلیغاتی یا اسکریپت تحلیلی شخص ثالث استفاده نمی‌کند. اطلاعات کیف پول و تراکنش شما اینجا جمع‌آوری نمی‌شود.",
     discTitle: "سلب مسئولیت",
@@ -222,7 +222,18 @@ function Index() {
         <div className="grid gap-6 sm:grid-cols-2">
           <section className="rounded-2xl bg-secondary p-5">
             <h2 className="font-semibold">{t.helpTitle}</h2>
-            <p className="mt-2 text-sm text-secondary-foreground">{t.help}</p>
+            <p className="mt-2 text-sm text-secondary-foreground">
+              {t.help}{" "}
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="font-medium text-primary underline underline-offset-4"
+              >
+                {INSTAGRAM_HANDLE}
+              </a>
+            </p>
           </section>
           <section className="rounded-2xl bg-secondary p-5">
             <h2 className="font-semibold">{t.privacyTitle}</h2>

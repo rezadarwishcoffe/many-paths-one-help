@@ -1,10 +1,14 @@
 import { describe, it, expect } from "vitest";
-import { NETWORKS, parseAmount } from "../lib/donation";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NETWORKS, parseAmount } from "../lib/donation";
 
 describe("donation rules", () => {
   it("uses the exact recipient addresses", () => {
     expect(NETWORKS.trc20.address).toBe("TCvveZUyX48JAohc4ETLp3Nowq25VRtncb");
     expect(NETWORKS.bep20.address).toBe("0x60dBeD7257Ae5848A33e548075A8D5269724aEf5");
+  });
+  it("publishes the Instagram account as the contact channel", () => {
+    expect(INSTAGRAM_URL).toBe("https://www.instagram.com/from.the.streets.with.hope/");
+    expect(INSTAGRAM_HANDLE).toBe("@from.the.streets.with.hope");
   });
   it("accepts custom amounts above suggestions (no cap)", () => {
     expect(parseAmount("250")).toBe(250);

@@ -7,6 +7,10 @@ export const NETWORKS: Record<NetworkId, { label: string; chain: string; fee: st
 
 export const SUGGESTED_AMOUNTS = [5, 10, 20, 100] as const;
 
+/** Only published contact channel for this initiative. */
+export const INSTAGRAM_URL = "https://www.instagram.com/from.the.streets.with.hope/";
+export const INSTAGRAM_HANDLE = "@from.the.streets.with.hope";
+
 /** Parses a custom amount; any positive number is allowed (no cap). Returns null when invalid. */
 export function parseAmount(input: string): number | null {
   const t = input.trim().replace(",", ".");
