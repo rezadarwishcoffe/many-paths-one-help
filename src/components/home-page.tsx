@@ -1,0 +1,116 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowRight, BookOpen, HandHeart, ShieldCheck, Soup } from "lucide-react";
+import { useLanguage } from "../lib/language";
+import { HOME_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS } from "../lib/site-content";
+import { PAGE_ICONS } from "./page-layout";
+
+export function HomePage() {
+  const { lang, localize } = useLanguage();
+  const home = HOME_COPY[lang];
+  const Arrow = lang === "fa" ? ArrowLeft : ArrowRight;
+
+  return (
+    <>
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">{localize(home.eyebrow)}</p>
+          <h1 className="mt-5 max-w-4xl font-display text-4xl leading-[1.12] sm:text-6xl">{localize(home.title)}</h1>
+          <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{localize(home.intro)}</p>
+          <p className="mt-4 max-w-3xl border-s-2 border-accent ps-4 text-sm leading-7">{localize(home.scope)}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="#documented-services"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-center font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {home.servicesCta}
+            </a>
+            <Link
+              to={PAGE_PATHS.about}
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {home.aboutCta}
+            </Link>
+          </div>
+        </div>
+
+        <figure className="overflow-hidden rounded-3xl border border-border bg-secondary shadow-sm">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden p-8">
+            <div aria-hidden="true" className="absolute -end-16 -top-16 size-48 rounded-full border border-primary/15" />
+            <div aria-hidden="true" className="absolute -bottom-20 -start-12 size-56 rounded-full border border-primary/15" />
+            <div aria-hidden="true" className="flex size-36 items-center justify-center rounded-full border border-primary/20 bg-background shadow-sm sm:size-44">
+              <Soup className="size-20 text-primary sm:size-24" strokeWidth={1.25} />
+            </div>
+          </div>
+          <figcaption className="border-t border-border/70 px-5 py-5 sm:px-6">
+            <div className="flex items-center gap-2">
+              <ShieldCheck aria-hidden="true" className="size-5 text-primary" />
+              <p className="font-display text-xl">{home.visualTitle}</p>
+            </div>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{localize(home.visualText)}</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="documented-services" className="scroll-mt-28 border-y border-border bg-card px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">{home.servicesEyebrow}</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">{home.servicesTitle}</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{localize(home.servicesText)}</p>
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICE_KEYS.map((key) => {
+              const Icon = PAGE_ICONS[key];
+              const page = PAGES[lang][key];
+              return (
+                <Link
+                  key={key}
+                  to={PAGE_PATHS[key]}
+                  className="group flex min-h-64 flex-col rounded-2xl border border-border bg-background p-6 shadow-sm transition-colors hover:border-primary/40 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <Icon aria-hidden="true" className="size-7 text-primary" strokeWidth={1.5} />
+                  <h3 className="mt-5 font-display text-2xl">{page.navLabel}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">{localize(page.intro)}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                    {lang === "fa" ? "مشاهده صفحه" : "View page"}
+                    <Arrow aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <article className="rounded-3xl border border-accent bg-warning p-6 text-warning-foreground sm:p-8">
+            <HandHeart aria-hidden="true" className="size-8" strokeWidth={1.5} />
+            <p className="mt-5 text-sm font-semibold">{home.personalEyebrow}</p>
+            <h2 className="mt-2 font-display text-3xl">{home.personalTitle}</h2>
+            <p className="mt-4 text-sm leading-7">{localize(home.personalText)}</p>
+            <Link
+              to={PAGE_PATHS.personal}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg border border-current px-4 py-2.5 text-sm font-semibold hover:bg-background/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {home.personalCta}
+              <Arrow aria-hidden="true" className="size-4" />
+            </Link>
+          </article>
+
+          <article className="rounded-3xl bg-secondary p-6 sm:p-8">
+            <BookOpen aria-hidden="true" className="size-8 text-primary" strokeWidth={1.5} />
+            <p className="mt-5 text-sm font-semibold text-primary">{home.sourceEyebrow}</p>
+            <h2 className="mt-2 font-display text-3xl">{home.sourceTitle}</h2>
+            <p className="mt-4 text-sm leading-7 text-secondary-foreground">{localize(home.sourceText)}</p>
+            <Link
+              to={PAGE_PATHS.about}
+              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              {home.sourceCta}
+              <Arrow aria-hidden="true" className="size-4" />
+            </Link>
+          </article>
+        </div>
+      </section>
+    </>
+  );
+}

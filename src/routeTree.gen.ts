@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as FinancialSupportRouteImport } from './routes/financial-support'
+import { Route as FoodServicesRouteImport } from './routes/food-services'
+import { Route as MarriageSupportRouteImport } from './routes/marriage-support'
+import { Route as MedicalHealthRouteImport } from './routes/medical-health'
+import { Route as PersonalSupportRouteImport } from './routes/personal-support'
+import { Route as RecoveryReintegrationRouteImport } from './routes/recovery-reintegration'
+import { Route as ShelterAccommodationRouteImport } from './routes/shelter-accommodation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancialSupportRoute = FinancialSupportRouteImport.update({
+  id: '/financial-support',
+  path: '/financial-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodServicesRoute = FoodServicesRouteImport.update({
+  id: '/food-services',
+  path: '/food-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarriageSupportRoute = MarriageSupportRouteImport.update({
+  id: '/marriage-support',
+  path: '/marriage-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalHealthRoute = MedicalHealthRouteImport.update({
+  id: '/medical-health',
+  path: '/medical-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonalSupportRoute = PersonalSupportRouteImport.update({
+  id: '/personal-support',
+  path: '/personal-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecoveryReintegrationRoute = RecoveryReintegrationRouteImport.update({
+  id: '/recovery-reintegration',
+  path: '/recovery-reintegration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShelterAccommodationRoute = ShelterAccommodationRouteImport.update({
+  id: '/shelter-accommodation',
+  path: '/shelter-accommodation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/financial-support': typeof FinancialSupportRoute
+  '/food-services': typeof FoodServicesRoute
+  '/marriage-support': typeof MarriageSupportRoute
+  '/medical-health': typeof MedicalHealthRoute
+  '/personal-support': typeof PersonalSupportRoute
+  '/recovery-reintegration': typeof RecoveryReintegrationRoute
+  '/shelter-accommodation': typeof ShelterAccommodationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/financial-support': typeof FinancialSupportRoute
+  '/food-services': typeof FoodServicesRoute
+  '/marriage-support': typeof MarriageSupportRoute
+  '/medical-health': typeof MedicalHealthRoute
+  '/personal-support': typeof PersonalSupportRoute
+  '/recovery-reintegration': typeof RecoveryReintegrationRoute
+  '/shelter-accommodation': typeof ShelterAccommodationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/financial-support': typeof FinancialSupportRoute
+  '/food-services': typeof FoodServicesRoute
+  '/marriage-support': typeof MarriageSupportRoute
+  '/medical-health': typeof MedicalHealthRoute
+  '/personal-support': typeof PersonalSupportRoute
+  '/recovery-reintegration': typeof RecoveryReintegrationRoute
+  '/shelter-accommodation': typeof ShelterAccommodationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/financial-support'
+    | '/food-services'
+    | '/marriage-support'
+    | '/medical-health'
+    | '/personal-support'
+    | '/recovery-reintegration'
+    | '/shelter-accommodation'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/financial-support'
+    | '/food-services'
+    | '/marriage-support'
+    | '/medical-health'
+    | '/personal-support'
+    | '/recovery-reintegration'
+    | '/shelter-accommodation'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/financial-support'
+    | '/food-services'
+    | '/marriage-support'
+    | '/medical-health'
+    | '/personal-support'
+    | '/recovery-reintegration'
+    | '/shelter-accommodation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  FinancialSupportRoute: typeof FinancialSupportRoute
+  FoodServicesRoute: typeof FoodServicesRoute
+  MarriageSupportRoute: typeof MarriageSupportRoute
+  MedicalHealthRoute: typeof MedicalHealthRoute
+  PersonalSupportRoute: typeof PersonalSupportRoute
+  RecoveryReintegrationRoute: typeof RecoveryReintegrationRoute
+  ShelterAccommodationRoute: typeof ShelterAccommodationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financial-support': {
+      id: '/financial-support'
+      path: '/financial-support'
+      fullPath: '/financial-support'
+      preLoaderRoute: typeof FinancialSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food-services': {
+      id: '/food-services'
+      path: '/food-services'
+      fullPath: '/food-services'
+      preLoaderRoute: typeof FoodServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marriage-support': {
+      id: '/marriage-support'
+      path: '/marriage-support'
+      fullPath: '/marriage-support'
+      preLoaderRoute: typeof MarriageSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-health': {
+      id: '/medical-health'
+      path: '/medical-health'
+      fullPath: '/medical-health'
+      preLoaderRoute: typeof MedicalHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personal-support': {
+      id: '/personal-support'
+      path: '/personal-support'
+      fullPath: '/personal-support'
+      preLoaderRoute: typeof PersonalSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recovery-reintegration': {
+      id: '/recovery-reintegration'
+      path: '/recovery-reintegration'
+      fullPath: '/recovery-reintegration'
+      preLoaderRoute: typeof RecoveryReintegrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shelter-accommodation': {
+      id: '/shelter-accommodation'
+      path: '/shelter-accommodation'
+      fullPath: '/shelter-accommodation'
+      preLoaderRoute: typeof ShelterAccommodationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  FinancialSupportRoute: FinancialSupportRoute,
+  FoodServicesRoute: FoodServicesRoute,
+  MarriageSupportRoute: MarriageSupportRoute,
+  MedicalHealthRoute: MedicalHealthRoute,
+  PersonalSupportRoute: PersonalSupportRoute,
+  RecoveryReintegrationRoute: RecoveryReintegrationRoute,
+  ShelterAccommodationRoute: ShelterAccommodationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

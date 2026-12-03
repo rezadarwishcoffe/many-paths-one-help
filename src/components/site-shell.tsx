@@ -1,0 +1,141 @@
+import { Link } from "@tanstack/react-router";
+import { BookOpen, ChevronDown, HandHeart, Menu } from "lucide-react";
+import type { MouseEvent, ReactNode } from "react";
+import { COMMON_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS } from "../lib/site-content";
+import { useLanguage } from "../lib/language";
+
+function closeDetails(event: MouseEvent<HTMLAnchorElement>) {
+  event.currentTarget.closest("details")?.removeAttribute("open");
+}
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const { lang, setLang } = useLanguage();
+  const common = COMMON_COPY[lang];
+  const pages = PAGES[lang];
+
+  return (
+    <div lang={lang} dir={lang === "fa" ? "rtl" : "ltr"} className="min-h-screen font-sans">
+      <a
+        href="#main-content"
+        className="sr-only z-[60] rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        {common.skip}
+      </a>
+
+      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <Link to="/" className="group min-w-0" aria-label={`${common.brand} — ${common.home}`}>
+            <span className="block font-display text-lg font-semibold leading-tight text-primary group-hover:underline group-hover:underline-offset-4 sm:text-xl">
+              {common.brand}
+            </span>
+            <span className="mt-1 block truncate text-xs text-muted-foreground">{common.brandSub}</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setLang(lang === "en" ? "fa" : "en")}
+            aria-label={common.switchLabel}
+            className="min-h-10 shrink-0 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {common.toggle}
+          </button>
+        </div>
+
+        <nav aria-label={common.navigation} className="mx-auto hidden max-w-7xl items-center gap-1 border-t border-border/60 px-6 py-2 md:flex lg:px-8">
+          <NavLink to="/" label={common.home} />
+          <details className="group relative">
+            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary [&::-webkit-details-marker]:hidden">
+              {common.services}
+              <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="absolute start-0 top-full z-50 mt-1 w-72 rounded-xl border border-border bg-card p-2 shadow-lg">
+              {SERVICE_KEYS.map((key) => (
+                <Link
+                  key={key}
+                  to={PAGE_PATHS[key]}
+                  onClick={closeDetails}
+                  activeProps={{ className: "bg-secondary text-primary" }}
+                  className="block rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted"
+                >
+                  {pages[key].navLabel}
+                </Link>
+              ))}
+            </div>
+          </details>
+          <NavLink to={PAGE_PATHS.personal} label={common.personal} />
+          <NavLink to={PAGE_PATHS.about} label={common.about} />
+        </nav>
+
+        <details className="border-t border-border/60 md:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-5 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
+            <Menu aria-hidden="true" className="size-4" />
+            {common.menu}
+          </summary>
+          <nav aria-label={common.navigation} className="grid gap-1 border-t border-border/60 bg-card px-4 py-4 sm:grid-cols-2">
+            <MobileLink to="/" label={common.home} />
+            {SERVICE_KEYS.map((key) => (
+              <MobileLink key={key} to={PAGE_PATHS[key]} label={pages[key].navLabel} />
+            ))}
+            <MobileLink to={PAGE_PATHS.personal} label={common.personal} />
+            <MobileLink to={PAGE_PATHS.about} label={common.about} />
+          </nav>
+        </details>
+      </header>
+
+      <main id="main-content">{children}</main>
+
+      <footer className="border-t border-border bg-card">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p className="font-display text-xl text-primary">{common.brand}</p>
+            <p className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">{common.footerNote}</p>
+            <p className="mt-3 text-xs text-muted-foreground">{common.footerPrivacy}</p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-3 text-sm sm:grid-cols-3">
+            {SERVICE_KEYS.map((key) => (
+              <Link key={key} to={PAGE_PATHS[key]} className="hover:text-primary hover:underline hover:underline-offset-4">
+                {pages[key].navLabel}
+              </Link>
+            ))}
+            <Link to={PAGE_PATHS.personal} className="flex items-center gap-2 hover:text-primary hover:underline hover:underline-offset-4">
+              <HandHeart aria-hidden="true" className="size-4 shrink-0" />
+              {common.personal}
+            </Link>
+            <Link to={PAGE_PATHS.about} className="flex items-center gap-2 hover:text-primary hover:underline hover:underline-offset-4">
+              <BookOpen aria-hidden="true" className="size-4 shrink-0" />
+              {common.about}
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+type AppPath = "/" | (typeof PAGE_PATHS)[keyof typeof PAGE_PATHS];
+
+function NavLink({ to, label }: { to: AppPath; label: string }) {
+  return (
+    <Link
+      to={to}
+      activeProps={{ className: "bg-secondary text-primary" }}
+      activeOptions={{ exact: to === "/" }}
+      className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary"
+    >
+      {label}
+    </Link>
+  );
+}
+
+function MobileLink({ to, label }: { to: AppPath; label: string }) {
+  return (
+    <Link
+      to={to}
+      onClick={closeDetails}
+      activeProps={{ className: "bg-secondary text-primary" }}
+      activeOptions={{ exact: to === "/" }}
+      className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted"
+    >
+      {label}
+    </Link>
+  );
+}

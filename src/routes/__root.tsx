@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LanguageProvider } from "../lib/language";
+import { SiteShell } from "../components/site-shell";
 
 function NotFoundComponent() {
   return (
@@ -75,16 +77,14 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Sitewide defaults only; each content route sets its own metadata and canonical URL.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "From the Streets, With Hope — SANA Historical Record" },
-      { name: "description", content: "The documented history of SANA's community food-support work in Mashhad, drawn from its 157-page Persian report." },
-      { property: "og:title", content: "From the Streets, With Hope — SANA Historical Record" },
-      { property: "og:description", content: "A bilingual historical record of SANA's documented community food-support work in Mashhad." },
+      { title: "From the Streets, With Hope — SANA" },
+      { name: "description", content: "A bilingual, report-based record of SANA's documented community services and history in Mashhad." },
+      { property: "og:title", content: "From the Streets, With Hope — SANA" },
+      { property: "og:description", content: "A bilingual, report-based record of SANA's documented community services and history in Mashhad." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -127,8 +127,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+        <SiteShell>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </SiteShell>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

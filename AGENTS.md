@@ -31,4 +31,5 @@ use the editor.
 
 ## Project rules
 - Historical source facts and the public contact channel live in src/lib/sana.ts, covered by src/test/sana.test.ts — one source so dates, report references and contact details cannot drift.
+- Shared bilingual language state and navigation live in src/lib/language.tsx and src/components/site-shell.tsx; bilingual page content and metadata are centralized in src/lib/site-content.ts so routes stay aligned.
 - No third-party analytics or cookies on the page — privacy promise stated in the page copy.
