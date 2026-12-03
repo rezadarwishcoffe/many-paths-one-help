@@ -81,14 +81,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Personal Support for Reza — USDT Contributions" },
-      { name: "description", content: "Voluntary personal support for Reza in Mashhad for basic living costs, food, and his wife's medical visit. No charity registration or tax deductibility is claimed." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Personal Support for Reza — USDT Contributions" },
-      { property: "og:description", content: "Voluntary personal support for Reza in Mashhad for basic living costs, food, and his wife's medical visit. No charity registration or tax deductibility is claimed." },
+      { title: "From the Streets, With Hope — SANA Historical Record" },
+      { name: "description", content: "The documented history of SANA's community food-support work in Mashhad, drawn from its 157-page Persian report." },
+      { property: "og:title", content: "From the Streets, With Hope — SANA Historical Record" },
+      { property: "og:description", content: "A bilingual historical record of SANA's documented community food-support work in Mashhad." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {

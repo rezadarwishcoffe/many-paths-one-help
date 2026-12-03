@@ -30,6 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Donation addresses and amount parsing live in src/lib/donation.ts, covered by src/test/donation.test.ts — single source so addresses can't drift.
-- QR codes are generated client-side with qrcode.react (SVG, SSR-safe) — no external QR service.
+- Historical source facts and the public contact channel live in src/lib/sana.ts, covered by src/test/sana.test.ts — one source so dates, report references and contact details cannot drift.
 - No third-party analytics or cookies on the page — privacy promise stated in the page copy.
