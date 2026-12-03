@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as FinancialSupportRouteImport } from './routes/financial-support'
 import { Route as FoodServicesRouteImport } from './routes/food-services'
 import { Route as MarriageSupportRouteImport } from './routes/marriage-support'
+import { Route as MediaReportRouteImport } from './routes/media-report'
 import { Route as MedicalHealthRouteImport } from './routes/medical-health'
 import { Route as PersonalSupportRouteImport } from './routes/personal-support'
 import { Route as RecoveryReintegrationRouteImport } from './routes/recovery-reintegration'
@@ -44,6 +45,11 @@ const MarriageSupportRoute = MarriageSupportRouteImport.update({
   path: '/marriage-support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaReportRoute = MediaReportRouteImport.update({
+  id: '/media-report',
+  path: '/media-report',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MedicalHealthRoute = MedicalHealthRouteImport.update({
   id: '/medical-health',
   path: '/medical-health',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/financial-support': typeof FinancialSupportRoute
   '/food-services': typeof FoodServicesRoute
   '/marriage-support': typeof MarriageSupportRoute
+  '/media-report': typeof MediaReportRoute
   '/medical-health': typeof MedicalHealthRoute
   '/personal-support': typeof PersonalSupportRoute
   '/recovery-reintegration': typeof RecoveryReintegrationRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/financial-support': typeof FinancialSupportRoute
   '/food-services': typeof FoodServicesRoute
   '/marriage-support': typeof MarriageSupportRoute
+  '/media-report': typeof MediaReportRoute
   '/medical-health': typeof MedicalHealthRoute
   '/personal-support': typeof PersonalSupportRoute
   '/recovery-reintegration': typeof RecoveryReintegrationRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/financial-support': typeof FinancialSupportRoute
   '/food-services': typeof FoodServicesRoute
   '/marriage-support': typeof MarriageSupportRoute
+  '/media-report': typeof MediaReportRoute
   '/medical-health': typeof MedicalHealthRoute
   '/personal-support': typeof PersonalSupportRoute
   '/recovery-reintegration': typeof RecoveryReintegrationRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/financial-support'
     | '/food-services'
     | '/marriage-support'
+    | '/media-report'
     | '/medical-health'
     | '/personal-support'
     | '/recovery-reintegration'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/financial-support'
     | '/food-services'
     | '/marriage-support'
+    | '/media-report'
     | '/medical-health'
     | '/personal-support'
     | '/recovery-reintegration'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/financial-support'
     | '/food-services'
     | '/marriage-support'
+    | '/media-report'
     | '/medical-health'
     | '/personal-support'
     | '/recovery-reintegration'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   FinancialSupportRoute: typeof FinancialSupportRoute
   FoodServicesRoute: typeof FoodServicesRoute
   MarriageSupportRoute: typeof MarriageSupportRoute
+  MediaReportRoute: typeof MediaReportRoute
   MedicalHealthRoute: typeof MedicalHealthRoute
   PersonalSupportRoute: typeof PersonalSupportRoute
   RecoveryReintegrationRoute: typeof RecoveryReintegrationRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarriageSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media-report': {
+      id: '/media-report'
+      path: '/media-report'
+      fullPath: '/media-report'
+      preLoaderRoute: typeof MediaReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/medical-health': {
       id: '/medical-health'
       path: '/medical-health'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   FinancialSupportRoute: FinancialSupportRoute,
   FoodServicesRoute: FoodServicesRoute,
   MarriageSupportRoute: MarriageSupportRoute,
+  MediaReportRoute: MediaReportRoute,
   MedicalHealthRoute: MedicalHealthRoute,
   PersonalSupportRoute: PersonalSupportRoute,
   RecoveryReintegrationRoute: RecoveryReintegrationRoute,
