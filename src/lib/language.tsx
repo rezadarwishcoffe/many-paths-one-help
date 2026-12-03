@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 export type Lang = "en" | "fa";
 
@@ -20,6 +20,10 @@ export function localizeDigits(value: string | number, lang: Lang) {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  }, [lang]);
   const localize = (value: string | number) => localizeDigits(value, lang);
 
   return <LanguageContext.Provider value={{ lang, setLang, localize }}>{children}</LanguageContext.Provider>;

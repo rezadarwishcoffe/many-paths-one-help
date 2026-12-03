@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import {
   BookOpen,
   FileText,
+  Images,
   HandCoins,
   HandHeart,
   HeartHandshake,
@@ -15,7 +16,8 @@ import {
 } from "lucide-react";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../lib/sana";
 import { useLanguage } from "../lib/language";
-import { COMMON_COPY, PAGE_PATHS, PAGES, type PageKey } from "../lib/site-content";
+import { COMMON_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS, type PageKey } from "../lib/site-content";
+import { Button } from "./ui/button";
 
 export const PAGE_ICONS: Record<PageKey, LucideIcon> = {
   personal: HandHeart,
@@ -26,6 +28,7 @@ export const PAGE_ICONS: Record<PageKey, LucideIcon> = {
   marriage: HeartHandshake,
   financial: HandCoins,
   about: BookOpen,
+  gallery: Images,
 };
 
 export function StandardPage({ page }: { page: PageKey }) {
@@ -46,6 +49,7 @@ export function StandardPage({ page }: { page: PageKey }) {
                 {isPersonal ? common.personalBadge : common.historical}
               </span>
               <span className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">{localize(content.eyebrow)}</span>
+              {!isPersonal ? <span className="text-xs text-muted-foreground">{localize(common.period)}</span> : null}
             </div>
             <h1 className="mt-6 font-display text-4xl leading-[1.15] sm:text-5xl">{localize(content.title)}</h1>
             <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{localize(content.intro)}</p>
@@ -60,7 +64,7 @@ export function StandardPage({ page }: { page: PageKey }) {
 
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <aside
-          className={`flex gap-3 rounded-2xl border p-5 text-sm leading-7 ${
+          className={`flex gap-3 border-s-4 p-5 text-sm leading-7 ${
             isPersonal ? "border-accent bg-warning text-warning-foreground" : "border-primary/15 bg-secondary text-secondary-foreground"
           }`}
         >
@@ -68,9 +72,11 @@ export function StandardPage({ page }: { page: PageKey }) {
           <p>{localize(content.callout)}</p>
         </aside>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        {!isPersonal ? <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">{common.trust}</p> : null}
+
+        <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
           {content.sections.map((section) => (
-            <article key={section.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-7">
+            <article key={section.title} className="min-w-0 border-t border-border pt-6">
               <h2 className="font-display text-2xl leading-snug">{localize(section.title)}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph} className="mt-4 text-sm leading-7 text-muted-foreground">
@@ -92,6 +98,13 @@ export function StandardPage({ page }: { page: PageKey }) {
         </div>
       </div>
 
+      <nav aria-label={lang === "fa" ? "صفحه‌های مرتبط" : "Related pages"} className="mx-auto flex max-w-7xl flex-wrap gap-2 px-5 pb-12 sm:px-8">
+        {[...SERVICE_KEYS, "personal", "about", "gallery"].filter((key) => key !== page).map((key) => {
+          const related = key as PageKey;
+          return <Button key={related} asChild variant="outline" className="h-auto min-h-11 whitespace-normal text-start"><Link to={PAGE_PATHS[related]}>{PAGES[lang][related].navLabel}</Link></Button>;
+        })}
+      </nav>
+
       <section className="border-t border-border bg-card px-5 py-12 sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
@@ -105,12 +118,15 @@ export function StandardPage({ page }: { page: PageKey }) {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
+            <Button asChild variant="outline" className="h-auto min-h-12">
             <Link
               to={PAGE_PATHS.about}
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-background px-5 py-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {common.about}
             </Link>
+            </Button>
+            <Button asChild className="h-auto min-h-12">
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -120,6 +136,7 @@ export function StandardPage({ page }: { page: PageKey }) {
               <Instagram aria-hidden="true" className="size-5" />
               <span dir="ltr">{INSTAGRAM_HANDLE}</span>
             </a>
+            </Button>
           </div>
         </div>
       </section>

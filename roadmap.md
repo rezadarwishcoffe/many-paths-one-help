@@ -1,8 +1,7 @@
 # Current tasks
 
-- [x] Create shared bilingual navigation, footer, language state, and reusable page layouts.
-- [x] Build the overview and eight requested pages with unique metadata and working internal links.
-- [x] Add only verified report findings, careful historical labels, and anonymized high-level examples.
-- [x] Keep the personal request distinct from SANA and leave all payment details unchanged.
-- [x] Expand source-fact and routing tests; verify desktop/mobile navigation in both languages.
-- [x] Commit the expansion and return the preview URL without publishing.
+- [x] Update bilingual report facts and disclosures, preserving historical periods and person-service units.
+- [x] Add a media/report gallery and connect all navigation without importing unapproved images.
+- [x] Improve mobile navigation, language switching, and accessible page layouts; leave payment state unchanged.
+- [ ] Finish validation: source/routing/language tests were run; desktop/mobile browser checks remain (credits ran out).
+- [ ] Commit changes and return the preview and remaining source/media limitations; do not publish.

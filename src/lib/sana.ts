@@ -1,6 +1,18 @@
 export const SANA_SOURCE = {
   reportTitle: "گزارش دو سالانه استانداری فینال.pdf",
   reportPages: 157,
+  reportPeriod: { en: "Winter 1398 (Solar Hijri)", fa: "زمستان 1398 هجری شمسی" },
+  hostels: {
+    establishedYear: "1398",
+    count: 4,
+    total: 7560,
+    unit: "person-services",
+    durationMonths: 2,
+    uniqueBeneficiaries: null,
+    sourcePage: null,
+  },
+  weeklyFoodDay: "Wednesday",
+  medicalCoordination: ["hospital transfer", "hospital admission", "medicine support", "treatment support"],
   foundedYear: "1396",
   campaignYears: "1394–1398",
   campaignPages: "50–55",

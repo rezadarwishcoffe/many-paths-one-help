@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { BookOpen, ChevronDown, HandHeart, Menu } from "lucide-react";
-import type { MouseEvent, ReactNode } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import { Button } from "./ui/button";
 import { COMMON_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS } from "../lib/site-content";
 import { useLanguage } from "../lib/language";
 
@@ -12,6 +13,29 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const { lang, setLang } = useLanguage();
   const common = COMMON_COPY[lang];
   const pages = PAGES[lang];
+  const pathname = useLocation({ select: (location) => location.pathname });
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const closeMenus = () => headerRef.current?.querySelectorAll("details[open]").forEach((menu) => menu.removeAttribute("open"));
+    closeMenus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      const openMenu = headerRef.current?.querySelector("details[open]");
+      const summary = openMenu?.querySelector("summary");
+      closeMenus();
+      summary?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) closeMenus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [pathname, lang]);
 
   return (
     <div lang={lang} dir={lang === "fa" ? "rtl" : "ltr"} className="min-h-screen font-sans">
@@ -22,7 +46,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {common.skip}
       </a>
 
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-sm">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link to="/" className="group min-w-0" aria-label={`${common.brand} — ${common.home}`}>
             <span className="block font-display text-lg font-semibold leading-tight text-primary group-hover:underline group-hover:underline-offset-4 sm:text-xl">
@@ -30,14 +54,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </span>
             <span className="mt-1 block truncate text-xs text-muted-foreground">{common.brandSub}</span>
           </Link>
-          <button
+          <Button
+            variant="outline"
             type="button"
             onClick={() => setLang(lang === "en" ? "fa" : "en")}
             aria-label={common.switchLabel}
             className="min-h-10 shrink-0 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {common.toggle}
-          </button>
+          </Button>
         </div>
 
         <nav aria-label={common.navigation} className="mx-auto hidden max-w-7xl items-center gap-1 border-t border-border/60 px-6 py-2 md:flex lg:px-8">
@@ -63,6 +88,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </details>
           <NavLink to={PAGE_PATHS.personal} label={common.personal} />
           <NavLink to={PAGE_PATHS.about} label={common.about} />
+          <NavLink to={PAGE_PATHS.gallery} label={common.gallery} />
         </nav>
 
         <details className="border-t border-border/60 md:hidden">
@@ -77,6 +103,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
             <MobileLink to={PAGE_PATHS.personal} label={common.personal} />
             <MobileLink to={PAGE_PATHS.about} label={common.about} />
+            <MobileLink to={PAGE_PATHS.gallery} label={common.gallery} />
           </nav>
         </details>
       </header>
@@ -103,6 +130,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link to={PAGE_PATHS.about} className="flex items-center gap-2 hover:text-primary hover:underline hover:underline-offset-4">
               <BookOpen aria-hidden="true" className="size-4 shrink-0" />
               {common.about}
+            </Link>
+            <Link to={PAGE_PATHS.gallery} className="hover:text-primary hover:underline hover:underline-offset-4">
+              {common.gallery}
             </Link>
           </div>
         </div>

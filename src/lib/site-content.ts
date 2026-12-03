@@ -10,10 +10,11 @@ export const PAGE_PATHS = {
   marriage: "/marriage-support",
   financial: "/financial-support",
   about: "/about",
+  gallery: "/media-report",
 } as const;
 
 export type PageKey = keyof typeof PAGE_PATHS;
-export type ServiceKey = Exclude<PageKey, "personal" | "about">;
+export type ServiceKey = Exclude<PageKey, "personal" | "about" | "gallery">;
 export const SERVICE_KEYS: ServiceKey[] = ["food", "medical", "shelter", "recovery", "marriage", "financial"];
 
 export type PageSection = {
@@ -41,6 +42,10 @@ export const COMMON_COPY = {
     services: "Services",
     personal: "Personal request",
     about: "About & contact",
+    gallery: "Media & report",
+    period: SANA_SOURCE.reportPeriod.en,
+    trust: "This site presents historical SANA reporting, not a claim of current services, endorsement, or charity registration for this website. The personal request is independent: personal funds are not SANA funds.",
+    archivePending: "Approved archival images have not yet been imported. No beneficiary photograph is displayed.",
     menu: "Menu",
     close: "Close",
     toggle: "فارسی",
@@ -51,7 +56,7 @@ export const COMMON_COPY = {
     reportBased: "Report-based record",
     personalBadge: "Independent personal request",
     contactTitle: "Questions about this record?",
-    contactText: "Contact the initiative through its public Instagram account.",
+    contactText: "Use the website’s public Instagram contact for questions or support interest. This is not a confirmed SANA admissions or medical referral channel.",
     contactCta: "Open Instagram",
     footerNote:
       "SANA's organizational record is separate from the personal support request. Historical activities are not presented as current services.",
@@ -64,6 +69,10 @@ export const COMMON_COPY = {
     services: "خدمات",
     personal: "درخواست شخصی",
     about: "درباره و تماس",
+    gallery: "رسانه و گزارش",
+    period: SANA_SOURCE.reportPeriod.fa,
+    trust: "این سایت سوابق تاریخی سنا را ارائه می‌کند؛ نه ادعای خدمات فعلی، تأیید رسمی یا ثبت خیریه برای این وب‌سایت. درخواست شخصی مستقل است و وجوه شخصی، وجوه سنا نیستند.",
+    archivePending: "تصاویر آرشیوی تأییدشده هنوز وارد سایت نشده‌اند. هیچ تصویر مددجویی نمایش داده نمی‌شود.",
     menu: "فهرست",
     close: "بستن",
     toggle: "English",
@@ -74,7 +83,7 @@ export const COMMON_COPY = {
     reportBased: "مستند بر اساس گزارش",
     personalBadge: "درخواست شخصی و مستقل",
     contactTitle: "پرسی درباره این آرشیو دارید؟",
-    contactText: "از طریق حساب عمومی اینستاگرام با جمعیت در تماس باشید.",
+    contactText: "برای پرسش یا اعلام علاقه به حمایت، از اینستاگرام عمومی وب‌سایت استفاده کنید. این حساب به‌عنوان کانال رسمی پذیرش یا ارجاع پزشکی سنا تأیید نشده است.",
     contactCta: "مشاهده اینستاگرام",
     footerNote:
       "سوابق سازمانی سنا از درخواست حمایت شخصی جداست. فعالیت‌های تاریخی به‌عنوان خدمات فعلی معرفی نمی‌شوند.",
@@ -85,11 +94,11 @@ export const COMMON_COPY = {
 export const HOME_COPY = {
   en: {
     eyebrow: "SANA · Mashhad",
-    title: "Many paths of care. One documented history.",
+    title: "From the Streets, With Hope",
     intro:
       "Explore the community services and historical record of جمعیت مردمی سنا, a public-benefit organization in Mashhad founded and officially active from 1396, with documented work focused on unhoused and street-living people.",
     scope:
-      "Service pages describe historical activities in the 157-page report. They are not claims of current availability, capacity or impact.",
+      "Service pages describe historical activities in the 157-page Sana biennial report, Winter 1398 (Solar Hijri). They are not claims of current availability, capacity or impact.",
     servicesCta: "Explore documented services",
     aboutCta: "About the report",
     visualTitle: "A careful public record",
@@ -110,11 +119,11 @@ export const HOME_COPY = {
   },
   fa: {
     eyebrow: "جمعیت مردمی سنا · مشهد",
-    title: "مسیرهای گوناگون حمایت؛ یک تاریخچه مستند.",
+    title: "از خیابان‌ها، با امید",
     intro:
       "با خدمات اجتماعی و تاریخچه مستند جمعیت مردمی سنا آشنا شوید؛ سازمانی منفعت‌عمومی در مشهد که تأسیس و فعالیت رسمی آن از سال 1396 آغاز شده و فعالیت مستندش بر حمایت از افراد بی‌خانمان و ساکن در خیابان متمرکز بوده است.",
     scope:
-      "صفحه‌های خدمات، فعالیت‌های تاریخی گزارش 157 صفحه‌ای را شرح می‌دهند و ادعایی درباره دسترسی، ظرفیت یا تأثیر فعلی ندارند.",
+      "صفحه‌های خدمات، فعالیت‌های تاریخی گزارش دو سالانه 157 صفحه‌ای سنا، زمستان 1398 هجری شمسی، را شرح می‌دهند و ادعایی درباره دسترسی، ظرفیت یا تأثیر فعلی ندارند.",
     servicesCta: "مشاهده خدمات مستند",
     aboutCta: "درباره گزارش",
     visualTitle: "یک آرشیو عمومی دقیق",
@@ -173,7 +182,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       title: "Food services and nutrition support",
       description: "SANA's historical food and nutrition record, including page 76's six entries and carefully labelled printed total of 16,560.",
       intro:
-        "The report documents food and nutrition programmes, cooking and Wednesday food distribution as historical activities supporting unhoused and street-living people.",
+        "The Winter 1398 report documents food and nutrition programmes, weekly Wednesday food preparation and distribution as historical activities supporting unhoused and street-living people.",
       callout: "These are documented historical activities, not a statement that food services are operating today.",
       sections: [
         {
@@ -192,16 +201,16 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "Wednesday food support",
           body: [
-            "The report documents Wednesday food distribution, cooking activities and services to unhoused women.",
+            "The report documents weekly Wednesday food preparation and distribution, cooking activities and services to unhoused women. This is a historical schedule, not a current service announcement.",
           ],
           source: "Source: report pages 152–155",
         },
       ],
     },
     medical: {
-      navLabel: "Medical & health",
+      navLabel: "Medical coordination",
       eyebrow: "SANA · Medical & health",
-      title: "Medical and health services",
+      title: "Medical services and treatment coordination",
       description: "SANA's documented clinic, dentistry, environmental health, MSF cooperation and medical referral history without invented patient counts.",
       intro: "Pages 98 and 99 describe medical service units and coordination or referral activity in the historical report.",
       callout: "No medical patient counts, current clinical capacity or present-day partnerships are claimed.",
@@ -218,8 +227,8 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "Source: report page 98",
         },
         {
-          title: "Coordination and referrals",
-          body: ["Page 99 describes medical coordination and referrals as part of the documented support process."],
+          title: "Medical coordination committee",
+          body: ["The historical medical coordination committee supported hospital transfer and admission, medicine assistance and treatment coordination. Page 99 documents coordination and referrals. No patient counts or medical outcomes are inferred."],
           source: "Source: report page 99",
         },
         {
@@ -231,11 +240,11 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       ],
     },
     shelter: {
-      navLabel: "Shelter & accommodation",
+      navLabel: "Shelter & hostel admission",
       eyebrow: "SANA · Shelter & accommodation",
-      title: "Shelter, temporary accommodation and admissions",
-      description: "A careful historical overview of SANA's housing-related support, with no invented shelter admissions or current availability claims.",
-      intro: "The verified findings include housing-related help within historical recovery and social reintegration accounts.",
+      title: "Shelter and hostel admissions",
+      description: "Winter 1398 historical record: four hostels established in 1398 and 7,560 person-services over two months—not unique beneficiaries.",
+      intro: "The Winter 1398 report documents four hostels established in 1398, alongside housing-related help in historical recovery and reintegration accounts.",
       callout: "No current shelter availability, open admissions or accommodation capacity is claimed on this page.",
       sections: [
         {
@@ -246,10 +255,16 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "Source: report pages 130–132",
         },
         {
-          title: "Admissions information",
+          title: "Four hostels · a two-month service record",
           body: [
-            "The supplied verified findings do not provide a shelter admissions total or a current admissions procedure. No admission counts, eligibility rules or opening dates have been invented.",
+            `The report records ${SANA_SOURCE.hostels.count} hostels established in ${SANA_SOURCE.hostels.establishedYear}, with ${SANA_SOURCE.hostels.total.toLocaleString("en-US")} person-services over ${SANA_SOURCE.hostels.durationMonths} months.`,
+            "Person-services is the reported service unit, not a count of unique people or admissions. Repeat services may relate to the same person. The exact two months and source page have not been supplied and are not inferred.",
           ],
+          source: "Source: Winter 1398 biennial report · user-supplied verified finding; page reference pending",
+        },
+        {
+          title: "Admissions today",
+          body: ["No current admissions procedure, eligibility, availability or referral channel has been verified. The public Instagram contact is for website questions, not a confirmed hostel admissions service."],
         },
         {
           title: "Privacy by design",
@@ -262,7 +277,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     recovery: {
       navLabel: "Recovery & reintegration",
       eyebrow: "SANA · Recovery & social reintegration",
-      title: "Recovery, addiction treatment and social reintegration",
+      title: "Recovery, rehabilitation and social reintegration",
       description: "An anonymized historical overview of SANA's recovery and social reintegration examples on report pages 130–132.",
       intro: "The report describes individual recovery and social reintegration outcomes alongside practical support for rebuilding daily life.",
       callout: "Historical examples are anonymized summaries. They do not establish current treatment availability or outcome rates.",
@@ -281,6 +296,10 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "Source: report pages 130–132",
         },
         {
+          title: "12-step rehabilitation · verification pending",
+          body: ["The 12-step topic is included for source review. A legible report excerpt and page reference have not been supplied, so no specific 12-step programme, method, participation count or outcome is claimed."],
+        },
+        {
           title: "No clinical or personal details",
           body: [
             "No addiction histories, medical details, names or identifiable narratives are reproduced. No success rate or number of people treated is claimed.",
@@ -289,9 +308,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       ],
     },
     marriage: {
-      navLabel: "Marriage support",
+      navLabel: "Marriage & family support",
       eyebrow: "SANA · Life rebuilding",
-      title: "Marriage support and rebuilding daily life",
+      title: "Marriage, family support and life rebuilding",
       description: "Historical examples of marriage support and marriage loans within SANA's wider recovery and reintegration record.",
       intro: "Marriage-related support appears in the report as one part of broader individual recovery and social reintegration accounts.",
       callout: "These are anonymized historical examples, not a current offer of marriage support or financial assistance.",
@@ -312,11 +331,11 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       ],
     },
     financial: {
-      navLabel: "Loans & financial support",
+      navLabel: "Loan fund & employment",
       eyebrow: "SANA · Qarz al-hasaneh",
-      title: "Qarz al-hasaneh loans and financial support",
+      title: "Qarz al-Hasanah loan fund and employment",
       description: "SANA's documented Qarz al-hasaneh loan programme on report page 90, presented without an unverified aggregate total.",
-      intro: "The report contains a Qarz al-hasaneh loan table and also mentions marriage loans within historical reintegration accounts.",
+      intro: "The report documents a Qarz al-Hasanah fund and loan table, alongside marriage loans and employment-related help in historical reintegration accounts.",
       callout: "No current lending, eligibility, available funds or application process is claimed.",
       sections: [
         {
@@ -327,9 +346,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "Source: report page 90",
         },
         {
-          title: "Marriage loans in historical examples",
+          title: "Employment and life rebuilding",
           body: [
-            "Pages 130–132 mention marriage loans as one form of support within individual recovery and social reintegration accounts.",
+            "Pages 130–132 describe employment-related help and marriage loans within historical recovery and social reintegration accounts. No job placement count, income outcome or current employment offer is stated.",
           ],
           source: "Source: report pages 130–132",
         },
@@ -338,6 +357,39 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           body: [
             "No loan count, total value, repayment figure or current lending capacity is stated without a reliably verified source.",
           ],
+        },
+      ],
+    },
+    gallery: {
+      navLabel: "Media & report gallery",
+      eyebrow: "SANA · Source archive",
+      title: "Media and report gallery",
+      description: "A privacy-conscious index of the Winter 1398 Sana report; approved images and the source PDF are not yet imported.",
+      intro: "Explore the source index for the historical record. This gallery does not reproduce beneficiary photographs or identifying case histories.",
+      callout: "The PDF and approved archival images have not yet been imported. These are source references, not scans, photographs or download links.",
+      sections: [
+        {
+          title: "Biennial report · Winter 1398",
+          body: [`«${SANA_SOURCE.reportTitle}» · ${SANA_SOURCE.reportPages} pages · Persian · Solar Hijri calendar. The source file is not available here; no download is offered until the actual file is imported and reviewed for privacy.`],
+        },
+        {
+          title: "Food and Wednesday preparation",
+          body: ["Page 76: food/nutrition table. Pages 152–155: Wednesday food preparation, distribution and services. Approved non-identifying images are pending; no report page image is currently displayed."],
+          source: "Report references: 76 · 152–155",
+        },
+        {
+          title: "Medical services and loan fund",
+          body: ["Pages 98–99: medical units and coordination. Page 90: Qarz al-Hasanah loan table. No table scan or financial aggregate has been imported or independently verified here."],
+          source: "Report references: 90 · 98–99",
+        },
+        {
+          title: "Shelter and life rebuilding",
+          body: ["Pages 130–132: high-level recovery, marriage, housing and employment support. The four-hostel finding is supplied separately; its exact page reference is pending. Identifying case histories will not be reproduced."],
+          source: "Report references: 130–132 · hostel page pending",
+        },
+        {
+          title: "Responsible archival media",
+          body: ["The existing identifiable photograph remains excluded from public display. Only approved, non-identifying media with accurate historical captions may be added. No replacement photograph or fabricated report image has been generated."],
         },
       ],
     },
@@ -353,7 +405,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "The source report",
           body: [
-            `The site uses the 157-page Persian report «${SANA_SOURCE.reportTitle}». Page references are provided so readers can distinguish sourced facts from editorial caution.`,
+            `The source is the Sana biennial report, Winter 1398 (Solar Hijri), a 157-page Persian report «${SANA_SOURCE.reportTitle}». Page references are provided so readers can distinguish sourced facts from editorial caution.`,
           ],
         },
         {
@@ -366,11 +418,16 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           body: ["The principal findings used across the service pages are:"],
           bullets: [
             "Food/nutrition table: page 76; six entries across 1395, 1397 and 1398; printed total 16,560",
+            "Hostels: four established in 1398; 7,560 person-services over two months, not unique beneficiaries; page reference pending",
             "Medical units and MSF cooperation: page 98; coordination/referrals: page 99",
             "Qarz al-hasaneh loan table: page 90; no unverified aggregate",
             "Recovery, reintegration, marriage, housing and employment-related help: pages 130–132",
             "Wednesday food distribution, cooking and services to unhoused women: pages 152–155",
           ],
+        },
+        {
+          title: "Source access and website status",
+          body: ["The report file is not available in this project for independent page-by-page inspection. This record uses the user's verified findings and identifies missing references. No current charity registration, tax deductibility, organizational endorsement or organizational donation collection is claimed for this website."],
         },
         {
           title: "Privacy and responsible storytelling",
@@ -418,7 +475,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       title: "خدمات غذایی و حمایت تغذیه‌ای",
       description: "سوابق تاریخی غذا و تغذیه سنا؛ شامل شش ورودی صفحه 76 و جمع چاپ‌شده 16,560 با توضیح دقیق.",
       intro:
-        "گزارش، برنامه‌های غذا و تغذیه، پخت‌وپز و توزیع غذا در روزهای چهارشنبه را به‌عنوان فعالیت‌های تاریخی در حمایت از افراد بی‌خانمان و ساکن در خیابان مستند می‌کند.",
+        "گزارش زمستان 1398، برنامه‌های غذا و تغذیه و آماده‌سازی و توزیع هفتگی غذا در روزهای چهارشنبه را به‌عنوان فعالیت‌های تاریخی در حمایت از افراد بی‌خانمان و ساکن در خیابان مستند می‌کند.",
       callout: "این‌ها فعالیت‌های تاریخی مستند هستند و به معنای فعال بودن خدمات غذایی در زمان حال نیستند.",
       sections: [
         {
@@ -436,15 +493,15 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         },
         {
           title: "حمایت غذایی چهارشنبه‌ها",
-          body: ["گزارش، توزیع غذا در روزهای چهارشنبه، پخت‌وپز و ارائه خدمات به زنان بی‌خانمان را مستند می‌کند."],
+          body: ["گزارش، آماده‌سازی و توزیع هفتگی غذا در چهارشنبه‌ها، پخت‌وپز و خدمات به زنان بی‌خانمان را مستند می‌کند. این برنامه تاریخی است، نه اعلام خدمات فعلی."],
           source: "منبع: صفحات 152–155 گزارش",
         },
       ],
     },
     medical: {
-      navLabel: "درمان و سلامت",
+      navLabel: "هماهنگی درمان",
       eyebrow: "سنا · درمان و سلامت",
-      title: "خدمات درمانی و بهداشتی",
+      title: "خدمات پزشکی و هماهنگی درمان",
       description: "سوابق مستند درمان، دندان‌پزشکی، بهداشت محیط، همکاری با پزشکان بدون مرز و ارجاع پزشکی در سنا.",
       intro: "صفحات 98 و 99 گزارش، واحدهای خدمات درمانی و هماهنگی یا ارجاع پزشکی را در سوابق تاریخی شرح می‌دهند.",
       callout: "هیچ آماری از بیماران، ظرفیت درمانی فعلی یا همکاری امروز مطرح نمی‌شود.",
@@ -456,8 +513,8 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "منبع: صفحه 98 گزارش",
         },
         {
-          title: "هماهنگی و ارجاع",
-          body: ["صفحه 99، هماهنگی و ارجاع پزشکی را بخشی از روند حمایت مستندشده شرح می‌دهد."],
+          title: "کمیته هماهنگی پزشکی",
+          body: ["کمیته هماهنگی پزشکی در سوابق تاریخی، انتقال و پذیرش بیمارستانی و حمایت دارویی و هماهنگی درمان را پیگیری می‌کرد. صفحه 99 هماهنگی و ارجاع را شرح می‌دهد. هیچ تعداد بیمار یا نتیجه پزشکی از این اطلاعات استنباط نمی‌شود."],
           source: "منبع: صفحه 99 گزارش",
         },
         {
@@ -469,11 +526,11 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       ],
     },
     shelter: {
-      navLabel: "سرپناه و اسکان",
+      navLabel: "سرپناه و پذیرش خوابگاه",
       eyebrow: "سنا · سرپناه و اسکان",
-      title: "سرپناه، اسکان موقت و پذیرش",
-      description: "مرور تاریخی و دقیق حمایت‌های مرتبط با مسکن در سنا؛ بدون آمار ساختگی پذیرش یا ادعای ظرفیت فعلی.",
-      intro: "یافته‌های تأییدشده، کمک مرتبط با مسکن را در روایت‌های تاریخی بهبود و بازگشت اجتماعی شامل می‌شوند.",
+      title: "سرپناه و پذیرش خوابگاه",
+      description: "سوابق زمستان 1398: چهار خوابگاه تأسیس‌شده در 1398 و 7,560 نفر-خدمت طی دو ماه؛ نه تعداد افراد یکتا.",
+      intro: "گزارش زمستان 1398، تأسیس چهار خوابگاه در سال 1398 را در کنار حمایت مرتبط با مسکن در سوابق تاریخی بهبود و بازگشت اجتماعی مستند می‌کند.",
       callout: "این صفحه هیچ ادعایی درباره ظرفیت فعلی سرپناه، پذیرش باز یا امکان اسکان امروز ندارد.",
       sections: [
         {
@@ -484,10 +541,16 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "منبع: صفحات 130–132 گزارش",
         },
         {
-          title: "اطلاعات پذیرش",
+          title: "چهار خوابگاه · سابقه خدمات در دو ماه",
           body: [
-            "یافته‌های تأییدشده ارائه‌شده، آمار پذیرش سرپناه یا روند پذیرش فعلی را مشخص نمی‌کنند. هیچ تعداد پذیرش، معیار واجد شرایط بودن یا تاریخ شروعی ساخته نشده است.",
+            `گزارش، ${SANA_SOURCE.hostels.count} خوابگاه تأسیس‌شده در ${SANA_SOURCE.hostels.establishedYear} و ${SANA_SOURCE.hostels.total.toLocaleString("en-US")} نفر-خدمت طی ${SANA_SOURCE.hostels.durationMonths} ماه را ثبت کرده است.`,
+            "نفر-خدمت واحد گزارش‌شده خدمات است، نه تعداد افراد یکتا یا پذیرش‌ها. خدمات تکراری ممکن است به یک فرد مربوط باشد. نام دو ماه و شماره صفحه منبع ارائه نشده و استنباط نمی‌شود.",
           ],
+          source: "منبع: گزارش دو سالانه زمستان 1398 · یافته تأییدشده ارائه‌شده توسط کاربر؛ شماره صفحه در انتظار تأیید",
+        },
+        {
+          title: "پذیرش در زمان حال",
+          body: ["روند پذیرش، شرایط، ظرفیت یا کانال ارجاع فعلی تأیید نشده است. اینستاگرام عمومی برای پرسش درباره وب‌سایت است، نه کانال تأییدشده پذیرش خوابگاه."],
         },
         {
           title: "حریم خصوصی از بنیان",
@@ -519,6 +582,10 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "منبع: صفحات 130–132 گزارش",
         },
         {
+          title: "بازتوانی دوازده‌قدمی · در انتظار تأیید",
+          body: ["موضوع دوازده‌قدمی برای بررسی منبع درج شده است. متن خوانا و شماره صفحه گزارش ارائه نشده؛ بنابراین هیچ برنامه مشخص دوازده‌قدمی، روش، تعداد شرکت‌کننده یا نتیجه‌ای ادعا نمی‌شود."],
+        },
+        {
           title: "بدون جزئیات بالینی یا شخصی",
           body: [
             "هیچ سابقه اعتیاد، جزئیات پزشکی، نام یا روایت قابل‌شناسایی بازنشر نمی‌شود و هیچ نرخ موفقیت یا تعداد افراد تحت درمان ادعا نمی‌شود.",
@@ -527,9 +594,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       ],
     },
     marriage: {
-      navLabel: "حمایت از ازدواج",
+      navLabel: "حمایت ازدواج و خانواده",
       eyebrow: "سنا · بازسازی زندگی",
-      title: "حمایت از ازدواج و بازسازی زندگی",
+      title: "حمایت ازدواج، خانواده و بازسازی زندگی",
       description: "نمونه‌های تاریخی حمایت از ازدواج و وام ازدواج در سوابق کلی‌تر بهبود و بازگشت اجتماعی سنا.",
       intro: "حمایت مرتبط با ازدواج در گزارش، بخشی از روایت‌های کلی‌تر بهبود فردی و بازگشت اجتماعی است.",
       callout: "این‌ها نمونه‌های تاریخی ناشناس هستند، نه پیشنهاد فعلی حمایت از ازدواج یا کمک مالی.",
@@ -550,11 +617,11 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
       ],
     },
     financial: {
-      navLabel: "وام و حمایت مالی",
+      navLabel: "صندوق وام و اشتغال",
       eyebrow: "سنا · قرض‌الحسنه",
-      title: "وام قرض‌الحسنه و حمایت مالی",
+      title: "صندوق قرض‌الحسنه و اشتغال",
       description: "برنامه مستند وام قرض‌الحسنه در صفحه 90 گزارش سنا؛ بدون جمع کل تأییدنشده.",
-      intro: "گزارش شامل جدول وام قرض‌الحسنه است و وام ازدواج را نیز در روایت‌های تاریخی بازگشت اجتماعی ذکر می‌کند.",
+      intro: "گزارش صندوق قرض‌الحسنه و جدول وام را مستند می‌کند و وام ازدواج و کمک مرتبط با اشتغال را در سوابق تاریخی بازگشت اجتماعی ذکر می‌کند.",
       callout: "هیچ ادعایی درباره وام‌دهی فعلی، واجد شرایط بودن، موجودی یا روند درخواست مطرح نمی‌شود.",
       sections: [
         {
@@ -565,13 +632,46 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           source: "منبع: صفحه 90 گزارش",
         },
         {
-          title: "وام ازدواج در نمونه‌های تاریخی",
-          body: ["صفحات 130–132، وام ازدواج را یکی از اشکال حمایت در روایت‌های بهبود فردی و بازگشت اجتماعی ذکر می‌کنند."],
+          title: "اشتغال و بازسازی زندگی",
+          body: ["صفحات 130–132، کمک مرتبط با اشتغال و وام ازدواج را در سوابق تاریخی بهبود و بازگشت اجتماعی شرح می‌دهند. هیچ تعداد شغل، نتیجه درآمدی یا پیشنهاد فعلی اشتغال مطرح نمی‌شود."],
           source: "منبع: صفحات 130–132 گزارش",
         },
         {
           title: "بدون آمار مالی ساختگی",
           body: ["هیچ تعداد وام، ارزش کل، رقم بازپرداخت یا ظرفیت وام‌دهی فعلی بدون منبع قابل‌اتکا و تأییدشده بیان نمی‌شود."],
+        },
+      ],
+    },
+    gallery: {
+      navLabel: "گالری رسانه و گزارش",
+      eyebrow: "سنا · آرشیو منابع",
+      title: "گالری رسانه و گزارش",
+      description: "فهرست منابع گزارش دو سالانه سنا، زمستان 1398، با حفظ حریم خصوصی؛ تصاویر تأییدشده و فایل گزارش هنوز وارد نشده‌اند.",
+      intro: "منابع سوابق تاریخی را مرور کنید. این گالری تصویر مددجویان یا شرح‌حال قابل‌شناسایی را بازنشر نمی‌کند.",
+      callout: "فایل گزارش و تصاویر آرشیوی تأییدشده هنوز وارد نشده‌اند. موارد زیر ارجاع به منابع هستند، نه اسکن، عکس یا پیوند دانلود.",
+      sections: [
+        {
+          title: "گزارش دو سالانه · زمستان 1398",
+          body: [`«${SANA_SOURCE.reportTitle}» · ${SANA_SOURCE.reportPages} صفحه · فارسی · تقویم هجری شمسی. فایل منبع اینجا موجود نیست؛ تا وارد شدن فایل واقعی و بررسی حریم خصوصی، دانلود ارائه نمی‌شود.`],
+        },
+        {
+          title: "غذا و آماده‌سازی چهارشنبه‌ها",
+          body: ["صفحه 76: جدول غذا/تغذیه. صفحات 152–155: آماده‌سازی و توزیع غذای چهارشنبه و خدمات. تصاویر تأییدشده بدون هویت قابل‌شناسایی در انتظار ورود هستند؛ هیچ تصویر صفحه گزارش نمایش داده نمی‌شود."],
+          source: "ارجاع گزارش: 76 · 152–155",
+        },
+        {
+          title: "خدمات پزشکی و صندوق وام",
+          body: ["صفحات 98–99: واحدهای پزشکی و هماهنگی. صفحه 90: جدول وام قرض‌الحسنه. هیچ اسکن جدول یا جمع کل مالی اینجا وارد یا مستقلاً تأیید نشده است."],
+          source: "ارجاع گزارش: 90 · 98–99",
+        },
+        {
+          title: "سرپناه و بازسازی زندگی",
+          body: ["صفحات 130–132: حمایت کلی در زمینه بهبود، ازدواج، مسکن و اشتغال. یافته چهار خوابگاه جداگانه ارائه شده و شماره صفحه دقیق آن در انتظار تأیید است. شرح‌حال قابل‌شناسایی بازنشر نخواهد شد."],
+          source: "ارجاع گزارش: 130–132 · صفحه خوابگاه در انتظار تأیید",
+        },
+        {
+          title: "رسانه آرشیوی مسئولانه",
+          body: ["عکس قابل‌شناسایی موجود همچنان از نمایش عمومی حذف می‌ماند. فقط رسانه تأییدشده و غیرقابل‌شناسایی با توضیح تاریخی دقیق قابل افزودن است. هیچ عکس جایگزین یا تصویر ساختگی گزارش تولید نشده است."],
         },
       ],
     },
@@ -587,7 +687,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "گزارش منبع",
           body: [
-            `این سایت از گزارش فارسی 157 صفحه‌ای «${SANA_SOURCE.reportTitle}» استفاده می‌کند. ارجاع به صفحات کمک می‌کند خواننده حقایق مستند را از احتیاط تحریریه تشخیص دهد.`,
+            `منبع این سایت گزارش دو سالانه سنا، زمستان 1398 هجری شمسی، با 157 صفحه فارسی است؛ فایل «${SANA_SOURCE.reportTitle}» استفاده می‌کند. ارجاع به صفحات کمک می‌کند خواننده حقایق مستند را از احتیاط تحریریه تشخیص دهد.`,
           ],
         },
         {
@@ -600,11 +700,16 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           body: ["یافته‌های اصلی استفاده‌شده در صفحه‌های خدمات عبارت‌اند از:"],
           bullets: [
             "جدول غذا/تغذیه: صفحه 76؛ شش ورودی در سال‌های 1395، 1397 و 1398؛ جمع چاپ‌شده 16,560",
+            "خوابگاه‌ها: چهار خوابگاه تأسیس‌شده در 1398؛ 7,560 نفر-خدمت طی دو ماه، نه افراد یکتا؛ شماره صفحه در انتظار تأیید",
             "واحدهای درمانی و همکاری با پزشکان بدون مرز: صفحه 98؛ هماهنگی/ارجاع: صفحه 99",
             "جدول وام قرض‌الحسنه: صفحه 90؛ بدون جمع کل تأییدنشده",
             "بهبود، بازگشت اجتماعی، ازدواج، مسکن و کمک مرتبط با اشتغال: صفحات 130–132",
             "توزیع غذای چهارشنبه، پخت‌وپز و خدمات به زنان بی‌خانمان: صفحات 152–155",
           ],
+        },
+        {
+          title: "دسترسی به منبع و وضعیت وب‌سایت",
+          body: ["فایل گزارش برای بررسی مستقل صفحه‌به‌صفحه در این پروژه موجود نیست. این آرشیو از یافته‌های تأییدشده ارائه‌شده توسط کاربر استفاده می‌کند و منابع ناموجود را مشخص می‌کند. هیچ ادعایی درباره ثبت خیریه فعلی، معافیت مالیاتی، تأیید سازمانی یا جمع‌آوری کمک سازمانی برای این وب‌سایت مطرح نمی‌شود."],
         },
         {
           title: "حریم خصوصی و روایت مسئولانه",

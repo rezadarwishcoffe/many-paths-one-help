@@ -1,12 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, HandHeart, ShieldCheck, Soup } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, HandHeart, ShieldCheck, Images } from "lucide-react";
 import { useLanguage } from "../lib/language";
-import { HOME_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS } from "../lib/site-content";
+import { COMMON_COPY, HOME_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS } from "../lib/site-content";
+import { SANA_SOURCE } from "../lib/sana";
+import { Button } from "./ui/button";
 import { PAGE_ICONS } from "./page-layout";
 
 export function HomePage() {
   const { lang, localize } = useLanguage();
   const home = HOME_COPY[lang];
+  const common = COMMON_COPY[lang];
   const Arrow = lang === "fa" ? ArrowLeft : ArrowRight;
 
   return (
@@ -18,28 +21,30 @@ export function HomePage() {
           <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{localize(home.intro)}</p>
           <p className="mt-4 max-w-3xl border-s-2 border-accent ps-4 text-sm leading-7">{localize(home.scope)}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button asChild className="h-auto min-h-12 whitespace-normal">
             <a
               href="#documented-services"
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-center font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {home.servicesCta}
             </a>
+            </Button>
+            <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal">
             <Link
               to={PAGE_PATHS.about}
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {home.aboutCta}
             </Link>
+            </Button>
           </div>
         </div>
 
-        <figure className="overflow-hidden rounded-3xl border border-border bg-secondary shadow-sm">
-          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden p-8">
-            <div aria-hidden="true" className="absolute -end-16 -top-16 size-48 rounded-full border border-primary/15" />
-            <div aria-hidden="true" className="absolute -bottom-20 -start-12 size-56 rounded-full border border-primary/15" />
-            <div aria-hidden="true" className="flex size-36 items-center justify-center rounded-full border border-primary/20 bg-background shadow-sm sm:size-44">
-              <Soup className="size-20 text-primary sm:size-24" strokeWidth={1.25} />
-            </div>
+        <figure className="overflow-hidden border-y border-border bg-secondary">
+          <div className="flex aspect-[4/3] flex-col items-center justify-center gap-6 p-8 text-center">
+            <Images aria-hidden="true" className="size-16 text-primary" strokeWidth={1.25} />
+            <p className="max-w-sm text-sm leading-7 text-secondary-foreground">{common.archivePending}</p>
+            <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal"><Link to={PAGE_PATHS.gallery}>{common.gallery}</Link></Button>
           </div>
           <figcaption className="border-t border-border/70 px-5 py-5 sm:px-6">
             <div className="flex items-center gap-2">
@@ -49,6 +54,18 @@ export function HomePage() {
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{localize(home.visualText)}</p>
           </figcaption>
         </figure>
+      </section>
+
+      <section aria-label={lang === "fa" ? "ارقام تاریخی گزارش" : "Historical report figures"} className="border-t border-border bg-secondary px-5 py-8 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-semibold text-primary">{localize(common.period)} · {lang === "fa" ? "ارقام تاریخی؛ نه آمار فعلی" : "Historical figures, not current totals"}</p>
+          <dl className="mt-5 grid gap-6 sm:grid-cols-3">
+            <div><dt className="text-sm text-muted-foreground">{lang === "fa" ? "خوابگاه تأسیس‌شده در 1398" : "Hostels established in 1398"}</dt><dd className="mt-2 font-display text-3xl">{localize(SANA_SOURCE.hostels.count)}</dd></div>
+            <div><dt className="text-sm text-muted-foreground">{lang === "fa" ? "نفر-خدمت خوابگاه طی دو ماه" : "Hostel person-services over two months"}</dt><dd className="mt-2 font-display text-3xl">{localize(SANA_SOURCE.hostels.total.toLocaleString("en-US"))}</dd><p className="mt-2 text-xs text-muted-foreground">{lang === "fa" ? "نه افراد یکتا یا تعداد پذیرش" : "Not unique people or an admissions count"}</p></div>
+            <div><dt className="text-sm text-muted-foreground">{lang === "fa" ? "جمع چاپ‌شده جدول غذا · صفحه 76" : "Printed food-table total · page 76"}</dt><dd className="mt-2 font-display text-3xl">{localize(SANA_SOURCE.foodPrintedTotal.toLocaleString("en-US"))}</dd><p className="mt-2 text-xs text-muted-foreground">{localize(lang === "fa" ? "سال‌های 1395، 1397، 1398؛ نه افراد یکتا" : "1395, 1397, 1398; not unique beneficiaries")}</p></div>
+          </dl>
+          <p className="mt-6 max-w-4xl text-sm leading-7 text-secondary-foreground">{common.trust}</p>
+        </div>
       </section>
 
       <section id="documented-services" className="scroll-mt-28 border-y border-border bg-card px-5 py-14 sm:px-8 sm:py-20">
@@ -64,7 +81,7 @@ export function HomePage() {
                 <Link
                   key={key}
                   to={PAGE_PATHS[key]}
-                  className="group flex min-h-64 flex-col rounded-2xl border border-border bg-background p-6 shadow-sm transition-colors hover:border-primary/40 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="group flex min-h-64 flex-col rounded-lg border border-border bg-background p-6 shadow-sm transition-colors hover:border-primary/40 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <Icon aria-hidden="true" className="size-7 text-primary" strokeWidth={1.5} />
                   <h3 className="mt-5 font-display text-2xl">{page.navLabel}</h3>
@@ -82,7 +99,7 @@ export function HomePage() {
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="rounded-3xl border border-accent bg-warning p-6 text-warning-foreground sm:p-8">
+          <article className="border-s-4 border-accent bg-warning p-6 text-warning-foreground sm:p-8">
             <HandHeart aria-hidden="true" className="size-8" strokeWidth={1.5} />
             <p className="mt-5 text-sm font-semibold">{home.personalEyebrow}</p>
             <h2 className="mt-2 font-display text-3xl">{home.personalTitle}</h2>
@@ -96,7 +113,7 @@ export function HomePage() {
             </Link>
           </article>
 
-          <article className="rounded-3xl bg-secondary p-6 sm:p-8">
+          <article className="border-t border-border p-6 sm:p-8">
             <BookOpen aria-hidden="true" className="size-8 text-primary" strokeWidth={1.5} />
             <p className="mt-5 text-sm font-semibold text-primary">{home.sourceEyebrow}</p>
             <h2 className="mt-2 font-display text-3xl">{home.sourceTitle}</h2>
