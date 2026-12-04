@@ -171,7 +171,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "Payment clarity",
           body: [
-            "No new payment or wallet details are published on this page. This website does not process payments or verify transactions. Existing payment details have not been changed by this expansion.",
+            "Shared USDT receiving address (TRON / TRC20): TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF. This same address is used for two distinct purposes: (1) personal support for Reza, or (2) voluntary help for people experiencing homelessness. Before or after sending, tell Reza which purpose your transfer is for and share the transaction hash or receipt through the site's Instagram contact. The sender's stated purpose is recorded separately; the wallet itself does not automatically distinguish the two funds. This website does not process payments or independently verify transfers. Do not send any other token or use another network.",
           ],
         },
       ],
@@ -464,7 +464,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "شفافیت پرداخت",
           body: [
-            "هیچ اطلاعات پرداخت یا آدرس کیف پول جدیدی در این صفحه منتشر نشده است. این وب‌سایت پرداخت را پردازش یا تراکنش‌ها را تأیید نمی‌کند. جزئیات پرداخت موجود در این توسعه تغییر نکرده‌اند.",
+            "آدرس مشترک دریافت تتر روی شبکه ترون (TRC20): TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF. همین آدرس برای دو هدف جدا استفاده می‌شود: (۱) حمایت شخصی از رضا، یا (۲) کمک داوطلبانه به افراد بی‌سرپناه. پیش یا پس از واریز، هدف پرداخت را به رضا اعلام کنید و هش تراکنش یا رسید را از طریق راه ارتباطی اینستاگرام سایت بفرستید. هدف اعلام‌شده از سوی واریزکننده جداگانه ثبت می‌شود؛ خود کیف پول این دو نوع وجه را به‌طور خودکار تفکیک نمی‌کند. این وب‌سایت پرداخت را پردازش یا واریزی را مستقلاً تأیید نمی‌کند. فقط تتر و فقط شبکه TRC20 را ارسال کنید.",
           ],
         },
       ],
