@@ -22,20 +22,29 @@ export function HomePage() {
           <p className="mt-4 max-w-3xl border-s-2 border-accent ps-4 text-sm leading-7">{localize(home.scope)}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild className="h-auto min-h-12 whitespace-normal">
-            <a
-              href="#documented-services"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-center font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {home.servicesCta}
-            </a>
+              <Link
+                to={PAGE_PATHS.personal}
+                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {lang === "fa" ? "چطور می‌توانم کمک کنم؟" : "How can I help?"}
+                <Arrow aria-hidden="true" className="ms-2 size-4" />
+              </Link>
             </Button>
             <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal">
-            <Link
-              to={PAGE_PATHS.about}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {home.aboutCta}
-            </Link>
+              <a
+                href="#documented-services"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {home.servicesCta}
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal">
+              <Link
+                to={PAGE_PATHS.about}
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {home.aboutCta}
+              </Link>
             </Button>
           </div>
         </div>
