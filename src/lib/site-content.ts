@@ -171,7 +171,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "Payment clarity",
           body: [
-            "Shared USDT receiving address (TRON / TRC20): TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF. This same address is used for two distinct purposes: (1) personal support for Reza, or (2) voluntary help for people experiencing homelessness. Before or after sending, tell Reza which purpose your transfer is for and share the transaction hash or receipt through the site's Instagram contact. The sender's stated purpose is recorded separately; the wallet itself does not automatically distinguish the two funds. This website does not process payments or independently verify transfers. Do not send any other token or use another network.",
+            "Shared USDT receiving options: (1) TRON / TRC20 address: TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF; (2) BNB Smart Chain / BEP20 address: 0x60dBeD7257Ae5848A33e548075A8D5269724aEf5. Both addresses serve two distinct purposes: (a) personal support for Reza, or (b) voluntary help for people experiencing homelessness. Before or after sending, tell Reza which purpose your transfer is for and share the transaction hash or receipt through the site's Instagram contact. The sender's stated purpose is recorded separately; the wallets do not automatically distinguish the two purposes. Send USDT only, and make sure the network selected in your wallet exactly matches the receiving address (TRC20 for the TRON address; BEP20 for the BNB Smart Chain address). This website does not process payments or independently verify transfers.",
           ],
         },
       ],
@@ -464,7 +464,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "شفافیت پرداخت",
           body: [
-            "آدرس مشترک دریافت تتر روی شبکه ترون (TRC20): TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF. همین آدرس برای دو هدف جدا استفاده می‌شود: (۱) حمایت شخصی از رضا، یا (۲) کمک داوطلبانه به افراد بی‌سرپناه. پیش یا پس از واریز، هدف پرداخت را به رضا اعلام کنید و هش تراکنش یا رسید را از طریق راه ارتباطی اینستاگرام سایت بفرستید. هدف اعلام‌شده از سوی واریزکننده جداگانه ثبت می‌شود؛ خود کیف پول این دو نوع وجه را به‌طور خودکار تفکیک نمی‌کند. این وب‌سایت پرداخت را پردازش یا واریزی را مستقلاً تأیید نمی‌کند. فقط تتر و فقط شبکه TRC20 را ارسال کنید.",
+            "راه‌های دریافت مشترک تتر: (۱) آدرس شبکه ترون / TRC20: TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF؛ (۲) آدرس شبکه بایننس اسمارت چین / BEP20: 0x60dBeD7257Ae5848A33e548075A8D5269724aEf5. هر دو آدرس برای دو هدف جدا استفاده می‌شوند: (الف) حمایت شخصی از رضا، یا (ب) کمک داوطلبانه به افراد بی‌سرپناه. پیش یا پس از واریز، هدف پرداخت را به رضا اعلام کنید و هش تراکنش یا رسید را از طریق راه ارتباطی اینستاگرام سایت بفرستید. هدف اعلام‌شده از سوی واریزکننده جداگانه ثبت می‌شود؛ کیف پول‌ها این دو هدف را به‌طور خودکار تفکیک نمی‌کنند. فقط تتر ارسال کنید و حتماً شبکه انتخاب‌شده در کیف پول مبدأ با آدرس مقصد دقیقاً یکسان باشد (برای آدرس اول TRC20 و برای آدرس دوم BEP20). این وب‌سایت پرداخت را پردازش یا واریزی را مستقلاً تأیید نمی‌کند.",
           ],
         },
       ],
