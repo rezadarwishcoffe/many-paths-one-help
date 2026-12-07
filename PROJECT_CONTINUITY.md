@@ -15,19 +15,16 @@ Last updated: 2026-12-04 (Asia/Tehran)
 ## Repository and hosting
 - GitHub repository: https://github.com/rezadarwishcoffe/many-paths-one-help
 - Main website file edited: index.html
-- Netlify site ID: 1bf72761-a2f3-4ec2-b00b-a111e4726330
-- Netlify site name: from-the-streets-with-hope
-- Intended public URL: https://from-the-streets-with-hope.netlify.app
-- Netlify project previously showed state Ready and visitor password/SSO restrictions disabled.
-- Important: latest homepage edits were committed to GitHub, but a fresh Netlify deployment of those edits was NOT confirmed as completed. Check Git-to-Netlify continuous deployment and trigger/verify a new deploy before claiming the public site is updated.
-- Renaming the Netlify site does not automatically redirect the former melodious-gecko-175b32.netlify.app URL. Preserve or redirect old links if possible; otherwise clearly update shared links.
+- Hosting and deployment target: Cloudflare Pages, connected directly to this GitHub repository.
+- Netlify has been removed from the repository workflow. Do not restore Netlify configuration, integrations, or deployment instructions.
+- Verify the latest GitHub commit and the live Cloudflare Pages deployment before claiming the public site is updated.
 
 ## Website content changes already committed
 - Added first-person lived-experience story in Persian and English.
 - Reframed homepage around a shared path of solidarity rather than separate personal/community support tracks.
 - Added a USDT support section with explicit network labels and warning to use the matching network.
 - Existing archival image and responsive layout were retained.
-- Verify the latest GitHub commit and live Netlify deploy before further edits.
+- Verify the latest GitHub commit and live Cloudflare Pages deployment before further edits.
 
 ## Donation addresses supplied by founder
 - USDT TRC20 (TRON): TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF
@@ -49,8 +46,8 @@ Last updated: 2026-12-04 (Asia/Tehran)
 - Founder mentioned a cheque due 2026-12-08 for 70 million toman. Do not promise that the website will raise the funds in time. Be honest about uncertainty and focus on concrete outreach options.
 
 ## Working rules for future sessions
-1. Start by reading this file and checking current GitHub and Netlify states; do not make the founder repeat project history.
-2. Keep all changes in the existing repository unless the founder explicitly asks for a new repository. Do not disconnect Netlify or switch repositories without verifying a replacement deploy path.
-3. Make small commits with clear messages; verify each commit and then verify Netlify deployment separately.
+1. Start by reading this file and checking current GitHub and Cloudflare Pages states; do not make the founder repeat project history.
+2. Keep all changes in the existing repository unless the founder explicitly asks for a new repository.
+3. Make small commits with clear messages; verify each commit and then verify the Cloudflare Pages deployment separately.
 4. Do not say the gallery is complete until the images have actually been selected, cropped, added to the site, committed, deployed, and checked.
 5. Keep the founder updated with concrete results, not generic promises.
