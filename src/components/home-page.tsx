@@ -5,6 +5,7 @@ import { COMMON_COPY, HOME_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS } from "../lib/
 import { SANA_SOURCE } from "../lib/sana";
 import { Button } from "./ui/button";
 import { PAGE_ICONS } from "./page-layout";
+import { PhotoGallery } from "./photo-gallery";
 
 export function HomePage() {
   const { lang, localize } = useLanguage();
@@ -50,20 +51,27 @@ export function HomePage() {
         </div>
 
         <figure className="overflow-hidden border-y border-border bg-secondary">
-          <div className="flex aspect-[4/3] flex-col items-center justify-center gap-6 p-8 text-center">
-            <Images aria-hidden="true" className="size-16 text-primary" strokeWidth={1.25} />
-            <p className="max-w-sm text-sm leading-7 text-secondary-foreground">{common.archivePending}</p>
-            <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal"><Link to={PAGE_PATHS.gallery}>{common.gallery}</Link></Button>
-          </div>
+          <img
+            src="/assets/images/original/IMG-20230318-WA0000.jpg"
+            alt={lang === "fa" ? "گروهی از افراد که برای یک عکس یادگاری کنار هم ایستاده‌اند." : "A group of people standing together for a community photograph."}
+            className="aspect-[4/3] w-full object-cover"
+            fetchPriority="high"
+          />
           <figcaption className="border-t border-border/70 px-5 py-5 sm:px-6">
             <div className="flex items-center gap-2">
               <ShieldCheck aria-hidden="true" className="size-5 text-primary" />
-              <p className="font-display text-xl">{home.visualTitle}</p>
+              <p className="font-display text-xl">{lang === "fa" ? "کنار هم، نه تنها" : "Together, not alone"}</p>
             </div>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">{localize(home.visualText)}</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {lang === "fa"
+                ? "لحظه‌ای از گردهم‌آمدن آدم‌ها؛ هر مسیر کمک از دیدن یکدیگر و کنار هم ایستادن آغاز می‌شود."
+                : "A moment of people gathered together. Every path of help begins by seeing one another and standing side by side."}
+            </p>
           </figcaption>
         </figure>
       </section>
+
+      <PhotoGallery compact />
 
       <section aria-label={lang === "fa" ? "ارقام تاریخی گزارش" : "Historical report figures"} className="border-t border-border bg-secondary px-5 py-8 sm:px-8">
         <div className="mx-auto max-w-7xl">
