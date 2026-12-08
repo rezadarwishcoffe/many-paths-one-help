@@ -6,6 +6,7 @@ import { SANA_SOURCE } from "../lib/sana";
 import { Button } from "./ui/button";
 import { PAGE_ICONS } from "./page-layout";
 import { PhotoGallery } from "./photo-gallery";
+import groupPhoto from "../../assets/images/original/IMG-20230318-WA0000.jpg";
 
 export function HomePage() {
   const { lang, localize } = useLanguage();
@@ -52,7 +53,7 @@ export function HomePage() {
 
         <figure className="overflow-hidden border-y border-border bg-secondary">
           <img
-            src="/assets/images/original/IMG-20230318-WA0000.jpg"
+            src={groupPhoto}
             alt={lang === "fa" ? "گروهی از افراد که برای یک عکس یادگاری کنار هم ایستاده‌اند." : "A group of people standing together for a community photograph."}
             className="aspect-[4/3] w-full object-cover"
             fetchPriority="high"
