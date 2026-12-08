@@ -57,6 +57,54 @@ XhBNMRrVtwSIPiWCcmJAAA==
   .visual-photo{height:220px;min-height:220px}
 }
  .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.gallery-card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}.gallery-card img{display:block;width:100%;height:230px;object-fit:cover}.gallery-card figcaption{padding:14px 16px;color:var(--ink);font-size:14px;font-weight:600}.gallery-note{margin-top:20px;color:var(--muted);font-size:13px;max-width:850px}@media(max-width:760px){.gallery-grid{grid-template-columns:1fr 1fr;gap:12px}.gallery-card img{height:170px}.gallery-card figcaption{padding:11px;font-size:12px}}@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.gallery-card img{height:220px}}
+
+/* Final mobile polish: readable type, clear navigation, comfortable touch targets */
+@media(max-width:760px){
+  body{font-size:16px;line-height:1.85}
+  .wrap{width:min(100% - 28px,560px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;column-gap:8px;row-gap:10px;padding:12px 0}
+  .brand{font-size:13px;line-height:1.3}
+  .lang{min-height:42px;padding:8px 11px;font-size:12px}
+  .navlinks{order:3;display:flex;flex:0 0 100%;justify-content:space-between;gap:12px;padding:5px 0 2px;font-size:12px}
+  .navlinks a{flex:0 0 auto;padding:7px 2px}
+  .hero{padding:26px 0 42px;gap:22px}
+  .visual-photo{height:clamp(220px,62vw,285px);min-height:0;border-radius:22px}
+  .visual-copy p{font-size:clamp(20px,5.5vw,24px)}
+  h1{font-size:clamp(36px,9.5vw,46px);line-height:1.2;margin:14px 0}
+  .lead{font-size:16px;line-height:1.9}
+  .eyebrow{font-size:12px}
+  .actions{gap:9px;margin-top:22px}
+  .btn{min-height:48px;padding:12px 16px}
+  .section{padding:42px 0}
+  .sectionhead{margin-bottom:22px}
+  .sectionhead h2{font-size:clamp(25px,6.8vw,31px);line-height:1.45}
+  .sectionhead p,.card p,.step p{font-size:15px;line-height:1.9}
+  .card{padding:21px;border-radius:19px;min-height:0}
+  .card h3{font-size:22px}
+  .card button.btn{width:100%;min-height:48px}
+  #support-wallets .cards{grid-template-columns:1fr}
+  #support-wallets p[dir="ltr"]{font-size:13px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word}
+  .steps{gap:10px}
+  .step{padding:17px 4px}
+  .gallery-grid{grid-template-columns:1fr;gap:16px}
+  .gallery-card{border-radius:18px}
+  .gallery-card img{height:auto;aspect-ratio:16/10;object-fit:cover}
+  .gallery-card figcaption{padding:14px 15px;font-size:14px;line-height:1.85}
+  .gallery-note{font-size:14px;line-height:1.9}
+  .visual-copy small,.tiny{font-size:12px}
+  .footer{padding:32px 0}
+  .footer p{font-size:14px;line-height:1.85}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 24px)}
+  .brand{font-size:12px}
+  .mark{width:34px;height:34px;flex-basis:34px}
+  .lang{font-size:11px;padding:7px 8px}
+  .navlinks{font-size:11px;gap:8px}
+  h1{font-size:35px}
+  .gallery-card img{aspect-ratio:4/3}
+}
+
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="#mission" data-fa="ماموریت ما" data-en="Our mission">ماموریت ما</a><a href="#paths" data-fa="مسیرهای کمک" data-en="Ways to help">مسیرهای کمک</a><a href="#principles" data-fa="شفافیت" data-en="Transparency">شفافیت</a></nav><button class="lang" id="lang" type="button" aria-label="View this website in Persian">فارسی · View in Persian</button></header>
