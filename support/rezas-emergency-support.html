@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14231f">
+<meta name="description" content="اطلاعات واریز برای حمایت اضطراری مستقیم از رضا نجار تربتی.">
+<title>حمایت اضطراری مستقیم | Many Paths, One Help</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172923;--muted:#66756e;--cream:#f6f4ed;--paper:#fffefa;--green:#1d5b48;--line:#e6e5dc;--orange:#d9784b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Vazirmatn,sans-serif;line-height:1.9}.wrap{width:min(760px,calc(100% - 32px));margin:auto}a{color:inherit;text-decoration:none}
+header{padding:18px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center}
+main{padding:30px 0 70px}.eyebrow{color:var(--green);font-size:13px;font-weight:700}h1{font-size:clamp(29px,7vw,44px);line-height:1.4;margin:12px 0}.intro{color:var(--muted);font-size:16px}
+.notice,.details{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin:20px 0}.notice{border-right:4px solid var(--orange)}.details h2{font-size:21px;margin:0 0 14px}.field{padding:13px 0;border-bottom:1px solid var(--line)}.field:last-child{border:0}.label{display:block;color:var(--muted);font-size:13px}.value{font-size:18px;font-weight:700;overflow-wrap:anywhere;direction:ltr;text-align:right;unicode-bidi:plaintext}.copy{margin-top:8px;border:0;border-radius:999px;background:var(--green);color:white;padding:9px 16px;font:inherit;cursor:pointer}.small{font-size:13px;color:var(--muted)}footer{padding:0 0 35px;color:var(--muted);font-size:13px}
+</style></head>
+<body><div class="wrap"><header><a class="brand" href="../index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a></header>
+<main><span class="eyebrow">حمایت مستقیم و اضطراری</span><h1>اگر مایل به حمایت از رضا هستید</h1>
+<p class="intro">این صفحه برای افرادی است که می‌خواهند در شرایط مالی فوری، مستقیماً از رضا نجار تربتی حمایت کنند؛ تا بتواند از تعهدات سررسیدشده عبور کند و امکان ادامه فعالیت و تأمین معاش خود و خانواده‌اش را حفظ کند.</p>
+<div class="notice"><strong>شفافیت درباره مقصد کمک</strong><p>واریزهای این صفحه به شخص رضا نجار تربتی تعلق دارد و کمک مالی به مؤسسه یا صندوق توزیع کمک میان افراد بی‌خانمان نیست. این حمایت برای وضعیت شخصی و معیشتی و حفظ کسب‌وکار اوست. مشارکت کاملاً داوطلبانه است.</p></div>
+<section class="details"><h2>واریز ریالی — بانک سینا</h2>
+<div class="field"><span class="label">نام صاحب حساب</span><div class="value" dir="rtl">رضا نجار تربتی</div></div>
+<div class="field"><span class="label">شماره کارت</span><div class="value" id="card">6393461065795565</div><button class="copy" onclick="copyText('card',this)">کپی شماره کارت</button></div>
+<div class="field"><span class="label">شماره شبا</span><div class="value" id="iban">IR490590024877805670452001</div><button class="copy" onclick="copyText('iban',this)">کپی شماره شبا</button></div>
+<p class="small">پیش از واریز، نام صاحب حساب را در اپلیکیشن بانکی خود بررسی کنید.</p>
+</section>
+<section class="details"><h2>حمایت با تتر (USDT)</h2>
+<div class="field"><span class="label">شبکه TRON — TRC20</span><div class="value" id="tron">TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF</div><button class="copy" onclick="copyText('tron',this)">کپی آدرس TRC20</button></div>
+<div class="field"><span class="label">شبکه BNB Smart Chain — BEP20</span><div class="value" id="bnb">0x60dBeD7257Ae5848A33e548075A8D5269724aEf5</div><button class="copy" onclick="copyText('bnb',this)">کپی آدرس BEP20</button></div>
+<p class="small">شبکه انتخابی باید دقیقاً با شبکه کیف پول مبدأ یکسان باشد. ارسال روی شبکه اشتباه ممکن است باعث از دست رفتن دارایی شود. این آدرس‌ها متعلق به رضا هستند.</p>
+</section>
+<p class="small">اگر کمکی انجام دادید، لطفاً رسید یا شناسه تراکنش را برای رضا نگه دارید تا امکان پیگیری و تأیید واریز وجود داشته باشد.</p>
+</main><footer>Many Paths, One Help · حمایت مستقیم و داوطلبانه</footer></div>
+<script>async function copyText(id,button){const value=document.getElementById(id).textContent.trim();try{await navigator.clipboard.writeText(value);button.textContent='کپی شد';}catch(e){window.prompt('آدرس را کپی کنید',value)}setTimeout(()=>button.textContent=button.dataset.original||'کپی',1600)}</script>
+</body></html>
