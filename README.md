@@ -12,6 +12,9 @@ The current site is intentionally a lightweight static page so it can be publish
 - Source of truth: this GitHub repository.
 - Hosting and deployment: Cloudflare Pages, connected directly to the GitHub repository.
 - Netlify is not part of the build, hosting, or deployment workflow.
-- For the static landing page, configure Cloudflare Pages with the appropriate static output/publish directory for the selected build setup.
+- Cloudflare Pages framework preset: None.
+- Build command: `bun run build:static`.
+- Build output directory: `dist`.
+- The static build copies `index.html`, `assets/`, and `public/` into `dist/`; it does not run the TanStack/Worker deployment pipeline.
 
 The existing application source remains in the repository for future development.
