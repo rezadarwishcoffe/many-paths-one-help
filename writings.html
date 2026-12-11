@@ -11,6 +11,45 @@ footer{padding:30px 0 45px;color:var(--muted);font-size:13px}
 @media(max-width:680px){header{flex-wrap:wrap}.navlinks{order:3;flex:0 0 100%;gap:12px;overflow-x:auto;white-space:nowrap;padding:6px 0}.hero{padding:25px 0 12px}.intro{font-size:15px}.cards,.gallery{grid-template-columns:1fr}.card img,.gallery img{height:auto;aspect-ratio:16/10}.panel{padding:18px}.lang{font-size:12px}}
 
 label{display:block;font-weight:700;margin:12px 0 7px}input,textarea{width:100%;border:1px solid var(--line);border-radius:14px;background:white;padding:13px 15px;font:inherit;font-size:16px}textarea{min-height:190px;resize:vertical;line-height:2}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button.save{background:var(--green);color:white;border:0;border-radius:999px;padding:11px 20px;min-height:46px;font:inherit;font-weight:700}button.backup{background:#e8efe7;color:var(--green);border:0;border-radius:999px;padding:11px 20px;min-height:46px;font:inherit;font-weight:700}.entry{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}.entry p{white-space:pre-wrap;overflow-wrap:anywhere}.entry small{color:var(--muted)}.entry button{border:0;border-radius:999px;padding:7px 12px;margin-inline-end:6px}.privacy{background:#f0eadf;border-radius:14px;padding:14px;font-size:13px;color:var(--muted)}
+
+/* Navigation and touch-friendly controls */
+.navlinks a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 13px;border-radius:13px;
+  color:var(--green,#1d5b48);background:#e8efe7;
+  border:1px solid #d5e2d5;font-weight:750;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.navlinks a:nth-child(3n+2){background:#fff0e7;border-color:#f1d8c8;color:#a94f2c}
+.navlinks a:nth-child(3n){background:#eef1d9;border-color:#dfe5bb;color:#53652a}
+.navlinks a:hover,.navlinks a:focus-visible{
+  transform:translateY(-2px);background:var(--green,#1d5b48);
+  color:#fff;box-shadow:0 5px 14px #173c2b24;outline:none;
+}
+.btn,.btn:visited,a.more,button.save,button.backup{
+  font-weight:800;letter-spacing:.1px;
+}
+.btn{
+  min-height:50px;padding:12px 23px;border:0;
+  box-shadow:0 5px 14px #173c2b20;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.btn:hover,.btn:focus-visible,a.more:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 8px 18px #173c2b25;
+}
+a.more{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;
+  border-radius:12px;background:#e8efe7;color:var(--green)!important;
+}
+button, input[type="button"],input[type="submit"]{cursor:pointer}
+@media(max-width:760px){
+  .navlinks{gap:9px!important;padding:9px 0 12px!important}
+  .navlinks a{min-height:44px;padding:9px 14px;font-size:14px;border-radius:14px;flex:0 0 auto}
+  .btn{width:100%;min-height:54px;padding:13px 18px;font-size:16px;border-radius:16px}
+  a.more{min-height:44px;padding:10px 14px;font-size:15px}
+  .actions{gap:11px}
+}
+
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a><a href="distribution.html" data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</a><a href="cooking.html" data-fa="پخت غذا" data-en="Cooking">پخت غذا</a><a href="recovery.html" data-fa="روایت بهبودی" data-en="Recovery stories">روایت بهبودی</a><a href="healthcare.html" data-fa="خدمات درمانی" data-en="Healthcare">خدمات درمانی</a><a href="gallery.html" data-fa="گالری تصاویر" data-en="Photo gallery">گالری تصاویر</a></nav><button class="lang" id="lang">English</button></header><main><section class="hero"><span class="eyebrow" data-fa="روایت شخصی · دفتر دل‌نوشته‌ها" data-en="PERSONAL STORY · PRIVATE NOTEBOOK">روایت شخصی · دفتر دل‌نوشته‌ها</span><h1 data-fa="کارتن‌خوابی که آرزوی مرگ داشت، اما امروز زندگی می‌بخشد" data-en="The man who once wished for death, now gives life">کارتن‌خوابی که آرزوی مرگ داشت، اما امروز زندگی می‌بخشد</h1><p class="intro" data-fa="اینجا می‌توانی هر وقت خواستی چند خط بنویسی؛ از خاطره‌ها، روزهای سخت، امید و هر چیزی که روی دلت مانده است." data-en="Come here whenever you want to write a few lines about memories, difficult days, hope, or anything on your mind.">اینجا می‌توانی هر وقت خواستی چند خط بنویسی؛ از خاطره‌ها، روزهای سخت، امید و هر چیزی که روی دلت مانده است.</p></section><section class="panel"><form id="form"><label for="title" data-fa="عنوان (اختیاری)" data-en="Title (optional)">عنوان (اختیاری)</label><input id="title" maxlength="120"><label for="body" data-fa="دل‌نوشته‌ات" data-en="Your writing">دل‌نوشته‌ات</label><textarea id="body" required></textarea><div class="actions"><button class="save" type="submit" data-fa="ذخیره روی این دستگاه" data-en="Save on this device">ذخیره روی این دستگاه</button><button class="backup" type="button" id="backup" data-fa="دریافت نسخه پشتیبان" data-en="Export backup">دریافت نسخه پشتیبان</button></div></form><p class="privacy" data-fa="حریم خصوصی: نوشته‌ها فعلاً فقط در همین مرورگر و همین دستگاه ذخیره می‌شوند؛ به سرور ارسال نمی‌شوند و برای عموم قابل مشاهده نیستند. با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند؛ نسخه پشتیبان بگیر." data-en="Privacy: entries are stored only in this browser on this device. They are not sent to a server or visible to the public. Clearing browser data may erase them; export a backup.">حریم خصوصی: نوشته‌ها فعلاً فقط در همین مرورگر و همین دستگاه ذخیره می‌شوند؛ به سرور ارسال نمی‌شوند و برای عموم قابل مشاهده نیستند. با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند؛ نسخه پشتیبان بگیر.</p></section><h2 data-fa="نوشته‌های ذخیره‌شده" data-en="Saved entries">نوشته‌های ذخیره‌شده</h2><div id="entries"></div></main><footer data-fa="این دفتر شخصی است؛ نوشته‌ها بدون تصمیم خودت عمومی نمی‌شوند." data-en="This is a private notebook. Your entries are not public unless you choose to share them.">این دفتر شخصی است؛ نوشته‌ها بدون تصمیم خودت عمومی نمی‌شوند.</footer></div><script>
 const KEY='mph-private-notes-v1';let en=false;let items=[];const $=id=>document.getElementById(id);
 try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
