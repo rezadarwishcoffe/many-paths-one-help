@@ -9,6 +9,45 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--green);color:white;font-weight:700}
 footer{padding:30px 0 45px;color:var(--muted);font-size:13px}
 @media(max-width:680px){header{flex-wrap:wrap}.navlinks{order:3;flex:0 0 100%;gap:12px;overflow-x:auto;white-space:nowrap;padding:6px 0}.hero{padding:25px 0 12px}.intro{font-size:15px}.cards,.gallery{grid-template-columns:1fr}.card img,.gallery img{height:auto;aspect-ratio:16/10}.panel{padding:18px}.lang{font-size:12px}}
+
+/* Navigation and touch-friendly controls */
+.navlinks a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 13px;border-radius:13px;
+  color:var(--green,#1d5b48);background:#e8efe7;
+  border:1px solid #d5e2d5;font-weight:750;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.navlinks a:nth-child(3n+2){background:#fff0e7;border-color:#f1d8c8;color:#a94f2c}
+.navlinks a:nth-child(3n){background:#eef1d9;border-color:#dfe5bb;color:#53652a}
+.navlinks a:hover,.navlinks a:focus-visible{
+  transform:translateY(-2px);background:var(--green,#1d5b48);
+  color:#fff;box-shadow:0 5px 14px #173c2b24;outline:none;
+}
+.btn,.btn:visited,a.more,button.save,button.backup{
+  font-weight:800;letter-spacing:.1px;
+}
+.btn{
+  min-height:50px;padding:12px 23px;border:0;
+  box-shadow:0 5px 14px #173c2b20;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.btn:hover,.btn:focus-visible,a.more:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 8px 18px #173c2b25;
+}
+a.more{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;
+  border-radius:12px;background:#e8efe7;color:var(--green)!important;
+}
+button, input[type="button"],input[type="submit"]{cursor:pointer}
+@media(max-width:760px){
+  .navlinks{gap:9px!important;padding:9px 0 12px!important}
+  .navlinks a{min-height:44px;padding:9px 14px;font-size:14px;border-radius:14px;flex:0 0 auto}
+  .btn{width:100%;min-height:54px;padding:13px 18px;font-size:16px;border-radius:16px}
+  a.more{min-height:44px;padding:10px 14px;font-size:15px}
+  .actions{gap:11px}
+}
+
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a><a href="distribution.html" data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</a><a href="cooking.html" data-fa="پخت غذا" data-en="Meal preparation">پخت غذا</a><a href="recovery.html" data-fa="روایت بهبودی" data-en="Recovery stories">روایت بهبودی</a><a href="healthcare.html" data-fa="خدمات درمانی" data-en="Healthcare">خدمات درمانی</a><a href="writings.html" data-fa="دل‌نوشته‌ها" data-en="My writing">دل‌نوشته‌ها</a><a href="gallery.html" data-fa="گالری تصاویر" data-en="Photo gallery">گالری تصاویر</a></nav><button class="lang" id="lang">English</button></header><main><section class="hero"><span class="eyebrow" data-fa="Many Paths · One Help" data-en="Many Paths · One Help">Many Paths · One Help</span><h1 data-fa="خدمات درمانی و همراهی سلامت" data-en="Healthcare and health support">خدمات درمانی و همراهی سلامت</h1><p class="intro" data-fa="این صفحه برای ثبت خدمات درمانی، ارجاع به مراکز معتبر، تهیه دارو و همراهی افراد در دسترسی به مراقبت‌های سلامت در نظر گرفته شده است." data-en="This page is intended to document healthcare support, referrals to trusted providers, help accessing prescribed medicines and assistance reaching health services.">این صفحه برای ثبت خدمات درمانی، ارجاع به مراکز معتبر، تهیه دارو و همراهی افراد در دسترسی به مراقبت‌های سلامت در نظر گرفته شده است.</p></section><div class="cards"><article class="card"><div class="card-body"><h2 data-fa="دسترسی به درمان" data-en="Access to care">دسترسی به درمان</h2><p data-fa="اطلاعات مراکز درمانی و مسیرهای مراجعه پس از بررسی و تأیید منتشر خواهد شد." data-en="Information about clinics and referral routes will be published after review and verification.">اطلاعات مراکز درمانی و مسیرهای مراجعه پس از بررسی و تأیید منتشر خواهد شد.</p></div></article><article class="card"><div class="card-body"><h2 data-fa="دارو و پیگیری" data-en="Medication and follow-up">دارو و پیگیری</h2><p data-fa="گزارش کمک در تهیه داروهای تجویزشده و پیگیری درمان، بدون نمایش نسخه یا اطلاعات پزشکی شخصی." data-en="Reports on help accessing prescribed medicines and follow-up, without exposing prescriptions or private medical information.">گزارش کمک در تهیه داروهای تجویزشده و پیگیری درمان، بدون نمایش نسخه یا اطلاعات پزشکی شخصی.</p></div></article></div><div class="panel"><p data-fa="در حال حاضر گزارش تصویری درمانیِ بررسی‌شده‌ای برای انتشار در آرشیو موجود نیست. هیچ خدمت پزشکی یا درمانی را بدون وجود تیم متخصص و هماهنگی معتبر، قطعی یا فعال معرفی نمی‌کنیم." data-en="There are currently no reviewed healthcare photographs available for publication. No medical service will be described as active unless qualified professionals and verified arrangements are in place.">در حال حاضر گزارش تصویری درمانیِ بررسی‌شده‌ای برای انتشار در آرشیو موجود نیست.</p></div><section class="panel" aria-labelledby="medical-report-title"><h2 id="medical-report-title" data-fa="آنچه در گزارش دوسالانه ثبت شده است" data-en="What the two-year report records">آنچه در گزارش دوسالانه ثبت شده است</h2><p data-fa="گزارش دوسالانه جمعیت مردمی سنا، فعالیت کمیته خدمات درمانی و پزشکی را در چند محور ثبت کرده است: واحد بهداری، خدمات دندان‌پزشکی، بهداشت محیط و همکاری با سازمان پزشکان بدون مرز (MSF). در گزارش، هماهنگی برای معاینه و پیگیری پزشکی، ارجاع افراد به خدمات تخصصی و پیگیری برخی آزمایش‌ها نیز آمده است. این مطالب بازتاب‌دهنده فعالیت‌های ثبت‌شده در دوره گزارش هستند و به‌معنای ارائه یا تضمین خدمات درمانی در زمان حاضر نیستند." data-en="The SENA two-year report records the work of its medical services committee across several areas: the clinic, dental care, environmental health, and cooperation with Médecins Sans Frontières (MSF). It also documents medical coordination, referrals for specialist care, and follow-up on some tests. These are activities recorded for the reporting period; they do not imply that the same services are currently available or guaranteed.">گزارش دوسالانه جمعیت مردمی سنا، فعالیت کمیته خدمات درمانی و پزشکی را در چند محور ثبت کرده است: واحد بهداری، خدمات دندان‌پزشکی، بهداشت محیط و همکاری با سازمان پزشکان بدون مرز (MSF). در گزارش، هماهنگی برای معاینه و پیگیری پزشکی، ارجاع افراد به خدمات تخصصی و پیگیری برخی آزمایش‌ها نیز آمده است. این مطالب بازتاب‌دهنده فعالیت‌های ثبت‌شده در دوره گزارش هستند و به‌معنای ارائه یا تضمین خدمات درمانی در زمان حاضر نیستند.</p><p class="gallery-note" data-fa="برای حفظ حریم خصوصی، نام افراد و جزئیات تشخیصیِ درج‌شده در نسخه آرشیوی گزارش در این صفحه بازنشر نمی‌شود." data-en="To protect privacy, individual names and diagnostic details from the archival report are not reproduced here.">برای حفظ حریم خصوصی، نام افراد و جزئیات تشخیصیِ درج‌شده در نسخه آرشیوی گزارش در این صفحه بازنشر نمی‌شود.</p></section></main><footer data-fa="با حفظ کرامت انسانی، صداقت و پاسخ‌گویی." data-en="With dignity, honesty and accountability.">با حفظ کرامت انسانی، صداقت و پاسخ‌گویی.</footer></div><script>
 let en=false;document.getElementById('lang').addEventListener('click',()=>{en=!en;document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';document.querySelectorAll('[data-fa][data-en]').forEach(x=>{x.innerHTML=en?x.dataset.en:x.dataset.fa});document.getElementById('lang').textContent=en?'فارسی':'English';});
 </script></body></html>
