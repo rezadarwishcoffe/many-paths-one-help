@@ -9,6 +9,45 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--green);color:white;font-weight:700}
 footer{padding:30px 0 45px;color:var(--muted);font-size:13px}
 @media(max-width:680px){header{flex-wrap:wrap}.navlinks{order:3;flex:0 0 100%;gap:12px;overflow-x:auto;white-space:nowrap;padding:6px 0}.hero{padding:25px 0 12px}.intro{font-size:15px}.cards,.gallery{grid-template-columns:1fr}.card img,.gallery img{height:auto;aspect-ratio:16/10}.panel{padding:18px}.lang{font-size:12px}}
+
+/* Navigation and touch-friendly controls */
+.navlinks a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 13px;border-radius:13px;
+  color:var(--green,#1d5b48);background:#e8efe7;
+  border:1px solid #d5e2d5;font-weight:750;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.navlinks a:nth-child(3n+2){background:#fff0e7;border-color:#f1d8c8;color:#a94f2c}
+.navlinks a:nth-child(3n){background:#eef1d9;border-color:#dfe5bb;color:#53652a}
+.navlinks a:hover,.navlinks a:focus-visible{
+  transform:translateY(-2px);background:var(--green,#1d5b48);
+  color:#fff;box-shadow:0 5px 14px #173c2b24;outline:none;
+}
+.btn,.btn:visited,a.more,button.save,button.backup{
+  font-weight:800;letter-spacing:.1px;
+}
+.btn{
+  min-height:50px;padding:12px 23px;border:0;
+  box-shadow:0 5px 14px #173c2b20;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.btn:hover,.btn:focus-visible,a.more:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 8px 18px #173c2b25;
+}
+a.more{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;
+  border-radius:12px;background:#e8efe7;color:var(--green)!important;
+}
+button, input[type="button"],input[type="submit"]{cursor:pointer}
+@media(max-width:760px){
+  .navlinks{gap:9px!important;padding:9px 0 12px!important}
+  .navlinks a{min-height:44px;padding:9px 14px;font-size:14px;border-radius:14px;flex:0 0 auto}
+  .btn{width:100%;min-height:54px;padding:13px 18px;font-size:16px;border-radius:16px}
+  a.more{min-height:44px;padding:10px 14px;font-size:15px}
+  .actions{gap:11px}
+}
+
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a><a href="distribution.html" data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</a><a href="cooking.html" data-fa="پخت غذا" data-en="Meal preparation">پخت غذا</a><a href="recovery.html" data-fa="روایت بهبودی" data-en="Recovery stories">روایت بهبودی</a><a href="healthcare.html" data-fa="خدمات درمانی" data-en="Healthcare">خدمات درمانی</a><a href="writings.html" data-fa="دل‌نوشته‌ها" data-en="My writing">دل‌نوشته‌ها</a><a href="gallery.html" data-fa="گالری تصاویر" data-en="Photo gallery">گالری تصاویر</a></nav><button class="lang" id="lang">English</button></header><main><section class="hero"><span class="eyebrow" data-fa="Many Paths · One Help" data-en="Many Paths · One Help">Many Paths · One Help</span><h1 data-fa="روایت افراد بهبودیافته؛ مسیر هر انسان یگانه است" data-en="Recovery stories: every journey is unique">روایت افراد بهبودیافته؛ مسیر هر انسان یگانه است</h1><p class="intro" data-fa="این بخش برای روایت تجربه‌های افرادی است که مسیر تازه‌ای در زندگی ساخته‌اند. انتشار هر روایت یا تصویر با رضایت روشن صاحب آن و بدون افشای اطلاعات خصوصی انجام می‌شود." data-en="This section is for stories from people who have built a new path in life. Every story or photograph will be shared only with the person's informed consent and without exposing private information.">این بخش برای روایت تجربه‌های افرادی است که مسیر تازه‌ای در زندگی ساخته‌اند. انتشار هر روایت یا تصویر با رضایت روشن صاحب آن و بدون افشای اطلاعات خصوصی انجام می‌شود.</p></section><div class="panel"><h2 data-fa="هر روایت، با اجازه صاحب روایت" data-en="Every story belongs to its author">هر روایت، با اجازه صاحب روایت</h2><p data-fa="بهبودی یک برچسب ساده یا مسیر یکسان برای همه نیست. اینجا قرار است از تجربه‌ها، دشواری‌ها، حمایت‌های مؤثر و قدم‌های کوچک رو به جلو گفته شود؛ نه اینکه درباره کسی بدون اجازه قضاوت یا ادعایی مطرح شود." data-en="Recovery is not a simple label or the same path for everyone. This space will share experiences, challenges, helpful support and small steps forward—never assumptions or claims about someone without permission.">بهبودی یک برچسب ساده یا مسیر یکسان برای همه نیست. اینجا قرار است از تجربه‌ها، دشواری‌ها، حمایت‌های مؤثر و قدم‌های کوچک رو به جلو گفته شود؛ نه اینکه درباره کسی بدون اجازه قضاوت یا ادعایی مطرح شود.</p></div><div class="panel"><h2 data-fa="در انتظار روایت‌های تأییدشده" data-en="Awaiting verified stories">در انتظار روایت‌های تأییدشده</h2><p data-fa="هنوز روایت مستقلی که انتشار عمومی آن با رضایت صاحبش تأیید شده باشد در این صفحه قرار نگرفته است. به‌محض آماده‌شدن روایت‌ها، این بخش به‌روزرسانی می‌شود." data-en="No individual story has yet been cleared for public sharing with the person's consent. This section will be updated when stories are ready.">هنوز روایت مستقلی که انتشار عمومی آن با رضایت صاحبش تأیید شده باشد در این صفحه قرار نگرفته است.</p></div></main><footer data-fa="با حفظ کرامت انسانی، صداقت و پاسخ‌گویی." data-en="With dignity, honesty and accountability.">با حفظ کرامت انسانی، صداقت و پاسخ‌گویی.</footer></div><script>
 let en=false;document.getElementById('lang').addEventListener('click',()=>{en=!en;document.documentElement.lang=en?'en':'fa';document.documentElement.dir=en?'ltr':'rtl';document.querySelectorAll('[data-fa][data-en]').forEach(x=>{x.innerHTML=en?x.dataset.en:x.dataset.fa});document.getElementById('lang').textContent=en?'فارسی':'English';});
 </script></body></html>
