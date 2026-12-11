@@ -30,7 +30,7 @@ jobs:
       - name: Verify static output
         run: |
           set -eu
-          for page in index.html cooking.html distribution.html healthcare.html recovery.html other-help.html writings.html; do
+          for page in index.html cooking.html distribution.html gallery.html healthcare.html recovery.html other-help.html writings.html; do
             test -s "dist/$page"
           done
           test -s dist/support/rezas-emergency-support.html
