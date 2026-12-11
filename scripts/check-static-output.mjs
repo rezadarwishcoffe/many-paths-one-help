@@ -18,7 +18,7 @@ if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/");
 const missing = [];
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
-  const refs = html.matchAll(/(?:src|href)\\s*=\\s*["']([^"'#]+)["']/gi);
+  const refs = html.matchAll(/(?:src|href)\s*=\s*["']([^"'#]+)["']/gi);
   for (const [, raw] of refs) {
     if (/^(?:https?:|mailto:|tel:|data:|javascript:|\/)/i.test(raw)) continue;
     const target = path.resolve(path.dirname(file), decodeURIComponent(raw.split("?")[0]));
