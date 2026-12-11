@@ -36,3 +36,5 @@ jobs:
           test -s dist/support/rezas-emergency-support.html
           test -d dist/assets/images/original
           echo "All expected pages and image directories are present."
+      - name: Check local links and assets
+        run: node scripts/check-static-output.mjs
