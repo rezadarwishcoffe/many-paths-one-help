@@ -19,6 +19,45 @@ figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radi
 footer{padding:28px 0 42px;color:var(--muted);font-size:13px}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){header{flex-wrap:wrap}.navlinks{order:3;flex:0 0 100%;gap:11px;overflow-x:auto;white-space:nowrap;padding:6px 0}.gallery{grid-template-columns:1fr}.hero{padding:24px 0 12px}figure img{aspect-ratio:16/10}}
+
+/* Navigation and touch-friendly controls */
+.navlinks a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 13px;border-radius:13px;
+  color:var(--green,#1d5b48);background:#e8efe7;
+  border:1px solid #d5e2d5;font-weight:750;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.navlinks a:nth-child(3n+2){background:#fff0e7;border-color:#f1d8c8;color:#a94f2c}
+.navlinks a:nth-child(3n){background:#eef1d9;border-color:#dfe5bb;color:#53652a}
+.navlinks a:hover,.navlinks a:focus-visible{
+  transform:translateY(-2px);background:var(--green,#1d5b48);
+  color:#fff;box-shadow:0 5px 14px #173c2b24;outline:none;
+}
+.btn,.btn:visited,a.more,button.save,button.backup{
+  font-weight:800;letter-spacing:.1px;
+}
+.btn{
+  min-height:50px;padding:12px 23px;border:0;
+  box-shadow:0 5px 14px #173c2b20;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.btn:hover,.btn:focus-visible,a.more:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 8px 18px #173c2b25;
+}
+a.more{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;
+  border-radius:12px;background:#e8efe7;color:var(--green)!important;
+}
+button, input[type="button"],input[type="submit"]{cursor:pointer}
+@media(max-width:760px){
+  .navlinks{gap:9px!important;padding:9px 0 12px!important}
+  .navlinks a{min-height:44px;padding:9px 14px;font-size:14px;border-radius:14px;flex:0 0 auto}
+  .btn{width:100%;min-height:54px;padding:13px 18px;font-size:16px;border-radius:16px}
+  a.more{min-height:44px;padding:10px 14px;font-size:15px}
+  .actions{gap:11px}
+}
+
 </style></head>
 <body><div class="wrap">
 <header><a class="brand" href="index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a>
