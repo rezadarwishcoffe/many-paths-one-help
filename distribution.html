@@ -9,6 +9,45 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--green);color:white;font-weight:700}
 footer{padding:30px 0 45px;color:var(--muted);font-size:13px}
 @media(max-width:680px){header{flex-wrap:wrap}.navlinks{order:3;flex:0 0 100%;gap:12px;overflow-x:auto;white-space:nowrap;padding:6px 0}.hero{padding:25px 0 12px}.intro{font-size:15px}.cards,.gallery{grid-template-columns:1fr}.card img,.gallery img{height:auto;aspect-ratio:16/10}.panel{padding:18px}.lang{font-size:12px}}
+
+/* Navigation and touch-friendly controls */
+.navlinks a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:8px 13px;border-radius:13px;
+  color:var(--green,#1d5b48);background:#e8efe7;
+  border:1px solid #d5e2d5;font-weight:750;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.navlinks a:nth-child(3n+2){background:#fff0e7;border-color:#f1d8c8;color:#a94f2c}
+.navlinks a:nth-child(3n){background:#eef1d9;border-color:#dfe5bb;color:#53652a}
+.navlinks a:hover,.navlinks a:focus-visible{
+  transform:translateY(-2px);background:var(--green,#1d5b48);
+  color:#fff;box-shadow:0 5px 14px #173c2b24;outline:none;
+}
+.btn,.btn:visited,a.more,button.save,button.backup{
+  font-weight:800;letter-spacing:.1px;
+}
+.btn{
+  min-height:50px;padding:12px 23px;border:0;
+  box-shadow:0 5px 14px #173c2b20;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.btn:hover,.btn:focus-visible,a.more:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 8px 18px #173c2b25;
+}
+a.more{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;
+  border-radius:12px;background:#e8efe7;color:var(--green)!important;
+}
+button, input[type="button"],input[type="submit"]{cursor:pointer}
+@media(max-width:760px){
+  .navlinks{gap:9px!important;padding:9px 0 12px!important}
+  .navlinks a{min-height:44px;padding:9px 14px;font-size:14px;border-radius:14px;flex:0 0 auto}
+  .btn{width:100%;min-height:54px;padding:13px 18px;font-size:16px;border-radius:16px}
+  a.more{min-height:44px;padding:10px 14px;font-size:15px}
+  .actions{gap:11px}
+}
+
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a><a href="distribution.html" data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</a><a href="cooking.html" data-fa="پخت غذا" data-en="Meal preparation">پخت غذا</a><a href="recovery.html" data-fa="روایت بهبودی" data-en="Recovery stories">روایت بهبودی</a><a href="healthcare.html" data-fa="خدمات درمانی" data-en="Healthcare">خدمات درمانی</a><a href="writings.html" data-fa="دل‌نوشته‌ها" data-en="My writing">دل‌نوشته‌ها</a><a href="gallery.html" data-fa="گالری تصاویر" data-en="Photo gallery">گالری تصاویر</a></nav><button class="lang" id="lang">English</button></header><main><section class="hero"><span class="eyebrow" data-fa="Many Paths · One Help" data-en="Many Paths · One Help">Many Paths · One Help</span><h1 data-fa="توزیع غذا؛ رساندن یک وعده با احترام" data-en="Food distribution: delivering a meal with dignity">توزیع غذا؛ رساندن یک وعده با احترام</h1><p class="intro" data-fa="در این صفحه گزارش‌های تصویری و روایت‌های مربوط به آماده‌سازی بسته‌ها و رساندن غذا گردآوری می‌شود. توضیحات فقط بر پایه آنچه در تصاویر و گزارش‌های تأییدشده دیده می‌شود نوشته می‌شوند." data-en="This page gathers photo reports and stories about packing and delivering meals. Captions are limited to what can be seen in reviewed photographs and verified reports.">در این صفحه گزارش‌های تصویری و روایت‌های مربوط به آماده‌سازی بسته‌ها و رساندن غذا گردآوری می‌شود. توضیحات فقط بر پایه آنچه در تصاویر و گزارش‌های تأییدشده دیده می‌شود نوشته می‌شوند.</p></section><div class="gallery">
 <figure><img src="assets/images/original/IMG-20250604-WA0003.jpeg" alt="نمای بیرونی قهوه‌فروشی درویش، محل توزیع غذا"><figcaption data-fa="محل توزیع غذا؛ قهوه‌فروشی درویش — محل اجرای برنامه توزیع غذا به همت رضا درویش." data-en="Food distribution location: Darvish Coffee — the site of the meal-distribution activity organized by Reza Darvish.">محل توزیع غذا؛ قهوه‌فروشی درویش — محل اجرای برنامه توزیع غذا به همت رضا درویش.</figcaption></figure>
 <figure><img src="assets/images/original/IMG-20240105-WA0008.jpg" alt="چند ظرف غذای آماده کنار هم"><figcaption data-fa="ظرف‌های غذای آماده — چند ظرف یک‌بارمصرف حاوی غذای پخته، آماده برای بسته‌بندی یا جابه‌جایی." data-en="Prepared meal containers — Disposable containers holding cooked food, ready for packing or transport.">ظرف‌های غذای آماده — چند ظرف یک‌بارمصرف حاوی غذای پخته، آماده برای بسته‌بندی یا جابه‌جایی.</figcaption></figure>
