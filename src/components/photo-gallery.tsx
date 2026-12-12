@@ -53,7 +53,7 @@ export function PhotoGallery({ compact = false }: { compact?: boolean }) {
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {photos.map((photo) => (
-            <figure key={photo.title.en} className="overflow-hidden rounded-xl border border-border bg-background shadow-sm">
+            <figure key={photo.title.en} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
               <img src={photo.src} alt={photo.alt[lang]} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
               <figcaption className="p-5 sm:p-6">
                 <h3 className="font-display text-xl">{photo.title[lang]}</h3>

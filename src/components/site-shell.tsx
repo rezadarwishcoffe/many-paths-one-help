@@ -46,8 +46,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {common.skip}
       </a>
 
-      <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-border/80 bg-card/95 shadow-sm backdrop-blur-sm">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 sm:flex sm:justify-between sm:px-8">
           <Link to="/" className="group min-w-0" aria-label={`${common.brand} — ${common.home}`}>
             <span className="block font-display text-lg font-semibold leading-tight text-primary group-hover:underline group-hover:underline-offset-4 sm:text-xl">
               {common.brand}
@@ -59,7 +59,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setLang(lang === "en" ? "fa" : "en")}
             aria-label={common.switchLabel}
-            className="min-h-10 shrink-0 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="min-h-12 shrink-0 rounded-xl border border-primary bg-primary px-4 py-2 text-base font-bold text-primary-foreground shadow-raised transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             {common.toggle}
           </Button>
@@ -68,7 +68,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <nav aria-label={common.navigation} className="mx-auto hidden max-w-7xl items-center gap-1 border-t border-border/60 px-6 py-2 md:flex lg:px-8">
           <NavLink to="/" label={common.home} />
           <details className="group relative">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-1 rounded-xl border border-primary/10 bg-secondary px-4 py-2 text-base font-bold text-secondary-foreground shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground [&::-webkit-details-marker]:hidden">
               {common.services}
               <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
             </summary>
@@ -92,7 +92,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </nav>
 
         <details className="border-t border-border/60 md:hidden">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-5 py-2.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
+          <summary className="m-3 flex min-h-12 cursor-pointer list-none items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-base font-bold text-primary-foreground shadow-raised [&::-webkit-details-marker]:hidden">
             <Menu aria-hidden="true" className="size-4" />
             {common.menu}
           </summary>
@@ -149,7 +149,7 @@ function NavLink({ to, label }: { to: AppPath; label: string }) {
       to={to}
       activeProps={{ className: "bg-secondary text-primary" }}
       activeOptions={{ exact: to === "/" }}
-      className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-primary"
+      className="inline-flex min-h-12 items-center rounded-xl border border-primary/10 bg-secondary px-4 py-2 text-base font-bold text-secondary-foreground shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
     >
       {label}
     </Link>
@@ -163,7 +163,7 @@ function MobileLink({ to, label }: { to: AppPath; label: string }) {
       onClick={closeDetails}
       activeProps={{ className: "bg-secondary text-primary" }}
       activeOptions={{ exact: to === "/" }}
-      className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-muted"
+      className="flex min-h-12 items-center rounded-xl border border-primary/10 bg-secondary px-4 py-3 text-base font-semibold text-secondary-foreground shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
     >
       {label}
     </Link>

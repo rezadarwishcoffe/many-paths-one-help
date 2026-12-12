@@ -23,27 +23,27 @@ export function HomePage() {
           <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{localize(home.intro)}</p>
           <p className="mt-4 max-w-3xl border-s-2 border-accent ps-4 text-sm leading-7">{localize(home.scope)}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button asChild className="h-auto min-h-12 whitespace-normal">
+            <Button asChild className="h-auto min-h-14 whitespace-normal">
               <Link
                 to={PAGE_PATHS.personal}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex min-h-14 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center text-base font-semibold text-primary-foreground shadow-raised hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {lang === "fa" ? "چطور می‌توانم کمک کنم؟" : "How can I help?"}
                 <Arrow aria-hidden="true" className="ms-2 size-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal">
+            <Button asChild variant="outline" className="h-auto min-h-14 whitespace-normal">
               <a
                 href="#documented-services"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex min-h-14 items-center justify-center rounded-xl border border-primary/20 bg-card px-5 py-3 text-center text-base font-semibold shadow-sm hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {home.servicesCta}
               </a>
             </Button>
-            <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal">
+            <Button asChild variant="outline" className="h-auto min-h-14 whitespace-normal">
               <Link
                 to={PAGE_PATHS.about}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 py-3 text-center font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex min-h-14 items-center justify-center rounded-xl border border-primary/20 bg-card px-5 py-3 text-center text-base font-semibold shadow-sm hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {home.aboutCta}
               </Link>
@@ -51,7 +51,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <figure className="overflow-hidden border-y border-border bg-secondary">
+        <figure className="overflow-hidden rounded-2xl border border-border bg-secondary shadow-card">
           <img
             src={groupPhoto}
             alt={lang === "fa" ? "گروهی از افراد که برای یک عکس یادگاری کنار هم ایستاده‌اند." : "A group of people standing together for a community photograph."}
@@ -99,7 +99,7 @@ export function HomePage() {
                 <Link
                   key={key}
                   to={PAGE_PATHS[key]}
-                  className="group flex min-h-64 flex-col rounded-lg border border-border bg-background p-6 shadow-sm transition-colors hover:border-primary/40 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="group flex min-h-64 flex-col rounded-2xl border border-border bg-card p-6 shadow-card transition-colors hover:border-primary/40 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <Icon aria-hidden="true" className="size-7 text-primary" strokeWidth={1.5} />
                   <h3 className="mt-5 font-display text-2xl">{page.navLabel}</h3>
@@ -117,28 +117,28 @@ export function HomePage() {
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="border-s-4 border-accent bg-warning p-6 text-warning-foreground sm:p-8">
+          <article className="rounded-2xl border border-border border-s-4 border-accent bg-warning p-6 text-warning-foreground shadow-card sm:p-8">
             <HandHeart aria-hidden="true" className="size-8" strokeWidth={1.5} />
             <p className="mt-5 text-sm font-semibold">{home.personalEyebrow}</p>
             <h2 className="mt-2 font-display text-3xl">{home.personalTitle}</h2>
             <p className="mt-4 text-sm leading-7">{localize(home.personalText)}</p>
             <Link
               to={PAGE_PATHS.personal}
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg border border-current px-4 py-2.5 text-sm font-semibold hover:bg-background/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl border border-current px-5 py-3 text-base font-semibold shadow-sm hover:bg-background/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {home.personalCta}
               <Arrow aria-hidden="true" className="size-4" />
             </Link>
           </article>
 
-          <article className="border-t border-border p-6 sm:p-8">
+          <article className="rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
             <BookOpen aria-hidden="true" className="size-8 text-primary" strokeWidth={1.5} />
             <p className="mt-5 text-sm font-semibold text-primary">{home.sourceEyebrow}</p>
             <h2 className="mt-2 font-display text-3xl">{home.sourceTitle}</h2>
             <p className="mt-4 text-sm leading-7 text-secondary-foreground">{localize(home.sourceText)}</p>
             <Link
               to={PAGE_PATHS.about}
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground shadow-raised hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {home.sourceCta}
               <Arrow aria-hidden="true" className="size-4" />

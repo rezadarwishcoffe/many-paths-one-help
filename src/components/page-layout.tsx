@@ -18,6 +18,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../lib/sana";
 import { useLanguage } from "../lib/language";
 import { COMMON_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS, type PageKey } from "../lib/site-content";
 import { Button } from "./ui/button";
+import darvishCoffeePhoto from "../../assets/images/original/IMG-20250604-WA0003.jpeg";
 
 export const PAGE_ICONS: Record<PageKey, LucideIcon> = {
   personal: HandHeart,
@@ -64,7 +65,7 @@ export function StandardPage({ page }: { page: PageKey }) {
 
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
         <aside
-          className={`flex gap-3 border-s-4 p-5 text-sm leading-7 ${
+          className={`flex gap-3 rounded-2xl border border-border border-s-4 p-5 text-sm leading-7 shadow-card ${
             isPersonal ? "border-accent bg-warning text-warning-foreground" : "border-primary/15 bg-secondary text-secondary-foreground"
           }`}
         >
@@ -74,9 +75,26 @@ export function StandardPage({ page }: { page: PageKey }) {
 
         {!isPersonal ? <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">{common.trust}</p> : null}
 
-        <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {page === "food" ? (
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+            <img
+              src={darvishCoffeePhoto}
+              alt={lang === "fa" ? "نمای بیرونی قهوه‌فروشی درویش، محل توزیع غذای ثبت‌شده در آرشیو پروژه" : "The exterior of Darvish Coffee, the food-distribution location identified in the project archive"}
+              className="aspect-[4/3] w-full object-cover object-[center_58%] sm:aspect-[16/9]"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption className="border-t border-border px-5 py-4 text-sm font-semibold leading-7 text-secondary-foreground sm:px-6">
+              {lang === "fa"
+                ? "قهوه‌فروشی درویش — محل توزیع غذای معرفی‌شده در آرشیو پروژه."
+                : "Darvish Coffee — the food-distribution location identified in the project archive."}
+            </figcaption>
+          </figure>
+        ) : null}
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {content.sections.map((section) => (
-            <article key={section.title} className="min-w-0 border-t border-border pt-6">
+            <article key={section.title} className="min-w-0 rounded-2xl border border-border bg-card p-6 shadow-card [overflow-wrap:anywhere] sm:p-7">
               <h2 className="font-display text-2xl leading-snug">{localize(section.title)}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph} className="mt-4 text-sm leading-7 text-muted-foreground">
@@ -101,7 +119,7 @@ export function StandardPage({ page }: { page: PageKey }) {
       <nav aria-label={lang === "fa" ? "صفحه‌های مرتبط" : "Related pages"} className="mx-auto flex max-w-7xl flex-wrap gap-2 px-5 pb-12 sm:px-8">
         {[...SERVICE_KEYS, "personal", "about", "gallery"].filter((key) => key !== page).map((key) => {
           const related = key as PageKey;
-          return <Button key={related} asChild variant="outline" className="h-auto min-h-11 whitespace-normal text-start"><Link to={PAGE_PATHS[related]}>{PAGES[lang][related].navLabel}</Link></Button>;
+          return <Button key={related} asChild variant="outline" className="h-auto min-h-12 whitespace-normal text-start"><Link to={PAGE_PATHS[related]}>{PAGES[lang][related].navLabel}</Link></Button>;
         })}
       </nav>
 
@@ -118,20 +136,20 @@ export function StandardPage({ page }: { page: PageKey }) {
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="outline" className="h-auto min-h-12">
+            <Button asChild variant="outline" className="h-auto min-h-14">
             <Link
               to={PAGE_PATHS.about}
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-background px-5 py-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex min-h-14 items-center justify-center rounded-xl border border-primary/20 bg-card px-5 py-3 text-base font-semibold shadow-sm hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {common.about}
             </Link>
             </Button>
-            <Button asChild className="h-auto min-h-12">
+            <Button asChild className="h-auto min-h-14">
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-base font-semibold text-primary-foreground shadow-raised hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <Instagram aria-hidden="true" className="size-5" />
               <span dir="ltr">{INSTAGRAM_HANDLE}</span>

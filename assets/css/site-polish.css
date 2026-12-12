@@ -1,0 +1,353 @@
+/* Shared static-site polish: a single readable column on phones, with no page overflow. */
+:root {
+  --ink: oklch(0.25 0.045 145);
+  --muted: oklch(0.43 0.035 145);
+  --cream: oklch(0.975 0.015 95);
+  --paper: oklch(0.99 0.01 95);
+  --green: oklch(0.36 0.075 150);
+  --deep: oklch(0.29 0.065 150);
+  --moss: oklch(0.56 0.085 125);
+  --sage: oklch(0.92 0.035 130);
+  --lime: oklch(0.9 0.065 120);
+  --orange: oklch(0.58 0.11 65);
+  --line: oklch(0.84 0.035 125);
+  --on-green: oklch(0.985 0.01 95);
+  --raised-shadow: 0 4px 0 oklch(0.27 0.055 150), 0 9px 20px oklch(0.29 0.065 150 / 0.14);
+  --card-shadow: 0 10px 26px oklch(0.29 0.065 150 / 0.09);
+}
+
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--cream);
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.wrap, main, section, header, footer, .hero, .cards, .gallery, .steps, .actions {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+img {
+  max-width: 100%;
+}
+
+p, h1, h2, h3, figcaption, .value {
+  overflow-wrap: anywhere;
+}
+
+header, .nav {
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.brand {
+  min-width: 0;
+  color: var(--deep);
+}
+
+.brand > span:last-child {
+  min-width: 0;
+}
+
+.mark {
+  flex: 0 0 auto;
+  background: var(--green);
+  color: var(--on-green);
+  box-shadow: 0 4px 12px oklch(0.29 0.065 150 / 0.2);
+}
+
+.navlinks {
+  min-width: 0;
+  max-width: 100%;
+  gap: 10px !important;
+}
+
+.navlinks a,
+.lang,
+.btn,
+.card a,
+.card a.more,
+a.more,
+button.save,
+button.backup,
+button.copy,
+.entry button {
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.navlinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border: 1px solid oklch(0.79 0.045 130);
+  background: var(--sage);
+  color: var(--deep) !important;
+  box-shadow: 0 3px 0 oklch(0.77 0.045 130);
+  text-align: center;
+}
+
+.navlinks a:nth-child(3n+2) {
+  background: var(--lime);
+  color: var(--deep) !important;
+}
+
+.navlinks a:nth-child(3n) {
+  background: oklch(0.87 0.04 125);
+  color: var(--deep) !important;
+}
+
+.navlinks a:hover,
+.navlinks a:focus-visible {
+  background: var(--green);
+  color: var(--on-green) !important;
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.lang {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  border: 1px solid var(--deep);
+  background: var(--green);
+  color: var(--on-green);
+  box-shadow: var(--raised-shadow);
+}
+
+.btn,
+button.save,
+button.backup,
+button.copy {
+  padding: 12px 22px;
+  border: 1px solid var(--deep);
+  background: var(--green);
+  color: var(--on-green) !important;
+  box-shadow: var(--raised-shadow);
+  font-size: 16px;
+}
+
+.btn.secondary,
+button.backup {
+  background: var(--sage);
+  color: var(--deep) !important;
+  border-color: var(--moss);
+  box-shadow: 0 4px 0 oklch(0.75 0.05 125), 0 8px 18px oklch(0.29 0.065 150 / 0.1);
+}
+
+.card a,
+.card a.more,
+a.more {
+  padding: 11px 16px;
+  border: 1px solid oklch(0.76 0.05 130);
+  background: var(--sage);
+  color: var(--deep) !important;
+  box-shadow: 0 3px 0 oklch(0.77 0.045 130);
+}
+
+.card,
+.panel,
+.gallery figure,
+.gallery-grid figure,
+figure,
+.note,
+.step,
+.notice,
+.details,
+.entry {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.card,
+.panel,
+.details,
+.notice {
+  padding: 24px;
+}
+
+.card:has(> img) {
+  padding: 0;
+}
+
+.card-body,
+.card > div[style*="padding"] {
+  padding: 24px !important;
+}
+
+.card h2,
+.card h3,
+.panel h2,
+.details h2 {
+  color: var(--deep);
+  font-weight: 850;
+  line-height: 1.45;
+}
+
+.card p,
+.panel p,
+.details p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.card > img,
+.gallery img,
+.gallery-grid img,
+figure img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+footer,
+.footer {
+  background: var(--deep);
+  color: var(--on-green);
+}
+
+footer p,
+footer .tiny,
+.footer p,
+.footer .tiny {
+  color: var(--sage);
+}
+
+#paths,
+#activities {
+  background: var(--sage) !important;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: min(calc(100% - 28px), 720px);
+  }
+
+  header,
+  .nav {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .brand {
+    flex: 1 1 220px;
+  }
+
+  .navlinks {
+    order: 3;
+    flex: 1 0 100%;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    width: 100%;
+    overflow: visible;
+    white-space: normal;
+    padding: 6px 0 10px;
+  }
+
+  .navlinks a {
+    width: 100%;
+    min-height: 50px;
+    padding: 11px 12px;
+    white-space: normal;
+    font-size: 15px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px;
+  }
+
+  .cards,
+  .steps,
+  .gallery,
+  .gallery-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .card,
+  .panel,
+  .notice,
+  .details {
+    width: 100%;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn,
+  button.save,
+  button.backup {
+    width: 100%;
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    width: calc(100% - 24px);
+  }
+
+  header,
+  .nav {
+    border-radius: 17px;
+  }
+
+  .brand {
+    flex-basis: 180px;
+    font-size: 13px;
+  }
+
+  .lang {
+    min-height: 48px;
+    padding-inline: 12px;
+  }
+
+  .navlinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card,
+  .panel,
+  .notice,
+  .details,
+  .card-body,
+  .card > div[style*="padding"] {
+    padding: 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
