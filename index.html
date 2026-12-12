@@ -146,6 +146,99 @@ button, input[type="button"],input[type="submit"]{cursor:pointer}
   .actions{gap:11px}
 }
 
+
+/* 2026 visual refresh: olive-green identity, responsive cards and clear actions */
+:root{
+ --ink:#18392d;--muted:#5e7163;--cream:#edf2e8;--paper:#fbfff8;
+ --green:#245b3f;--lime:#dce9ad;--orange:#b86c3c;--line:#d4dfd0;
+ --sage:#dfe9d8;--moss:#71864c;--deep:#173b2c;
+}
+html{background:var(--cream)}
+body{background:linear-gradient(180deg,#eaf0e5 0%,#f4f6ed 42%,#edf2e8 100%);color:var(--ink);font-family:Vazirmatn,sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+header,.nav{background:rgba(251,255,248,.94);border:1px solid #d5e0d1;border-radius:20px;padding:13px 18px;margin-top:14px;box-shadow:0 8px 26px #18392d0c}
+.brand{color:var(--deep);font-weight:850}
+.mark{background:linear-gradient(145deg,#2c6847,#173d2d);box-shadow:0 5px 12px #173b2c30}
+.navlinks{display:flex!important;flex-wrap:wrap;gap:9px!important;align-items:center}
+.navlinks a{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 15px;border-radius:14px;background:#dfead9;border:1px solid #c9d9c5;
+ color:#214c34!important;font-weight:800;font-size:14px;box-shadow:0 3px 0 #c4d4be;
+ transition:transform .18s,background .18s,box-shadow .18s;
+}
+.navlinks a:nth-child(3n+2){background:#e8edc9;border-color:#d6dfad;color:#53652e!important;box-shadow:0 3px 0 #d1dba8}
+.navlinks a:nth-child(3n){background:#f5e8d8;border-color:#e8d2b8;color:#87522e!important;box-shadow:0 3px 0 #e4cfb5}
+.navlinks a:hover,.navlinks a:focus-visible{transform:translateY(-2px);background:#245b3f;color:white!important;box-shadow:0 6px 13px #18392d26}
+.lang{border:1px solid #b9cbb5;background:#e5eedf;color:#214c34;border-radius:13px;min-height:44px;padding:8px 15px;font-weight:800}
+.hero{padding-top:48px;padding-bottom:38px}
+.eyebrow{color:#52713d;font-weight:850;letter-spacing:.2px}
+h1,h2,h3{color:#1b4932;font-weight:850}
+h1{line-height:1.35}
+.lead,.intro,.sectionhead p{color:#586e5e}
+.actions{gap:14px}
+.btn,button.save,button.backup{
+ display:inline-flex;align-items:center;justify-content:center;min-height:54px;
+ padding:13px 24px;border:1px solid #1c5036;border-radius:16px;
+ background:linear-gradient(145deg,#34734c,#1c5036);color:#fff!important;
+ font-weight:850;font-size:16px;box-shadow:0 5px 0 #143c29,0 9px 18px #18392d20;
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.btn.secondary{background:linear-gradient(145deg,#e7efda,#d6e5cb);color:#214c34!important;border-color:#b9cdb2;box-shadow:0 5px 0 #c0d0b9,0 8px 15px #18392d12}
+.btn:hover,button.save:hover,button.backup:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 7px 0 #143c29,0 12px 20px #18392d20}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card,.panel,.gallery figure,.note,.step{
+ background:linear-gradient(160deg,#fcfff9,#edf4e9);border:1px solid #d1dfcc;
+ border-radius:22px;box-shadow:0 9px 24px #244b3210;
+}
+.card{overflow:hidden;padding:0}
+.card>img{display:block;width:100%;height:230px;object-fit:cover}
+.card-body,.card>div[style*="padding"]{padding:23px!important}
+.card h2,.card h3{font-size:23px;line-height:1.5;margin:0 0 10px}
+.card p,.panel p{color:#586e5e}
+.card a,.card a.more,.more{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 16px;border-radius:13px;background:#dce9d5;color:#204e35!important;
+ border:1px solid #c4d8bc;font-weight:850;
+}
+.card.personal{background:#f1efdf}.card.community{background:#e4eedf}
+.panel{padding:26px;margin:24px 0}
+.panel h2{margin-top:0}
+.gallery{gap:20px}
+.gallery figure{overflow:hidden}
+.gallery img{width:100%;object-fit:cover}
+.gallery figcaption{padding:17px 19px;font-weight:650;color:#385542;line-height:1.9}
+.visual{box-shadow:0 18px 38px #18392d20}
+.section{padding:68px 0}
+.section:nth-of-type(even){background:rgba(220,233,211,.45)}
+.steps{gap:18px}
+.step{padding:22px;border-top:4px solid #78945b}
+footer,.footer{background:#173b2c;color:#f5f8ee}
+input,textarea{border:1px solid #c9d9c3;border-radius:13px;padding:12px;font:inherit;max-width:100%}
+textarea{width:100%;min-height:160px}
+@media(max-width:900px){
+ .wrap{width:min(100% - 28px,720px)}
+ header,.nav{padding:12px;margin-top:9px}
+ .navlinks{order:3;flex:0 0 100%;overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap;padding:9px 2px 12px;scrollbar-width:thin}
+ .navlinks a{flex:0 0 auto;min-height:46px;padding:10px 15px;font-size:14px}
+ .hero{grid-template-columns:1fr!important;gap:25px;padding:30px 0 40px}
+ .hero .visual{order:-1}
+ .visual-photo{min-height:300px}
+ .cards,.steps{grid-template-columns:1fr!important}
+ .card{min-height:0}
+ .card>img{height:auto;aspect-ratio:16/9}
+ .gallery{grid-template-columns:1fr!important}
+ .gallery img,.card img{max-height:380px}
+ .section{padding:45px 0}
+ h1{font-size:clamp(32px,8vw,48px)}
+ .lead,.intro{font-size:16px}
+ .actions{display:grid;grid-template-columns:1fr}
+ .btn{width:100%;min-height:56px}
+ .footerrow{flex-direction:column;align-items:flex-start}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .navlinks{gap:6px!important}.navlinks a{padding:8px 10px;font-size:13px}
+}
+
 </style></head>
 <body>
 <header class="wrap nav"><a class="brand" href="#"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="#mission" data-fa="ماموریت ما" data-en="Our mission">ماموریت ما</a><a href="#paths" data-fa="مسیرهای کمک" data-en="Ways to help">مسیرهای کمک</a><a href="#principles" data-fa="شفافیت" data-en="Transparency">شفافیت</a><a href="distribution.html" data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</a><a href="cooking.html" data-fa="پخت غذا" data-en="Cooking">پخت غذا</a><a href="recovery.html" data-fa="روایت بهبودی" data-en="Recovery stories">روایت بهبودی</a><a href="healthcare.html" data-fa="خدمات درمانی" data-en="Healthcare">خدمات درمانی</a><a href="other-help.html" data-fa="راه‌های دیگر کمک" data-en="Other ways to help">راه‌های دیگر کمک</a><a href="writings.html" data-fa="دل‌نوشته‌ها" data-en="My writing">دل‌نوشته‌ها</a><a href="gallery.html" data-fa="گالری تصاویر" data-en="Photo gallery">گالری تصاویر</a></nav><button class="lang" id="lang" type="button" aria-label="View this website in Persian">فارسی · View in Persian</button></header>
@@ -154,7 +247,7 @@ button, input[type="button"],input[type="submit"]{cursor:pointer}
 <section class="section" id="mission"><div class="wrap sectionhead"><span class="eyebrow" data-fa="چرا اینجا هستیم" data-en="WHY WE ARE HERE">چرا اینجا هستیم</span><h2 data-fa="کمک، وقتی روشن باشد، اعتماد می‌سازد." data-en="Clear help builds trust.">کمک، وقتی روشن باشد، اعتماد می‌سازد.</h2><p data-fa="این وب‌سایت روایت تجربه زیسته، فعالیت‌های میدانی و راه‌های همراهی با افراد بی‌سرپناه را کنار هم می‌آورد؛ با تکیه بر کرامت انسانی، تجربه واقعی و گزارش‌پذیری." data-en="This website brings together lived experience, field work and ways to stand alongside people experiencing homelessness—with dignity, honesty and accountability.">این وب‌سایت روایت تجربه زیسته، فعالیت‌های میدانی و راه‌های همراهی با افراد بی‌سرپناه را کنار هم می‌آورد؛ با تکیه بر کرامت انسانی، تجربه واقعی و گزارش‌پذیری.</p></div></section>
 <section class="section" id="paths" style="background:#eeeee6"><div class="wrap"><div class="sectionhead"><span class="eyebrow" data-fa="از تجربه تا همراهی" data-en="FROM EXPERIENCE TO SOLIDARITY">از تجربه تا همراهی</span><h2 data-fa="من رنج بی‌سرپناهی را از نزدیک می‌شناسم." data-en="I know the hardship of homelessness firsthand.">من رنج بی‌سرپناهی را از نزدیک می‌شناسم.</h2><p data-fa="من هم روزی بی‌سرپناه بودم. از آن روزها عبور کردم، اما تجربه‌شان را فراموش نکردم. همین تجربه باعث شد بخواهم کنار آدم‌هایی بایستم که هنوز با تنهایی، بی‌پناهی و سختیِ گذران هر روز روبه‌رو هستند." data-en="I have experienced homelessness myself. I moved beyond those days, but I have not forgotten them. That experience is why I want to stand beside people who still face isolation, insecurity and the daily struggle to get by.">من هم روزی بی‌سرپناه بودم. از آن روزها عبور کردم، اما تجربه‌شان را فراموش نکردم. همین تجربه باعث شد بخواهم کنار آدم‌هایی بایستم که هنوز با تنهایی، بی‌پناهی و سختیِ گذران هر روز روبه‌رو هستند.</p></div><article class="card community" style="min-height:0"><span class="num">ONE HUMAN PATH · MANY WAYS TO HELP</span><h3 data-fa="راه‌های بسیار، یک امید" data-en="Many paths, one hope">راه‌های بسیار، یک امید</h3><p data-fa="این صفحه برای پیوند دادن آدم‌ها و راه‌های کمک ساخته شده است؛ از غذا و نیازهای ضروری تا همراهی، شنیدن و بازگرداندن امید. کمک‌ها باید با احترام به کرامت انسان‌ها و تا جای ممکن با گزارش روشن از فعالیت‌ها همراه باشند." data-en="This page brings people and ways of helping together—from food and essential needs to companionship, listening and restoring hope. Support should respect each person's dignity and, wherever possible, be accompanied by clear activity updates.">این صفحه برای پیوند دادن آدم‌ها و راه‌های کمک ساخته شده است؛ از غذا و نیازهای ضروری تا همراهی، شنیدن و بازگرداندن امید. کمک‌ها باید با احترام به کرامت انسان‌ها و تا جای ممکن با گزارش روشن از فعالیت‌ها همراه باشند.</p><a href="gallery.html" data-fa="دیدن بخشی از گزارش تصویری ←" data-en="Explore the photo archive →">دیدن بخشی از گزارش تصویری ←</a></article><p class="note" data-fa="این پروژه از دل تجربه زیسته و فعالیت‌های ثبت‌شده شکل گرفته است. هدف، کمک‌رسانی همراه با احترام، صداقت و پاسخ‌گویی است." data-en="This project grows from lived experience and documented work. Its aim is to help with dignity, honesty and accountability.">این پروژه از دل تجربه زیسته و فعالیت‌های ثبت‌شده شکل گرفته است. هدف، کمک‌رسانی همراه با احترام، صداقت و پاسخ‌گویی است.</p></div></section><section class="section" id="support-wallets"><div class="wrap"><div class="sectionhead"><span class="eyebrow" data-fa="راه همراهی" data-en="A WAY TO STAND TOGETHER">راه همراهی</span><h2 data-fa="اگر می‌خواهی سهمی در این مسیر داشته باشی" data-en="If you would like to be part of this path">اگر می‌خواهی سهمی در این مسیر داشته باشی</h2><p data-fa="برای حمایت با تتر، یکی از شبکه‌های زیر را دقیقاً مطابق شبکه کیف پول مبدأ انتخاب کن. انتخاب شبکه اشتباه ممکن است باعث از دست رفتن دارایی شود." data-en="To support this work with USDT, choose the network below that exactly matches your sending wallet. Using the wrong network may result in a permanent loss of funds.">برای حمایت با تتر، یکی از شبکه‌های زیر را دقیقاً مطابق شبکه کیف پول مبدأ انتخاب کن. انتخاب شبکه اشتباه ممکن است باعث از دست رفتن دارایی شود.</p></div><div class="cards"><article class="card"><span class="num">USDT · TRON</span><h3>TRC20</h3><p dir="ltr" style="font-family:monospace;overflow-wrap:anywhere">TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF</p><button type="button" class="btn primary" style="cursor:pointer;margin-top:auto" data-address="TUFJnXeR6KfN2FWGpsQYYhvm1H8JXN1UyF" data-fa="کپی آدرس" data-en="Copy address" onclick="copyWalletAddress(this)">Copy address</button></article><article class="card"><span class="num">USDT · BNB SMART CHAIN</span><h3>BEP20</h3><p dir="ltr" style="font-family:monospace;overflow-wrap:anywhere">0x60dBeD7257Ae5848A33e548075A8D5269724aEf5</p><button type="button" class="btn primary" style="cursor:pointer;margin-top:auto" data-address="0x60dBeD7257Ae5848A33e548075A8D5269724aEf5" data-fa="کپی آدرس" data-en="Copy address" onclick="copyWalletAddress(this)">Copy address</button></article></div><p style="margin-top:22px;color:var(--muted)" data-fa="پس از انتقال، شناسه تراکنش (TxID) یا رسید را همراه با مشخص‌کردن مقصد کمک برای ما ارسال کن. این سایت پرداخت بانکی یا تأیید خودکار تراکنش ندارد؛ انتقال مستقیماً از کیف پول تو انجام می‌شود." data-en="After sending, share the transaction ID (TxID) or receipt and specify the purpose of your support. This site does not process card payments or automatically verify transfers; you send USDT directly from your own wallet.">After sending, share the transaction ID (TxID) or receipt and specify the purpose of your support. This site does not process card payments or automatically verify transfers; you send USDT directly from your own wallet.</p></div></section><section class="section" id="principles"><div class="wrap"><div class="sectionhead"><span class="eyebrow" data-fa="اعتماد و پاسخ‌گویی" data-en="TRUST & ACCOUNTABILITY">اعتماد و پاسخ‌گویی</span><h2 data-fa="شفافیت، بخشی از خودِ کمک است." data-en="Transparency is part of helping.">شفافیت، بخشی از خودِ کمک است.</h2></div><div class="steps"><div class="step"><strong data-fa="یک مسیر همراهی" data-en="One shared path">تفکیک مقصدها</strong><p data-fa="همه راه‌های حمایت در مسیر مشترک همدلی و کمک‌رسانی معرفی می‌شوند." data-en="All ways to help are presented as part of one shared path of solidarity.">همه راه‌های حمایت در مسیر مشترک همدلی و کمک‌رسانی معرفی می‌شوند.</p></div><div class="step"><strong data-fa="گزارش مستند" data-en="Documented updates">گزارش مستند</strong><p data-fa="گزارش‌ها و تصاویر پس از بررسی و با توضیح زمان و زمینه انتشار می‌یابند." data-en="Reports and images will be published with context after review.">گزارش‌ها و تصاویر پس از بررسی و با توضیح زمان و زمینه انتشار می‌یابند.</p></div><div class="step"><strong data-fa="به‌روزرسانی تدریجی" data-en="Steady updates">به‌روزرسانی تدریجی</strong><p data-fa="مطالب تازه، خبرها و راه‌های مشارکت به‌مرور به سایت افزوده می‌شوند." data-en="New stories, updates and participation options will be added over time.">مطالب تازه، خبرها و راه‌های مشارکت به‌مرور به سایت افزوده می‌شوند.</p></div></div></div></section>
 <section class="section" id="activities" style="background:#eeeee6"><div class="wrap"><div class="sectionhead"><span class="eyebrow" data-fa="مسیرهای خدمت" data-en="WAYS TO HELP">مسیرهای خدمت</span><h2 data-fa="هر مسیر، صفحه و روایت خودش را دارد." data-en="Every path has its own space and story.">هر مسیر، صفحه و روایت خودش را دارد.</h2><p data-fa="برای دیدن گزارش‌ها و عکس‌های هر فعالیت، وارد صفحه اختصاصی آن شوید. این بخش‌ها به‌مرور با گزارش‌های تأییدشده تکمیل می‌شوند." data-en="Visit each dedicated page for its reports and photographs. These sections will grow with verified updates.">برای دیدن گزارش‌ها و عکس‌های هر فعالیت، وارد صفحه اختصاصی آن شوید. این بخش‌ها به‌مرور با گزارش‌های تأییدشده تکمیل می‌شوند.</p></div><div class="cards">
-<article class="card"><img loading="lazy" src="assets/images/original/IMG-20240105-WA0008.jpg" alt="ظرف‌های غذای آماده"><div style="padding:20px"><h3 data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</h3><p data-fa="بسته‌بندی، جابه‌جایی و رساندن غذا با حفظ احترام و کرامت." data-en="Packing, transporting and delivering meals with dignity.">بسته‌بندی، جابه‌جایی و رساندن غذا با حفظ احترام و کرامت.</p><a href="distribution.html" data-fa="ورود به صفحه ←" data-en="Open page →">ورود به صفحه ←</a></div></article>
+<article class="card"><img loading="lazy" src="assets/images/original/IMG-20250604-WA0003.jpeg" alt="نمای بیرونی قهوه‌فروشی درویش، محل اجرای برنامه توزیع غذا"><div style="padding:20px"><h3 data-fa="محل توزیع غذا؛ قهوه‌فروشی درویش" data-en="Food distribution at Darvish Coffee">محل توزیع غذا؛ قهوه‌فروشی درویش</h3><p data-fa="بسته‌بندی، جابه‌جایی و رساندن غذا با حفظ احترام و کرامت." data-en="Packing, transporting and delivering meals with dignity.">بسته‌بندی، جابه‌جایی و رساندن غذا با حفظ احترام و کرامت.</p><a href="distribution.html" data-fa="ورود به صفحه ←" data-en="Open page →">ورود به صفحه ←</a></div></article>
 <article class="card"><img loading="lazy" src="assets/images/original/IMG-20240105-WA0006.jpg" alt="برنج پخته و بخار غذا"><div style="padding:20px"><h3 data-fa="پخت و آماده‌سازی غذا" data-en="Cooking and meal preparation">پخت و آماده‌سازی غذا</h3><p data-fa="از مواد اولیه تا آماده‌شدن وعده‌های غذایی." data-en="From ingredients to ready-to-serve meals.">از مواد اولیه تا آماده‌شدن وعده‌های غذایی.</p><a href="cooking.html" data-fa="ورود به صفحه ←" data-en="Open page →">ورود به صفحه ←</a></div></article>
 <article class="card"><div style="padding:20px"><h3 data-fa="روایت افراد بهبودیافته" data-en="Recovery stories">روایت افراد بهبودیافته</h3><p data-fa="روایت‌های انسانی با رضایت صاحب روایت و احترام به حریم خصوصی." data-en="Human stories shared with consent and respect for privacy.">روایت‌های انسانی با رضایت صاحب روایت و احترام به حریم خصوصی.</p><a href="recovery.html" data-fa="ورود به صفحه ←" data-en="Open page →">ورود به صفحه ←</a></div></article>
 <article class="card"><div style="padding:20px"><h3 data-fa="خدمات درمانی و سلامت" data-en="Healthcare and health support">خدمات درمانی و سلامت</h3><p data-fa="دسترسی به مراقبت، داروهای تجویزشده و پیگیری درمان." data-en="Access to care, prescribed medicines and follow-up.">دسترسی به مراقبت، داروهای تجویزشده و پیگیری درمان.</p><a href="healthcare.html" data-fa="ورود به صفحه ←" data-en="Open page →">ورود به صفحه ←</a></div></article>
