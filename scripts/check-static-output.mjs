@@ -1,4 +1,4 @@
-import { access, readFile, readdir } from "node:fs/promises";
+import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve("dist/site");
@@ -20,11 +20,21 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const refs = html.matchAll(/(?:src|href)\s*=\s*["']([^"'#]+)["']/gi);
   for (const [, raw] of refs) {
-    if (/^(?:https?:|mailto:|tel:|data:|javascript:|\/)/i.test(raw)) continue;
-    const target = path.resolve(path.dirname(file), decodeURIComponent(raw.split("?")[0]));
-    if (!target.startsWith(root + path.sep) && target !== root) continue;
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(raw)) continue;
+    const pathname = decodeURIComponent(raw.split(/[?#]/, 1)[0]);
+    if (!pathname) continue;
+    const target = path.resolve(
+      pathname.startsWith("/") ? root : path.dirname(file),
+      pathname.replace(/^\/+/, ""),
+    );
+    const relativeTarget = path.relative(root, target);
+    if (relativeTarget.startsWith("..") || path.isAbsolute(relativeTarget)) {
+      missing.push({ page: path.relative(root, file), target: pathname });
+      continue;
+    }
     try {
-      await access(target);
+      const targetStat = await stat(target);
+      if (targetStat.isDirectory()) await access(path.join(target, "index.html"));
     } catch {
       missing.push({ page: path.relative(root, file), target: path.relative(root, target) });
     }

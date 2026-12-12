@@ -45,6 +45,7 @@ jobs:
         run: |
           set -eu
           test -s dist/site/index.html
+          test "$(cat dist/site/CNAME)" = "sana.homeless.ngo"
           for page in cooking.html distribution.html gallery.html healthcare.html recovery.html other-help.html writings.html; do
             test -s "dist/site/$page"
           done
