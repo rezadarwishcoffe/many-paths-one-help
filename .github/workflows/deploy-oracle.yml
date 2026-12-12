@@ -41,5 +41,4 @@ jobs:
           chmod 600 ~/.ssh/oracle_deploy
           printf '%s\n' "$ORACLE_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
-          rsync -az --delete -e "ssh -i ~/.ssh/oracle_deploy -o IdentitiesOnly=yes" dist/ "$ORACLE_USER@$ORACLE_HOST:/var/www/many-paths-one-help/"
-          ssh -i ~/.ssh/oracle_deploy -o IdentitiesOnly=yes "$ORACLE_USER@$ORACLE_HOST" "sudo systemctl reload caddy"
+          rsync -az --delete -e "ssh -i $HOME/.ssh/oracle_deploy -o IdentitiesOnly=yes" dist/ "$ORACLE_USER@$ORACLE_HOST:/var/www/many-paths-one-help/"
