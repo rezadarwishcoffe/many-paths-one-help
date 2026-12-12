@@ -48,6 +48,99 @@ button, input[type="button"],input[type="submit"]{cursor:pointer}
   .actions{gap:11px}
 }
 
+
+/* 2026 visual refresh: olive-green identity, responsive cards and clear actions */
+:root{
+ --ink:#18392d;--muted:#5e7163;--cream:#edf2e8;--paper:#fbfff8;
+ --green:#245b3f;--lime:#dce9ad;--orange:#b86c3c;--line:#d4dfd0;
+ --sage:#dfe9d8;--moss:#71864c;--deep:#173b2c;
+}
+html{background:var(--cream)}
+body{background:linear-gradient(180deg,#eaf0e5 0%,#f4f6ed 42%,#edf2e8 100%);color:var(--ink);font-family:Vazirmatn,sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+header,.nav{background:rgba(251,255,248,.94);border:1px solid #d5e0d1;border-radius:20px;padding:13px 18px;margin-top:14px;box-shadow:0 8px 26px #18392d0c}
+.brand{color:var(--deep);font-weight:850}
+.mark{background:linear-gradient(145deg,#2c6847,#173d2d);box-shadow:0 5px 12px #173b2c30}
+.navlinks{display:flex!important;flex-wrap:wrap;gap:9px!important;align-items:center}
+.navlinks a{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 15px;border-radius:14px;background:#dfead9;border:1px solid #c9d9c5;
+ color:#214c34!important;font-weight:800;font-size:14px;box-shadow:0 3px 0 #c4d4be;
+ transition:transform .18s,background .18s,box-shadow .18s;
+}
+.navlinks a:nth-child(3n+2){background:#e8edc9;border-color:#d6dfad;color:#53652e!important;box-shadow:0 3px 0 #d1dba8}
+.navlinks a:nth-child(3n){background:#f5e8d8;border-color:#e8d2b8;color:#87522e!important;box-shadow:0 3px 0 #e4cfb5}
+.navlinks a:hover,.navlinks a:focus-visible{transform:translateY(-2px);background:#245b3f;color:white!important;box-shadow:0 6px 13px #18392d26}
+.lang{border:1px solid #b9cbb5;background:#e5eedf;color:#214c34;border-radius:13px;min-height:44px;padding:8px 15px;font-weight:800}
+.hero{padding-top:48px;padding-bottom:38px}
+.eyebrow{color:#52713d;font-weight:850;letter-spacing:.2px}
+h1,h2,h3{color:#1b4932;font-weight:850}
+h1{line-height:1.35}
+.lead,.intro,.sectionhead p{color:#586e5e}
+.actions{gap:14px}
+.btn,button.save,button.backup{
+ display:inline-flex;align-items:center;justify-content:center;min-height:54px;
+ padding:13px 24px;border:1px solid #1c5036;border-radius:16px;
+ background:linear-gradient(145deg,#34734c,#1c5036);color:#fff!important;
+ font-weight:850;font-size:16px;box-shadow:0 5px 0 #143c29,0 9px 18px #18392d20;
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.btn.secondary{background:linear-gradient(145deg,#e7efda,#d6e5cb);color:#214c34!important;border-color:#b9cdb2;box-shadow:0 5px 0 #c0d0b9,0 8px 15px #18392d12}
+.btn:hover,button.save:hover,button.backup:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 7px 0 #143c29,0 12px 20px #18392d20}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card,.panel,.gallery figure,.note,.step{
+ background:linear-gradient(160deg,#fcfff9,#edf4e9);border:1px solid #d1dfcc;
+ border-radius:22px;box-shadow:0 9px 24px #244b3210;
+}
+.card{overflow:hidden;padding:0}
+.card>img{display:block;width:100%;height:230px;object-fit:cover}
+.card-body,.card>div[style*="padding"]{padding:23px!important}
+.card h2,.card h3{font-size:23px;line-height:1.5;margin:0 0 10px}
+.card p,.panel p{color:#586e5e}
+.card a,.card a.more,.more{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:9px 16px;border-radius:13px;background:#dce9d5;color:#204e35!important;
+ border:1px solid #c4d8bc;font-weight:850;
+}
+.card.personal{background:#f1efdf}.card.community{background:#e4eedf}
+.panel{padding:26px;margin:24px 0}
+.panel h2{margin-top:0}
+.gallery{gap:20px}
+.gallery figure{overflow:hidden}
+.gallery img{width:100%;object-fit:cover}
+.gallery figcaption{padding:17px 19px;font-weight:650;color:#385542;line-height:1.9}
+.visual{box-shadow:0 18px 38px #18392d20}
+.section{padding:68px 0}
+.section:nth-of-type(even){background:rgba(220,233,211,.45)}
+.steps{gap:18px}
+.step{padding:22px;border-top:4px solid #78945b}
+footer,.footer{background:#173b2c;color:#f5f8ee}
+input,textarea{border:1px solid #c9d9c3;border-radius:13px;padding:12px;font:inherit;max-width:100%}
+textarea{width:100%;min-height:160px}
+@media(max-width:900px){
+ .wrap{width:min(100% - 28px,720px)}
+ header,.nav{padding:12px;margin-top:9px}
+ .navlinks{order:3;flex:0 0 100%;overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap;padding:9px 2px 12px;scrollbar-width:thin}
+ .navlinks a{flex:0 0 auto;min-height:46px;padding:10px 15px;font-size:14px}
+ .hero{grid-template-columns:1fr!important;gap:25px;padding:30px 0 40px}
+ .hero .visual{order:-1}
+ .visual-photo{min-height:300px}
+ .cards,.steps{grid-template-columns:1fr!important}
+ .card{min-height:0}
+ .card>img{height:auto;aspect-ratio:16/9}
+ .gallery{grid-template-columns:1fr!important}
+ .gallery img,.card img{max-height:380px}
+ .section{padding:45px 0}
+ h1{font-size:clamp(32px,8vw,48px)}
+ .lead,.intro{font-size:16px}
+ .actions{display:grid;grid-template-columns:1fr}
+ .btn{width:100%;min-height:56px}
+ .footerrow{flex-direction:column;align-items:flex-start}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .navlinks{gap:6px!important}.navlinks a{padding:8px 10px;font-size:13px}
+}
+
 </style></head><body><div class="wrap"><header><a class="brand" href="index.html"><span class="mark">✳</span><span>Many Paths, One Help</span></a><nav class="navlinks"><a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a><a href="distribution.html" data-fa="توزیع غذا" data-en="Food distribution">توزیع غذا</a><a href="cooking.html" data-fa="پخت غذا" data-en="Meal preparation">پخت غذا</a><a href="recovery.html" data-fa="روایت بهبودی" data-en="Recovery stories">روایت بهبودی</a><a href="healthcare.html" data-fa="خدمات درمانی" data-en="Healthcare">خدمات درمانی</a><a href="writings.html" data-fa="دل‌نوشته‌ها" data-en="My writing">دل‌نوشته‌ها</a><a href="gallery.html" data-fa="گالری تصاویر" data-en="Photo gallery">گالری تصاویر</a></nav><button class="lang" id="lang">English</button></header><main><section class="hero"><span class="eyebrow" data-fa="Many Paths · One Help" data-en="Many Paths · One Help">Many Paths · One Help</span><h1 data-fa="پخت و آماده‌سازی غذا" data-en="Cooking and meal preparation">پخت و آماده‌سازی غذا</h1><p class="intro" data-fa="از تهیه مواد اولیه تا پخت و بسته‌بندی؛ این صفحه به مراحل آماده‌سازی غذا و همکاری افرادی می‌پردازد که در این کار مشارکت دارند." data-en="From ingredients to cooking and packing, this page documents meal preparation and the people who contribute to the work.">از تهیه مواد اولیه تا پخت و بسته‌بندی؛ این صفحه به مراحل آماده‌سازی غذا و همکاری افرادی می‌پردازد که در این کار مشارکت دارند.</p></section><div class="gallery">
 <figure><img src="assets/images/original/IMG-20240105-WA0002.jpg" alt="ظرف بزرگ برنج و مواد غذایی"><figcaption data-fa="آماده‌سازی مواد اولیه — ظرف بزرگی از برنج و مواد خوراکی در کنار هم دیده می‌شوند." data-en="Preparing ingredients — A large bowl of rice and other food ingredients.">آماده‌سازی مواد اولیه — ظرف بزرگی از برنج و مواد خوراکی در کنار هم دیده می‌شوند.</figcaption></figure>
 <figure><img src="assets/images/original/IMG-20240105-WA0003.jpg" alt="فردی کنار ظرف فلزی بزرگ مشغول آماده‌سازی غذاست"><figcaption data-fa="آماده‌سازی در حجم بالا — فردی کنار یک ظرف فلزی بزرگ مشغول آماده‌سازی غذاست." data-en="Preparing food in a large batch — A person works beside a large metal basin.">آماده‌سازی در حجم بالا — فردی کنار یک ظرف فلزی بزرگ مشغول آماده‌سازی غذاست.</figcaption></figure>
