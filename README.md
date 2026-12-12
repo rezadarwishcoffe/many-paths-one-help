@@ -15,13 +15,11 @@ The public homepage and modern routes now come from TanStack prerender output. E
 
 ## Hosting status
 
-No hosting provider is currently configured in this repository. Previous Lovable and Cloudflare references have been removed; Netlify is not configured either.
+GitHub Pages is configured as the free static host and deploys `dist/site/` through `.github/workflows/deploy-pages.yml`. The custom domain is `sana.homeless.ngo`; `public/CNAME` keeps that domain in the published artifact.
 
-The target is a genuinely free deployment with room to grow:
-1. Prefer static hosting for public pages whenever possible.
-2. Use an Oracle Cloud Always Free VM only if a real server-side feature is needed or static hosting is not sufficient.
-3. Do not enable paid upgrades, paid add-ons, or usage-based resources.
-4. Never publish a guessed URL. Add the public URL here only after deployment succeeds and the live site is checked.
+The GitHub Pages configuration currently has the custom domain set, but public DNS for `sana.homeless.ngo` is not resolving. The public site and HTTPS therefore cannot be confirmed until the domain's DNS is corrected and the deployed domain is checked. Do not treat a successful build or deployment as proof that the site is live.
+
+Do not enable paid upgrades, paid add-ons, or usage-based resources. GitHub Pages remains the intended free hosting platform.
 
 ## Project rules
 

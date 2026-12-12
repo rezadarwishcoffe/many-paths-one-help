@@ -33,6 +33,7 @@ jobs:
           for page in index.html cooking.html distribution.html gallery.html healthcare.html recovery.html other-help.html writings.html; do
             test -s "dist/site/$page"
           done
+          test "$(cat dist/site/CNAME)" = "sana.homeless.ngo"
           test -s dist/site/support/rezas-emergency-support.html
           test -d dist/site/assets/images/original
           for route in food-services personal-support about media-report; do test -s "dist/site/$route/index.html"; done
