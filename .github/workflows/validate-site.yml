@@ -31,10 +31,11 @@ jobs:
         run: |
           set -eu
           for page in index.html cooking.html distribution.html gallery.html healthcare.html recovery.html other-help.html writings.html; do
-            test -s "dist/$page"
+            test -s "dist/site/$page"
           done
-          test -s dist/support/rezas-emergency-support.html
-          test -d dist/assets/images/original
-          echo "All expected pages and image directories are present."
+          test -s dist/site/support/rezas-emergency-support.html
+          test -d dist/site/assets/images/original
+          for route in food-services personal-support about media-report; do test -s "dist/site/$route/index.html"; done
+          echo "TanStack routes, legacy pages and image directories are present."
       - name: Check local links and assets
         run: node scripts/check-static-output.mjs
