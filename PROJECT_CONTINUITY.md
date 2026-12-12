@@ -1,6 +1,6 @@
 # Many Paths, One Help — Project Continuity Notes
 
-Last updated: 2026-12-04 (Asia/Tehran)
+Last updated: 2026-12-12 (Asia/Tehran)
 
 ## Purpose and story
 - Website/project name: Many Paths, One Help / From the Streets, With Hope.
@@ -14,10 +14,13 @@ Last updated: 2026-12-04 (Asia/Tehran)
 
 ## Repository and hosting
 - GitHub repository: https://github.com/rezadarwishcoffe/many-paths-one-help
-- Main website file edited: index.html
-- Hosting and deployment target: Cloudflare Pages, connected directly to this GitHub repository.
-- Netlify has been removed from the repository workflow. Do not restore Netlify configuration, integrations, or deployment instructions.
-- Verify the latest GitHub commit and the live Cloudflare Pages deployment before claiming the public site is updated.
+- Source of truth: this repository.
+- Current application framework: Vite + TanStack Start + React.
+- The current static packaging command copies hand-authored root HTML pages and assets; it is separate from the TanStack application build.
+- Lovable and Cloudflare have been removed from the project workflow. Netlify is also not configured.
+- No active production hosting provider or verified live URL is currently recorded. Do not invent or reuse old host URLs.
+- Hosting target: remain free to operate, favor static delivery, and use Oracle Cloud Always Free only when a backend is genuinely required. Never enable paid upgrades or paid resources.
+- Before claiming publication, verify the successful deployment and open the exact public URL.
 
 ## Website content changes already committed
 - Added first-person lived-experience story in Persian and English.
@@ -46,8 +49,8 @@ Last updated: 2026-12-04 (Asia/Tehran)
 - Founder mentioned a cheque due 2026-12-08 for 70 million toman. Do not promise that the website will raise the funds in time. Be honest about uncertainty and focus on concrete outreach options.
 
 ## Working rules for future sessions
-1. Start by reading this file and checking current GitHub and Cloudflare Pages states; do not make the founder repeat project history.
+1. Start by reading this file and checking the current GitHub repository and any actually configured hosting provider; do not make the founder repeat project history.
 2. Keep all changes in the existing repository unless the founder explicitly asks for a new repository.
-3. Make small commits with clear messages; verify each commit and then verify the Cloudflare Pages deployment separately.
+3. Make small commits with clear messages; verify each commit and then verify the live deployment separately.
 4. Do not say the gallery is complete until the images have actually been selected, cropped, added to the site, committed, deployed, and checked.
 5. Keep the founder updated with concrete results, not generic promises.
