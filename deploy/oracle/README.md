@@ -20,7 +20,7 @@ Oracle signup usually requires phone and payment-card verification. The verifica
 
 ## What this deploys
 
-The current production static package is built by `bun run build:static`. It copies the root HTML pages and `assets/`, `public/`, and `support/` to `dist/`. The TanStack Start application build (`bun run build`) is tested separately; the static package has not yet been migrated to TanStack prerender output.
+The public application is built with `bun run build` using Vite + TanStack Start static prerendering. Then `bun run build:static` combines `dist/client/` with the retained hand-authored `.html` service pages and their assets into `dist/site/`. No Node application server is needed at runtime.
 
 ## Create the VM
 
@@ -62,7 +62,7 @@ Add these repository Actions secrets (Settings → Secrets and variables → Act
 - `ORACLE_SSH_KEY`: the private SSH key for that user.
 - `ORACLE_KNOWN_HOSTS`: the verified SSH host-key line for the VM.
 
-Then run the workflow named **Deploy to Oracle Always Free** manually from the Actions tab. It runs tests, rebuilds the static site, and synchronizes only `dist/` to `/var/www/many-paths-one-help`.
+Then run the workflow named **Deploy to Oracle Always Free** manually from the Actions tab. It runs tests, builds and prerenders the application, packages `dist/site/`, and synchronizes only that directory to `/var/www/many-paths-one-help`.
 
 No automatic deployment is enabled until those secrets exist and the workflow is manually run.
 
