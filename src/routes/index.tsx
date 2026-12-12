@@ -16,10 +16,8 @@ export const Route = createFileRoute("/")({
         content: "A bilingual, report-based record of SANA's community services in Mashhad, with careful historical labels and privacy safeguards.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://many-paths-one-help.lovable.app/" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://many-paths-one-help.lovable.app/" }],
   }),
   component: HomePage,
 });
