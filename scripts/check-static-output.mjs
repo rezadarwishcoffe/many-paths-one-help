@@ -1,7 +1,7 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
-const root = path.resolve("dist");
+const root = path.resolve("dist/site");
 const htmlFiles = [];
 
 async function walk(dir) {
@@ -13,7 +13,7 @@ async function walk(dir) {
 }
 
 await walk(root);
-if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/");
+if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/site/");
 
 const missing = [];
 for (const file of htmlFiles) {
