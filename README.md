@@ -6,12 +6,12 @@ A bilingual Persian/English public-interest website documenting community suppor
 
 - Source of truth: this GitHub repository.
 - Current application framework: Vite + TanStack Start + React.
-- Application build: `bun run build`.
-- Current legacy/static-page packaging command: `bun run build:static`.
-- Static packaging copies the hand-authored root HTML pages plus `assets/`, `public/`, and `support/` into `dist/`. It does not prerender the TanStack application.
+- Application build: `bun run build` (Vite + TanStack Start with static prerendering enabled).
+- Deployable static package: `bun run build:static` after `bun run build`.
+- Static packaging combines TanStack prerendered routes from `dist/client/` with the existing hand-authored `.html` service pages and their assets into `dist/site/`.
 - Tests: `bun run test`.
 
-The two build paths are intentionally documented separately. The next engineering step is to consolidate the public pages into one tested build path before changing production hosting.
+The public homepage and modern routes now come from TanStack prerender output. Existing hand-authored `.html` pages remain available alongside them for compatibility.
 
 ## Hosting status
 
