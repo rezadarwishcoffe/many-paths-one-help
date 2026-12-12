@@ -725,7 +725,6 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
 export function createPageHead(page: PageKey) {
   const content = PAGES.en[page];
   const title = `${content.title} | From the Streets, With Hope`;
-  const url = `https://many-paths-one-help.lovable.app${PAGE_PATHS[page]}`;
   return {
     meta: [
       { title },
@@ -733,9 +732,7 @@ export function createPageHead(page: PageKey) {
       { property: "og:title", content: title },
       { property: "og:description", content: content.description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: url },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: url }],
   };
 }
