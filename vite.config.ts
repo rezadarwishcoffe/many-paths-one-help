@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
+  base: "/many-paths-one-help/",
   plugins: [
     tanstackStart({
       server: { entry: "server" },
