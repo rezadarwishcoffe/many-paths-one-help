@@ -16,10 +16,10 @@ Last updated: 2026-12-12 (Asia/Tehran)
 - GitHub repository: https://github.com/rezadarwishcoffe/many-paths-one-help
 - Source of truth: this repository.
 - Current application framework: Vite + TanStack Start + React.
-- The current static packaging command copies hand-authored root HTML pages and assets; it is separate from the TanStack application build.
+- Vite + TanStack Start now prerenders static routes during `bun run build`; `bun run build:static` combines `dist/client/` with retained hand-authored `.html` pages and assets into `dist/site/`.
 - Lovable and Cloudflare have been removed from the project workflow. Netlify is also not configured.
 - No active production hosting provider or verified live URL is currently recorded. Do not invent or reuse old host URLs.
-- Hosting target: remain free to operate, favor static delivery, and use Oracle Cloud Always Free only when a backend is genuinely required. Never enable paid upgrades or paid resources.
+- Hosting target: remain free to operate. Serve the prerendered static package with Caddy on an Oracle Cloud Always Free VM if an account and eligible capacity are available. No application server is needed at runtime. Never enable paid upgrades or paid resources.
 - Before claiming publication, verify the successful deployment and open the exact public URL.
 
 ## Website content changes already committed
