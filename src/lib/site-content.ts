@@ -11,11 +11,15 @@ export const PAGE_PATHS = {
   financial: "/financial-support",
   about: "/about",
   gallery: "/media-report",
+  legal: "/legal-support",
+  research: "/research-learning",
+  casework: "/casework-family-support",
+  culture: "/culture-employment",
 } as const;
 
 export type PageKey = keyof typeof PAGE_PATHS;
 export type ServiceKey = Exclude<PageKey, "personal" | "about" | "gallery">;
-export const SERVICE_KEYS: ServiceKey[] = ["food", "medical", "shelter", "recovery", "marriage", "financial"];
+export const SERVICE_KEYS: ServiceKey[] = ["food", "medical", "shelter", "recovery", "marriage", "financial", "legal", "research", "casework", "culture"];
 
 export type PageSection = {
   title: string;
@@ -391,6 +395,112 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
           title: "Responsible archival media",
           body: ["The existing identifiable photograph remains excluded from public display. Only approved, non-identifying media with accurate historical captions may be added. No replacement photograph or fabricated report image has been generated."],
         },
+      ],
+    },
+    legal: {
+      navLabel: "Legal support",
+      eyebrow: "SANA · Legal and judicial support",
+      title: "Legal guidance and access to justice",
+      description: "Historical record of SANA's legal and judicial support committee, report pages 118–122.",
+      intro: "The report describes a committee focused on legal and judicial issues affecting people facing homelessness and social exclusion.",
+      callout: "This is a historical record, not a current legal-aid service or a source of legal advice.",
+      sections: [
+        { title: "A bridge to legal support", body: ["The committee's documented role was to help people understand legal obstacles, connect with relevant expertise and follow up on matters that could prevent a safe return to community life."], source: "Source: report pages 118–122" },
+        { title: "Coordination and follow-up", body: ["The report records coordination around individual cases and communication with relevant institutions. This page summarizes the purpose of that work without publishing names, case numbers or identifiable histories."], source: "Source: report pages 119–122" },
+        { title: "Why access matters", body: ["A legal problem can become another barrier to housing, work or family connection. Clear information and respectful referral can help people understand their options and make informed decisions. This is editorial context, not a claim about a present-day programme."] }
+      ],
+    },
+    research: {
+      navLabel: "Research & learning",
+      eyebrow: "SANA · Studies and research",
+      title: "Research, learning and understanding social exclusion",
+      description: "Historical overview of SANA's research and study committee, report pages 123–125.",
+      intro: "The report includes a research committee and studies intended to better understand homelessness, addiction and social exclusion.",
+      callout: "Research topics are presented as historical work. No unpublished findings, sample sizes or causal conclusions are invented.",
+      sections: [
+        { title: "Learning before designing support", body: ["The report's research section reflects an important principle: services are stronger when they are informed by careful observation, listening and study rather than assumptions about people experiencing homelessness."], source: "Source: report pages 123–125" },
+        { title: "Topics documented", body: ["The contents include study of social exclusion and research concerning suicide among people experiencing homelessness. These are sensitive subjects; this site does not reproduce identifiable material or imply a finding beyond what the report's contents establish."], source: "Source: report pages 123–125" },
+        { title: "A respectful approach", body: ["People are not research objects or labels. Ethical work begins with dignity, privacy, informed consent and the recognition that social conditions, health, relationships and access to services can interact in complex ways."] }
+      ],
+    },
+    casework: {
+      navLabel: "Casework & family support",
+      eyebrow: "SANA · Social work and family support",
+      title: "Casework, practical support and family connection",
+      description: "Historical overview of SANA's casework committee and family support activities, report pages 126–135.",
+      intro: "The report describes casework as a way to understand a person's needs and coordinate practical support, while also recording examples of assistance to families.",
+      callout: "The examples are historical. Personal records, names, medical details and identifiable case histories are intentionally excluded.",
+      sections: [
+        { title: "Start with the person's circumstances", body: ["The casework section describes listening, assessment and follow-up. Support may involve several connected needs rather than one isolated problem: health, accommodation, family contact, documents, transport or access to other services."], source: "Source: report pages 126–133" },
+        { title: "Keeping family ties in view", body: ["The report includes examples of helping people reconnect with their home towns and families, including practical arrangements for travel. Such support is meaningful when it respects the person's wishes and safety."], source: "Source: report pages 129–132" },
+        { title: "Support for families", body: ["A table on page 134 records forms of family assistance at different occasions, including school supplies, clothing and food parcels. These are historical entries; the site does not present them as current distributions or claim a present-day beneficiary total."], source: "Source: report page 134" },
+        { title: "Privacy comes first", body: ["The source report contains sensitive case material. This public page keeps only broad themes and does not publish names, contact details, medical information or individual case files."] }
+      ],
+    },
+    culture: {
+      navLabel: "Culture, sport & employment",
+      eyebrow: "SANA · Participation and livelihood",
+      title: "Culture, sport, skills and pathways to work",
+      description: "Historical overview of SANA's cultural, sports and employment activities, report pages 140–142.",
+      intro: "The report includes cultural and sports activities alongside employment-related initiatives and participation in craft exhibitions.",
+      callout: "These pages describe historical activities, not current job vacancies, training enrolment or guaranteed employment.",
+      sections: [
+        { title: "Belonging through culture and sport", body: ["The cultural and sports committee appears in the report as part of the wider effort to create connection, routine and participation. Shared activities can help people be seen as neighbours and participants, not only through the difficulties they face."], source: "Source: report page 140" },
+        { title: "Skills and work opportunities", body: ["The employment section refers to participation in handicraft exhibitions and outlines ideas such as workshop space and creating sustainable work. The report's headings are preserved without inventing a number of jobs created or a measured income result."], source: "Source: report page 142" },
+        { title: "A route toward independence", body: ["Work is more than income: it can support confidence, routine, social connection and a sense of contribution. Effective pathways need realistic skills support, safe conditions and opportunities that match each person's circumstances."] }
+      ],
+    },
+    legal: {
+      navLabel: "حمایت حقوقی",
+      eyebrow: "سنا · حمایت حقوقی و قضایی",
+      title: "راهنمایی حقوقی و دسترسی به عدالت",
+      description: "سوابق تاریخی کمیته حمایت‌های حقوقی و قضایی سنا در صفحات ۱۱۸ تا ۱۲۲ گزارش.",
+      intro: "گزارش از کمیته‌ای می‌گوید که بر مسائل حقوقی و قضایی افراد درگیر بی‌سرپناهی و طرد اجتماعی تمرکز داشت.",
+      callout: "این صفحه فقط روایت تاریخی است؛ نه خدمات حقوقی فعال امروز و نه مشاوره حقوقی.",
+      sections: [
+        { title: "پیوند با حمایت حقوقی", body: ["نقش ثبت‌شده این کمیته، کمک به شناخت موانع حقوقی، ارتباط با افراد دارای تخصص مرتبط و پیگیری مسائلی بود که می‌توانست مانع بازگشت امن فرد به زندگی اجتماعی شود."], source: "منبع: صفحات ۱۱۸ تا ۱۲۲ گزارش" },
+        { title: "هماهنگی و پیگیری", body: ["گزارش از هماهنگی درباره پرونده‌های مددجویان و ارتباط با نهادهای مرتبط یاد می‌کند. این صفحه هدف کلی آن فعالیت‌ها را بازگو می‌کند، بی‌آنکه نام، شماره پرونده یا شرح‌حال قابل‌شناسایی منتشر کند."], source: "منبع: صفحات ۱۱۹ تا ۱۲۲ گزارش" },
+        { title: "اهمیت دسترسی", body: ["یک مسئله حقوقی می‌تواند به مانعی دیگر برای مسکن، کار یا پیوند خانوادگی تبدیل شود. اطلاعات روشن و ارجاع محترمانه به افراد کمک می‌کند گزینه‌های خود را بشناسند و آگاهانه تصمیم بگیرند. این توضیح تحلیلی است، نه ادعای اجرای برنامه‌ای در زمان حاضر."] }
+      ],
+    },
+    research: {
+      navLabel: "مطالعات و پژوهش",
+      eyebrow: "سنا · مطالعات و پژوهش",
+      title: "پژوهش، یادگیری و شناخت طرد اجتماعی",
+      description: "مرور تاریخی کمیته مطالعات و پژوهش سنا بر اساس صفحات ۱۲۳ تا ۱۲۵ گزارش.",
+      intro: "گزارش از کمیته پژوهش و مطالعاتی برای شناخت بهتر بی‌خانمانی، اعتیاد و طرد اجتماعی نام می‌برد.",
+      callout: "موضوعات پژوهشی به‌عنوان فعالیت تاریخی معرفی می‌شوند؛ یافته منتشرنشده، حجم نمونه یا نتیجه علّی ساخته نمی‌شود.",
+      sections: [
+        { title: "شناخت پیش از طراحی حمایت", body: ["بخش پژوهش گزارش یادآور یک اصل مهم است: خدمات زمانی استوارترند که بر مشاهده دقیق، شنیدن و مطالعه تکیه کنند، نه بر پیش‌داوری درباره افراد بی‌سرپناه."], source: "منبع: صفحات ۱۲۳ تا ۱۲۵ گزارش" },
+        { title: "موضوعات ثبت‌شده", body: ["فهرست مطالب به مطالعه طرد اجتماعی و پژوهش درباره خودکشی در میان افراد کارتن‌خواب اشاره می‌کند. این موضوع‌ها حساس‌اند؛ این وب‌سایت محتوای قابل‌شناسایی یا نتیجه‌ای فراتر از آنچه عنوان‌های گزارش نشان می‌دهند بازنشر نمی‌کند."], source: "منبع: صفحات ۱۲۳ تا ۱۲۵ گزارش" },
+        { title: "رویکردی همراه با احترام", body: ["انسان‌ها موضوع آزمایش یا برچسب نیستند. کار اخلاقی با کرامت، حریم خصوصی، رضایت آگاهانه و پذیرش پیچیدگی پیوند میان شرایط اجتماعی، سلامت، روابط و دسترسی به خدمات آغاز می‌شود."] }
+      ],
+    },
+    casework: {
+      navLabel: "مددکاری و حمایت خانواده",
+      eyebrow: "سنا · مددکاری و حمایت خانواده",
+      title: "مددکاری، حمایت عملی و پیوند خانوادگی",
+      description: "مرور تاریخی کمیته مددکاری و حمایت از خانواده در صفحات ۱۲۶ تا ۱۳۵ گزارش سنا.",
+      intro: "گزارش، مددکاری را راهی برای شناخت نیازهای فرد و هماهنگ‌کردن حمایت‌های عملی می‌داند و نمونه‌هایی از کمک به خانواده‌ها را نیز ثبت کرده است.",
+      callout: "نمونه‌ها تاریخی‌اند. پرونده‌ها، نام‌ها، جزئیات پزشکی و شرح‌حال‌های قابل‌شناسایی منتشر نمی‌شوند.",
+      sections: [
+        { title: "آغاز از شرایط واقعی هر فرد", body: ["بخش مددکاری از شنیدن، ارزیابی و پیگیری نیازها می‌گوید. نیازهای حمایتی معمولاً جدا از هم نیستند و ممکن است سلامت، سرپناه، ارتباط خانوادگی، مدارک، رفت‌وآمد یا دسترسی به خدمات دیگر را دربرگیرند."], source: "منبع: صفحات ۱۲۶ تا ۱۳۳ گزارش" },
+        { title: "حفظ پیوندهای خانوادگی", body: ["گزارش نمونه‌هایی از کمک به بازگشت افراد به زادگاه و نزد خانواده، از جمله هماهنگی‌های عملی سفر، را دربر دارد. چنین حمایتی زمانی ارزشمند است که خواست و امنیت خود فرد در آن رعایت شود."], source: "منبع: صفحات ۱۲۹ تا ۱۳۲ گزارش" },
+        { title: "حمایت از خانواده‌ها", body: ["جدول صفحه ۱۳۴ شکل‌هایی از حمایت مناسبتی از خانواده‌ها را ثبت کرده است؛ از جمله لوازم مدرسه، پوشاک و بسته‌های غذایی. این موارد تاریخی‌اند و به‌عنوان توزیع فعلی یا آمار امروز معرفی نمی‌شوند."], source: "منبع: صفحه ۱۳۴ گزارش" },
+        { title: "حریم خصوصی در اولویت است", body: ["گزارش منبع شامل اطلاعات حساس پرونده‌هاست. این صفحه فقط موضوعات کلی را نگه می‌دارد و نام، اطلاعات تماس، جزئیات پزشکی یا پرونده فردی را منتشر نمی‌کند."] }
+      ],
+    },
+    culture: {
+      navLabel: "فرهنگ، ورزش و اشتغال",
+      eyebrow: "سنا · مشارکت و معیشت",
+      title: "فرهنگ، ورزش، مهارت و مسیرهای اشتغال",
+      description: "مرور تاریخی فعالیت‌های فرهنگی، ورزشی و اشتغال سنا بر اساس صفحات ۱۴۰ تا ۱۴۲ گزارش.",
+      intro: "گزارش در کنار فعالیت‌های فرهنگی و ورزشی، از برنامه‌های مرتبط با اشتغال و حضور در نمایشگاه‌های صنایع دستی نام می‌برد.",
+      callout: "این صفحه درباره فعالیت‌های تاریخی است؛ نه آگهی استخدام، ثبت‌نام آموزشی یا تضمین اشتغال فعلی.",
+      sections: [
+        { title: "تعلق اجتماعی از مسیر فرهنگ و ورزش", body: ["کمیته فرهنگی و ورزشی در گزارش بخشی از تلاش گسترده‌تر برای ایجاد ارتباط، نظم روزمره و مشارکت اجتماعی است. فعالیت مشترک می‌تواند به افراد فرصت دهد نه فقط از دریچه دشواری‌های زندگی، بلکه به‌عنوان عضو جامعه دیده شوند."], source: "منبع: صفحه ۱۴۰ گزارش" },
+        { title: "مهارت و فرصت کار", body: ["بخش اشتغال به حضور در نمایشگاه‌های صنایع دستی اشاره می‌کند و موضوعاتی مانند فضای کارگاهی و ایجاد اشتغال پایدار را مطرح می‌سازد. عنوان‌های گزارش حفظ شده‌اند، اما تعداد شغل یا نتیجه درآمدیِ تأییدنشده ساخته نمی‌شود."], source: "منبع: صفحه ۱۴۲ گزارش" },
+        { title: "راهی به‌سوی استقلال", body: ["کار فقط درآمد نیست؛ می‌تواند اعتمادبه‌نفس، نظم، ارتباط اجتماعی و حس مشارکت را تقویت کند. مسیر اشتغال مؤثر به آموزش واقع‌بینانه، شرایط امن و فرصت متناسب با وضعیت هر فرد نیاز دارد."] }
       ],
     },
     about: {
