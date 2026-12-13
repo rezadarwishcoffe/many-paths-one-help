@@ -30,6 +30,10 @@ export const PAGE_ICONS: Record<PageKey, LucideIcon> = {
   financial: HandCoins,
   about: BookOpen,
   gallery: Images,
+  legal: ShieldCheck,
+  research: BookOpen,
+  casework: HandHeart,
+  culture: Sprout,
 };
 
 export function StandardPage({ page }: { page: PageKey }) {
