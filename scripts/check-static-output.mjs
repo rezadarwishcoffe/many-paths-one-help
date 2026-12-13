@@ -2,6 +2,7 @@ import { access, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve("dist/site");
+const basePath = "/many-paths-one-help";
 const htmlFiles = [];
 
 async function walk(dir) {
@@ -23,9 +24,12 @@ for (const file of htmlFiles) {
     if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(raw)) continue;
     const pathname = decodeURIComponent(raw.split(/[?#]/, 1)[0]);
     if (!pathname) continue;
+    const deployedPath = pathname.startsWith(`${basePath}/`)
+      ? pathname.slice(basePath.length)
+      : pathname;
     const target = path.resolve(
-      pathname.startsWith("/") ? root : path.dirname(file),
-      pathname.replace(/^\/+/, ""),
+      deployedPath.startsWith("/") ? root : path.dirname(file),
+      deployedPath.replace(/^\/+/, ""),
     );
     const relativeTarget = path.relative(root, target);
     if (relativeTarget.startsWith("..") || path.isAbsolute(relativeTarget)) {
