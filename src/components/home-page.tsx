@@ -26,7 +26,7 @@ export function HomePage() {
             <Button asChild className="h-auto min-h-14 whitespace-normal">
               <Link
                 to={PAGE_PATHS.personal}
-                className="inline-flex min-h-14 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center text-base font-semibold text-primary-foreground shadow-raised hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="home-cta inline-flex min-h-14 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center text-base font-extrabold text-primary-foreground shadow-raised hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {lang === "fa" ? "چطور می‌توانم کمک کنم؟" : "How can I help?"}
                 <Arrow aria-hidden="true" className="ms-2 size-4" />
@@ -99,7 +99,7 @@ export function HomePage() {
                 <Link
                   key={key}
                   to={PAGE_PATHS[key]}
-                  className="group flex min-h-64 flex-col rounded-2xl border border-border bg-card p-6 shadow-card transition-colors hover:border-primary/40 hover:bg-secondary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="home-topic-card group flex min-h-64 flex-col rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-1 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   <Icon aria-hidden="true" className="size-7 text-primary" strokeWidth={1.5} />
                   <h3 className="mt-5 font-display text-2xl">{page.navLabel}</h3>
