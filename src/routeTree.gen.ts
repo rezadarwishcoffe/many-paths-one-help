@@ -12,6 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as FinancialSupportRouteImport } from './routes/financial-support'
+import { Route as LegalSupportRouteImport } from './routes/legal-support'
+import { Route as ResearchLearningRouteImport } from './routes/research-learning'
+import { Route as CaseworkFamilySupportRouteImport } from './routes/casework-family-support'
+import { Route as CultureEmploymentRouteImport } from './routes/culture-employment'
 import { Route as FoodServicesRouteImport } from './routes/food-services'
 import { Route as MarriageSupportRouteImport } from './routes/marriage-support'
 import { Route as MediaReportRouteImport } from './routes/media-report'
@@ -38,6 +42,26 @@ const FinancialSupportRoute = FinancialSupportRouteImport.update({
 const FoodServicesRoute = FoodServicesRouteImport.update({
   id: '/food-services',
   path: '/food-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalSupportRoute = LegalSupportRouteImport.update({
+  id: '/legal-support',
+  path: '/legal-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchLearningRoute = ResearchLearningRouteImport.update({
+  id: '/research-learning',
+  path: '/research-learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseworkFamilySupportRoute = CaseworkFamilySupportRouteImport.update({
+  id: '/casework-family-support',
+  path: '/casework-family-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CultureEmploymentRoute = CultureEmploymentRouteImport.update({
+  id: '/culture-employment',
+  path: '/culture-employment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarriageSupportRoute = MarriageSupportRouteImport.update({
@@ -76,10 +100,14 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/financial-support': typeof FinancialSupportRoute
   '/food-services': typeof FoodServicesRoute
+  '/legal-support': typeof LegalSupportRoute
   '/marriage-support': typeof MarriageSupportRoute
   '/media-report': typeof MediaReportRoute
   '/medical-health': typeof MedicalHealthRoute
   '/personal-support': typeof PersonalSupportRoute
+  '/research-learning': typeof ResearchLearningRoute
+  '/casework-family-support': typeof CaseworkFamilySupportRoute
+  '/culture-employment': typeof CultureEmploymentRoute
   '/recovery-reintegration': typeof RecoveryReintegrationRoute
   '/shelter-accommodation': typeof ShelterAccommodationRoute
 }
@@ -115,10 +143,14 @@ export interface FileRouteTypes {
     | '/about'
     | '/financial-support'
     | '/food-services'
+    | '/legal-support'
     | '/marriage-support'
     | '/media-report'
     | '/medical-health'
     | '/personal-support'
+    | '/research-learning'
+    | '/casework-family-support'
+    | '/culture-employment'
     | '/recovery-reintegration'
     | '/shelter-accommodation'
   fileRoutesByTo: FileRoutesByTo
@@ -152,6 +184,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   FinancialSupportRoute: typeof FinancialSupportRoute
   FoodServicesRoute: typeof FoodServicesRoute
+  LegalSupportRoute: typeof LegalSupportRoute
+  ResearchLearningRoute: typeof ResearchLearningRoute
+  CaseworkFamilySupportRoute: typeof CaseworkFamilySupportRoute
+  CultureEmploymentRoute: typeof CultureEmploymentRoute
   MarriageSupportRoute: typeof MarriageSupportRoute
   MediaReportRoute: typeof MediaReportRoute
   MedicalHealthRoute: typeof MedicalHealthRoute
@@ -188,6 +224,34 @@ declare module '@tanstack/react-router' {
       path: '/food-services'
       fullPath: '/food-services'
       preLoaderRoute: typeof FoodServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal-support': {
+      id: '/legal-support'
+      path: '/legal-support'
+      fullPath: '/legal-support'
+      preLoaderRoute: typeof LegalSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research-learning': {
+      id: '/research-learning'
+      path: '/research-learning'
+      fullPath: '/research-learning'
+      preLoaderRoute: typeof ResearchLearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/casework-family-support': {
+      id: '/casework-family-support'
+      path: '/casework-family-support'
+      fullPath: '/casework-family-support'
+      preLoaderRoute: typeof CaseworkFamilySupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/culture-employment': {
+      id: '/culture-employment'
+      path: '/culture-employment'
+      fullPath: '/culture-employment'
+      preLoaderRoute: typeof CultureEmploymentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/marriage-support': {
@@ -240,6 +304,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   FinancialSupportRoute: FinancialSupportRoute,
   FoodServicesRoute: FoodServicesRoute,
+  LegalSupportRoute: LegalSupportRoute,
+  ResearchLearningRoute: ResearchLearningRoute,
+  CaseworkFamilySupportRoute: CaseworkFamilySupportRoute,
+  CultureEmploymentRoute: CultureEmploymentRoute,
   MarriageSupportRoute: MarriageSupportRoute,
   MediaReportRoute: MediaReportRoute,
   MedicalHealthRoute: MedicalHealthRoute,
