@@ -108,7 +108,7 @@ export const HOME_COPY = {
     visualTitle: "A careful public record",
     visualText:
       "No beneficiary names, contact details, medical records or identifiable case histories are published. Archival examples are anonymized and historical.",
-    servicesEyebrow: "Six areas of documented work",
+    servicesEyebrow: "Ten areas of documented work",
     servicesTitle: "Services described in the report",
     servicesText: "Each page identifies its source pages and distinguishes documented history from current service availability.",
     personalEyebrow: "Separate from SANA's organizational work",
@@ -133,7 +133,7 @@ export const HOME_COPY = {
     visualTitle: "یک آرشیو عمومی دقیق",
     visualText:
       "هیچ نام، اطلاعات تماس، جزئیات پزشکی یا شرح‌حال قابل‌شناسایی از مددجویان منتشر نمی‌شود. نمونه‌های آرشیوی ناشناس و تاریخی هستند.",
-    servicesEyebrow: "شش حوزه فعالیت مستند",
+    servicesEyebrow: "ده حوزه فعالیت مستند",
     servicesTitle: "خدمات شرح‌داده‌شده در گزارش",
     servicesText: "هر صفحه منابع خود را مشخص می‌کند و تاریخچه مستند را از دسترسی فعلی به خدمات جدا نگه می‌دارد.",
     personalEyebrow: "جدا از فعالیت سازمانی سنا",
