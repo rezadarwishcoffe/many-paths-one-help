@@ -19,6 +19,7 @@ import { useLanguage } from "../lib/language";
 import { COMMON_COPY, PAGE_PATHS, PAGES, SERVICE_KEYS, type PageKey } from "../lib/site-content";
 import { Button } from "./ui/button";
 import darvishCoffeePhoto from "../../assets/images/original/IMG-20250604-WA0003.jpeg";
+import { SupportRequestForm } from "./support-request-form";
 
 export const PAGE_ICONS: Record<PageKey, LucideIcon> = {
   personal: HandHeart,
@@ -119,6 +120,8 @@ export function StandardPage({ page }: { page: PageKey }) {
           ))}
         </div>
       </div>
+
+      {isPersonal ? <div className="mx-auto max-w-7xl px-5 sm:px-8"><SupportRequestForm /></div> : null}
 
       <nav aria-label={lang === "fa" ? "صفحه‌های مرتبط" : "Related pages"} className="mx-auto flex max-w-7xl flex-wrap gap-2 px-5 pb-12 sm:px-8">
         {[...SERVICE_KEYS, "personal", "about", "gallery"].filter((key) => key !== page).map((key) => {
