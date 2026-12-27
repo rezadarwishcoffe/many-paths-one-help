@@ -15,9 +15,13 @@ The public homepage and modern routes now come from TanStack prerender output. E
 
 ## Hosting status
 
-GitHub Pages is configured as the free static host and deploys `dist/site/` through `.github/workflows/deploy-pages.yml`. The custom domain is `sana.homeless.ngo`; `public/CNAME` keeps that domain in the published artifact.
+The project is published through GitHub Pages using the custom GitHub Actions workflow at `.github/workflows/deploy-pages.yml`. The intended default project-site address is:
 
-The GitHub Pages configuration currently has the custom domain set, but public DNS for `sana.homeless.ngo` is not resolving. The public site and HTTPS therefore cannot be confirmed until the domain's DNS is corrected and the deployed domain is checked. Do not treat a successful build or deployment as proof that the site is live.
+https://rezadarwishcoffe.github.io/many-paths-one-help/
+
+No custom domain is configured for this project. Do not add a `CNAME` file or configure a custom domain unless the project owner explicitly requests it and confirms control of the domain. The deploy workflow builds `dist/site/`, verifies that no `CNAME` file is present in the output, and deploys that directory.
+
+A successful build or deployment alone does not prove that the public URL is reachable; verify the published URL separately after each deployment.
 
 Do not enable paid upgrades, paid add-ons, or usage-based resources. GitHub Pages remains the intended free hosting platform.
 
