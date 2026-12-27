@@ -44,12 +44,10 @@ Last updated: 2026-12-27 (Asia/Tehran)
 - Never request seed phrases or private keys. Always label the network accurately.
 
 ## Photo archive and permissions
-- Founder says they authored the two-year SENA report, served as the operational lead, has authorization from the organization's management/trustees, and obtained permission from people photographed.
-- Founder explicitly authorizes use of photos from that report and previously shared photos in the ChatGPT Library and Dropbox for this website.
-- Selected report pages reviewed include pages 148, 149, and 152. Pages 148–149 show individual people and before/after or portrait-style documentation; page 152 shows group activities, food distribution, and a meeting. Use sensitive images respectfully; avoid sensational captions and avoid exposing identifiable medical details unless necessary and authorized.
-- Three extracted report-page images were previously available in the working environment from the report: /mnt/data/sana_gallery/gallery-148.jpg, /mnt/data/sana_gallery/gallery-149.jpg, /mnt/data/sana_gallery/gallery-152.jpg. These are report pages, not individual cropped photos. Crop individual photos carefully before adding them to the gallery.
-- A separate uploaded image previously discussed depicts a close-up of a skin wound on a person's upper back/shoulder; do not assume it is a cold-injury/foot image or use it as such. Ask the founder before publishing it and avoid a graphic fundraising presentation.
-- Dropbox and Library may contain more original images; search them before claiming the gallery is complete.
+- Use only photos for which the project owner has confirmed publication permission and any required subject consent.
+- Treat archival photos respectfully. Avoid sensational captions and do not publish identifiable medical details or sensitive personal information.
+- Do not refer to temporary working-container paths in public project documentation; those paths are not part of the repository or deployable website.
+- Dropbox and Library may contain additional originals; search them before claiming the gallery is complete.
 
 ## Campaign message
 - Urgent winter appeal: in cold and wet nights, people sleeping outdoors can suffer severe cold exposure and life-threatening injuries. Ask supporters to provide blankets, warm clothing, hot food, transport to safe shelter, and medical assistance.
