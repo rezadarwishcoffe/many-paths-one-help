@@ -20,7 +20,7 @@ Last updated: 2026-12-27 (Asia/Tehran)
 - Vite + TanStack Start prerenders static routes during `bun run build`; `bun run build:static` combines `dist/client/` with retained hand-authored `.html` pages and assets into `dist/site/`.
 - Current hosting target: GitHub Pages through the custom GitHub Actions workflow `.github/workflows/deploy-pages.yml`.
 - Intended default project-site URL: https://rezadarwishcoffe.github.io/many-paths-one-help/
-- No custom domain is configured or intended. Do not add any custom domain, `CNAME` file, or domain-specific DNS instructions unless the founder explicitly requests it and confirms control of the domain.
+- No custom domain is intended. The repository contains no `CNAME` file. The GitHub Pages Settings → Pages → Custom domain field was not independently accessible during this review; confirm that it is blank if the site ever redirects away from the default URL. Do not add any custom domain, `CNAME` file, or domain-specific DNS instructions unless the founder explicitly requests it and confirms control of the domain.
 - The mistakenly entered domain name from the initial setup was removed by the founder. It must not be reintroduced in project files or documentation.
 - The deploy workflow verifies that `dist/site/CNAME` is absent before deploying. The source file `public/CNAME` is also absent.
 - The public URL and latest Actions deployment still need a live check; a commit or successful build alone is not proof that the website is reachable.
