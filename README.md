@@ -19,7 +19,7 @@ The project is published through GitHub Pages using the custom GitHub Actions wo
 
 https://rezadarwishcoffe.github.io/many-paths-one-help/
 
-No custom domain is configured for this project. Do not add a `CNAME` file or configure a custom domain unless the project owner explicitly requests it and confirms control of the domain. The deploy workflow builds `dist/site/`, verifies that no `CNAME` file is present in the output, and deploys that directory.
+No custom domain is intended for this project. The repository contains no `CNAME` file. Keep the GitHub Pages **Custom domain** setting blank as well; that setting could not be independently inspected during this repository review. Do not add a `CNAME` file or configure a custom domain unless the project owner explicitly requests it and confirms control of the domain. The deploy workflow builds `dist/site/`, verifies that no `CNAME` file is present in the output, and deploys that directory.
 
 A successful build or deployment alone does not prove that the public URL is reachable; verify the published URL separately after each deployment.
 
