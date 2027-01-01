@@ -41,14 +41,14 @@ export type PageContent = {
 export const COMMON_COPY = {
   en: {
     brand: "From the Streets, With Hope",
-    brandSub: "SANA · Documented services & history",
+    brandSub: "SENA · Documented services & history",
     home: "Home",
     services: "Services",
     personal: "Personal request",
     about: "About & contact",
     gallery: "Media & report",
     period: SANA_SOURCE.reportPeriod.en,
-    trust: "This site presents historical SANA reporting, not a claim of current services, endorsement, or charity registration for this website. The personal request is independent: personal funds are not SANA funds.",
+    trust: "This site presents historical SENA reporting, not a claim of current services, endorsement, or charity registration for this website. The personal request is independent: personal funds are not SENA funds.",
     archivePending: "Approved archival images have not yet been imported. No beneficiary photograph is displayed.",
     menu: "Menu",
     close: "Close",
@@ -60,10 +60,10 @@ export const COMMON_COPY = {
     reportBased: "Report-based record",
     personalBadge: "Independent personal request",
     contactTitle: "Questions about this record?",
-    contactText: "Use the website’s public Instagram contact for questions or support interest. This is not a confirmed SANA admissions or medical referral channel.",
+    contactText: "Use the website’s public Instagram contact for questions or support interest. This is not a confirmed SENA admissions or medical referral channel.",
     contactCta: "Open Instagram",
     footerNote:
-      "SANA's organizational record is separate from the personal support request. Historical activities are not presented as current services.",
+      "SENA's organizational record is separate from the personal support request. Historical activities are not presented as current services.",
     footerPrivacy: "No third-party analytics or advertising cookies.",
   },
   fa: {
@@ -97,7 +97,7 @@ export const COMMON_COPY = {
 
 export const HOME_COPY = {
   en: {
-    eyebrow: "SANA · Mashhad",
+    eyebrow: "SENA · Mashhad",
     title: "From the Streets, With Hope",
     intro:
       "Explore the community services and historical record of جمعیت مردمی سنا, a public-benefit organization in Mashhad founded and officially active from 1396, with documented work focused on unhoused and street-living people.",
@@ -111,10 +111,10 @@ export const HOME_COPY = {
     servicesEyebrow: "Ten areas of documented work",
     servicesTitle: "Services described in the report",
     servicesText: "Each page identifies its source pages and distinguishes documented history from current service availability.",
-    personalEyebrow: "Separate from SANA's organizational work",
+    personalEyebrow: "Separate from SENA's organizational work",
     personalTitle: "A personal support request",
     personalText:
-      "Reza's request for basic living costs, food and his wife's medical visit is a voluntary personal appeal. It is not a SANA programme or a registered charity, and no tax deductibility is claimed.",
+      "Reza's request for basic living costs, food and his wife's medical visit is a voluntary personal appeal. It is not a SENA programme or a registered charity, and no tax deductibility is claimed.",
     personalCta: "Read the personal request",
     sourceEyebrow: "One source, carefully presented",
     sourceTitle: "Report-based impact without inflated claims",
@@ -152,13 +152,13 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
   en: {
     personal: {
       navLabel: "Personal support",
-      eyebrow: "Personal request · Separate from SANA",
+      eyebrow: "Personal request · Separate from SENA",
       title: "Voluntary personal support for Reza",
-      description: "A personal support request for Reza in Mashhad, clearly separate from SANA and not presented as a registered charity.",
+      description: "A personal support request for Reza in Mashhad, clearly separate from SENA and not presented as a registered charity.",
       intro:
         "This is a voluntary personal request for Reza, a small coffee-shop owner in Mashhad facing urgent hardship. It concerns basic living costs, food and his wife's medical visit.",
       callout:
-        "This is a personal request, not a registered charity and not a SANA organizational programme. No tax deductibility is claimed.",
+        "This is a personal request, not a registered charity and not a SENA organizational programme. No tax deductibility is claimed.",
       sections: [
         {
           title: "Why this request exists",
@@ -169,7 +169,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
         {
           title: "No confusion with organizational support",
           body: [
-            "Support for Reza must not be understood as a donation to SANA or as funding for SANA's food, medical, shelter, recovery, marriage or loan programmes.",
+            "Support for Reza must not be understood as a donation to SENA or as funding for SENA's food, medical, shelter, recovery, marriage or loan programmes.",
           ],
         },
         {
@@ -182,9 +182,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     food: {
       navLabel: "Food services",
-      eyebrow: "SANA · Food & nutrition",
+      eyebrow: "SENA · Food & nutrition",
       title: "Food services and nutrition support",
-      description: "SANA's historical food and nutrition record, including page 76's six entries and carefully labelled printed total of 16,560.",
+      description: "SENA's historical food and nutrition record, including page 76's six entries and carefully labelled printed total of 16,560.",
       intro:
         "The Winter 1398 report documents food and nutrition programmes, weekly Wednesday food preparation and distribution as historical activities supporting unhoused and street-living people.",
       callout: "These are documented historical activities, not a statement that food services are operating today.",
@@ -213,9 +213,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     medical: {
       navLabel: "Medical coordination",
-      eyebrow: "SANA · Medical & health",
+      eyebrow: "SENA · Medical & health",
       title: "Medical services and treatment coordination",
-      description: "SANA's documented clinic, dentistry, environmental health, MSF cooperation and medical referral history without invented patient counts.",
+      description: "SENA's documented clinic, dentistry, environmental health, MSF cooperation and medical referral history without invented patient counts.",
       intro: "Pages 98 and 99 describe medical service units and coordination or referral activity in the historical report.",
       callout: "No medical patient counts, current clinical capacity or present-day partnerships are claimed.",
       sections: [
@@ -245,7 +245,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     shelter: {
       navLabel: "Shelter & hostel admission",
-      eyebrow: "SANA · Shelter & accommodation",
+      eyebrow: "SENA · Shelter & accommodation",
       title: "Shelter and hostel admissions",
       description: "Winter 1398 historical record: four hostels established in 1398 and 7,560 person-services over two months—not unique beneficiaries.",
       intro: "The Winter 1398 report documents four hostels established in 1398, alongside housing-related help in historical recovery and reintegration accounts.",
@@ -280,9 +280,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     recovery: {
       navLabel: "Recovery & reintegration",
-      eyebrow: "SANA · Recovery & social reintegration",
+      eyebrow: "SENA · Recovery & social reintegration",
       title: "Recovery, rehabilitation and social reintegration",
-      description: "An anonymized historical overview of SANA's recovery and social reintegration examples on report pages 130–132.",
+      description: "An anonymized historical overview of SENA's recovery and social reintegration examples on report pages 130–132.",
       intro: "The report describes individual recovery and social reintegration outcomes alongside practical support for rebuilding daily life.",
       callout: "Historical examples are anonymized summaries. They do not establish current treatment availability or outcome rates.",
       sections: [
@@ -313,9 +313,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     marriage: {
       navLabel: "Marriage & family support",
-      eyebrow: "SANA · Life rebuilding",
+      eyebrow: "SENA · Life rebuilding",
       title: "Marriage, family support and life rebuilding",
-      description: "Historical examples of marriage support and marriage loans within SANA's wider recovery and reintegration record.",
+      description: "Historical examples of marriage support and marriage loans within SENA's wider recovery and reintegration record.",
       intro: "Marriage-related support appears in the report as one part of broader individual recovery and social reintegration accounts.",
       callout: "These are anonymized historical examples, not a current offer of marriage support or financial assistance.",
       sections: [
@@ -336,9 +336,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     financial: {
       navLabel: "Loan fund & employment",
-      eyebrow: "SANA · Qarz al-hasaneh",
+      eyebrow: "SENA · Qarz al-hasaneh",
       title: "Qarz al-Hasanah loan fund and employment",
-      description: "SANA's documented Qarz al-hasaneh loan programme on report page 90, presented without an unverified aggregate total.",
+      description: "SENA's documented Qarz al-hasaneh loan programme on report page 90, presented without an unverified aggregate total.",
       intro: "The report documents a Qarz al-Hasanah fund and loan table, alongside marriage loans and employment-related help in historical reintegration accounts.",
       callout: "No current lending, eligibility, available funds or application process is claimed.",
       sections: [
@@ -366,7 +366,7 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     gallery: {
       navLabel: "Media & report gallery",
-      eyebrow: "SANA · Source archive",
+      eyebrow: "SENA · Source archive",
       title: "Media and report gallery",
       description: "A privacy-conscious index of the Winter 1398 Sana report; approved images and the source PDF are not yet imported.",
       intro: "Explore the source index for the historical record. This gallery does not reproduce beneficiary photographs or identifying case histories.",
@@ -399,9 +399,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     legal: {
       navLabel: "Legal support",
-      eyebrow: "SANA · Legal and judicial support",
+      eyebrow: "SENA · Legal and judicial support",
       title: "Legal guidance and access to justice",
-      description: "Historical record of SANA's legal and judicial support committee, report pages 118–122.",
+      description: "Historical record of SENA's legal and judicial support committee, report pages 118–122.",
       intro: "The report describes a committee focused on legal and judicial issues affecting people facing homelessness and social exclusion.",
       callout: "This is a historical record, not a current legal-aid service or a source of legal advice.",
       sections: [
@@ -412,9 +412,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     research: {
       navLabel: "Research & learning",
-      eyebrow: "SANA · Studies and research",
+      eyebrow: "SENA · Studies and research",
       title: "Research, learning and understanding social exclusion",
-      description: "Historical overview of SANA's research and study committee, report pages 123–125.",
+      description: "Historical overview of SENA's research and study committee, report pages 123–125.",
       intro: "The report includes a research committee and studies intended to better understand homelessness, addiction and social exclusion.",
       callout: "Research topics are presented as historical work. No unpublished findings, sample sizes or causal conclusions are invented.",
       sections: [
@@ -425,9 +425,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     casework: {
       navLabel: "Casework & family support",
-      eyebrow: "SANA · Social work and family support",
+      eyebrow: "SENA · Social work and family support",
       title: "Casework, practical support and family connection",
-      description: "Historical overview of SANA's casework committee and family support activities, report pages 126–135.",
+      description: "Historical overview of SENA's casework committee and family support activities, report pages 126–135.",
       intro: "The report describes casework as a way to understand a person's needs and coordinate practical support, while also recording examples of assistance to families.",
       callout: "The examples are historical. Personal records, names, medical details and identifiable case histories are intentionally excluded.",
       sections: [
@@ -439,9 +439,9 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     culture: {
       navLabel: "Culture, sport & employment",
-      eyebrow: "SANA · Participation and livelihood",
+      eyebrow: "SENA · Participation and livelihood",
       title: "Culture, sport, skills and pathways to work",
-      description: "Historical overview of SANA's cultural, sports and employment activities, report pages 140–142.",
+      description: "Historical overview of SENA's cultural, sports and employment activities, report pages 140–142.",
       intro: "The report includes cultural and sports activities alongside employment-related initiatives and participation in craft exhibitions.",
       callout: "These pages describe historical activities, not current job vacancies, training enrolment or guaranteed employment.",
       sections: [
@@ -452,11 +452,11 @@ export const PAGES: Record<Lang, Record<PageKey, PageContent>> = {
     },
     about: {
       navLabel: "About & contact",
-      eyebrow: "SANA · Organization & sources",
-      title: "About SANA and the report-based record",
-      description: "About SANA in Mashhad, its 157-page report, historical impact references, privacy approach and public Instagram contact.",
+      eyebrow: "SENA · Organization & sources",
+      title: "About SENA and the report-based record",
+      description: "About SENA in Mashhad, its 157-page report, historical impact references, privacy approach and public Instagram contact.",
       intro:
-        "SANA is a public-benefit organization in Mashhad, founded and officially active from 1396. Its documented work focuses on supporting unhoused and street-living people.",
+        "SENA is a public-benefit organization in Mashhad, founded and officially active from 1396. Its documented work focuses on supporting unhoused and street-living people.",
       callout: "This website distinguishes historical organizational records from current activity and from Reza's separate personal request.",
       sections: [
         {
