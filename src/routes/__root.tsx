@@ -109,6 +109,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+          <script data-goatcounter="https://rexinet.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
       </head>
       <body>
         {children}
