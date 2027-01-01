@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "From the Streets to Hope | Reza’s Story and Solidarity" },
       {
         property: "og:description",
-        content: "A bilingual, report-based record of SANA's community services in Mashhad, with careful historical labels and privacy safeguards.",
+        content: "A bilingual, report-based record of SENA's community services in Mashhad, with careful historical labels and privacy safeguards.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
