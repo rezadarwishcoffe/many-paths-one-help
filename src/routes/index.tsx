@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
         content:
           "A first-person story of rebuilding life, personal hardship and standing beside people experiencing homelessness.",
       },
-      { property: "og:title", content: "From the Streets, With Hope | SANA Services & Historical Record" },
+      { property: "og:title", content: "From the Streets to Hope | Reza’s Story and Solidarity" },
       {
         property: "og:description",
         content: "A bilingual, report-based record of SANA's community services in Mashhad, with careful historical labels and privacy safeguards.",
