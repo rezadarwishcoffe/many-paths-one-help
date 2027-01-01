@@ -4,11 +4,11 @@ import { HomePage } from "../components/home-page";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "From the Streets, With Hope | SANA Services & Historical Record" },
+      { title: "From the Streets to Hope | Reza’s Story and Solidarity" },
       {
         name: "description",
         content:
-          "Explore SANA's documented food, medical, shelter, recovery, marriage and financial-support history in English and Persian, with a clearly separate personal request.",
+          "A first-person story of rebuilding life, personal hardship and standing beside people experiencing homelessness.",
       },
       { property: "og:title", content: "From the Streets, With Hope | SANA Services & Historical Record" },
       {
