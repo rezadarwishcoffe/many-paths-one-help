@@ -18,17 +18,17 @@ export function HomePage() {
     <>
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">{localize(home.eyebrow)}</p>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl leading-[1.12] sm:text-6xl">{localize(home.title)}</h1>
-          <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{localize(home.intro)}</p>
-          <p className="mt-4 max-w-3xl border-s-2 border-accent ps-4 text-sm leading-7">{localize(home.scope)}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">{lang === "fa" ? "روایت رضا · مشهد" : "Reza’s story · Mashhad"}</p>
+          <h1 className="mt-5 max-w-4xl font-display text-4xl leading-[1.12] sm:text-6xl">{lang === "fa" ? "من از خیابان برگشته‌ام؛ هنوز به امید باور دارم" : "I found my way back from the streets. I still believe in hope."}</h1>
+          <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground sm:text-lg">{lang === "fa" ? "روزی خودم بی‌سرپناه بودم. آن روزها را پشت سر گذاشتم، اما فراموش نکردم. امروز می‌خواهم بی‌پرده از مسیر زندگی‌ام بگویم و راهی برای کمک به خودم و کسانی که هنوز شب را در خیابان می‌گذرانند باز کنم." : "I once experienced homelessness myself. I moved beyond those days, but I never forgot them. Today, I want to tell my story honestly and make room for support — for my family and for people who are still spending the night outside."}</p>
+          <p className="mt-4 max-w-3xl border-s-2 border-accent ps-4 text-sm leading-7">{lang === "fa" ? "اینجا هم روایت شخصی من را می‌خوانید و هم آرشیوی از فعالیت‌های تاریخی سنا را می‌بینید؛ این دو را روشن و صادقانه از هم جدا نگه می‌دارم." : "This site shares my personal story alongside an archive of SANA’s historical work. I keep those two things clear and distinct."}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild className="h-auto min-h-14 whitespace-normal">
               <Link
                 to={PAGE_PATHS.personal}
                 className="home-cta inline-flex min-h-14 items-center justify-center rounded-xl bg-primary px-5 py-3 text-center text-base font-extrabold text-primary-foreground shadow-raised hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                {lang === "fa" ? "چطور می‌توانم کمک کنم؟" : "How can I help?"}
+                {lang === "fa" ? "داستان من و راه‌های حمایت" : "My story and ways to help"}
                 <Arrow aria-hidden="true" className="ms-2 size-4" />
               </Link>
             </Button>
@@ -70,6 +70,30 @@ export function HomePage() {
             </p>
           </figcaption>
         </figure>
+      </section>
+
+      <section className="story-band px-5 py-10 sm:px-8 sm:py-14" aria-labelledby="reja-story-title">
+        <div className="mx-auto grid max-w-7xl gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+          <article className="story-card rounded-[1.7rem] p-6 sm:p-9">
+            <p className="text-sm font-bold text-primary">{lang === "fa" ? "از خیابان تا امید" : "From the streets to hope"}</p>
+            <h2 id="reja-story-title" className="mt-3 font-display text-3xl leading-tight sm:text-4xl">{lang === "fa" ? "این فقط یک درخواست کمک نیست؛ بخشی از زندگی من است." : "This is more than a request for help. It is part of my life."}</h2>
+            <p className="mt-5 text-base leading-8 text-secondary-foreground">{lang === "fa" ? "من طعم بی‌پناهی را از نزدیک می‌شناسم. در سال ۱۳۹۶، پس از عبور از آن روزها، سنا را برای ایستادن کنار آدم‌هایی بنا کردم که هنوز در خیابان زندگی می‌کردند. سال‌ها بی‌مزد کار کردم، چون باور داشتم هیچ‌کس نباید در سخت‌ترین روزهایش تنها بماند." : "I know homelessness from the inside. In 2017, after finding my way back, I helped establish SANA to stand beside people still living on the streets. I gave years of unpaid work because I believed no one should have to face their hardest days alone."}</p>
+            <p className="mt-4 text-base leading-8 text-secondary-foreground">{lang === "fa" ? "بعدتر قهوه‌فروشی درویش را راه انداختم و برای ساختن زندگی دوباره تلاش کردم. امروز خودم و خانواده‌ام با فشار مالی جدی روبه‌رو هستیم؛ اما آن تجربه قدیمی هنوز به من یادآوری می‌کند که امید وقتی معنا دارد که آن را با هم قسمت کنیم." : "Later, I opened Darvish Coffee and worked to build a life again. Today, my family and I are facing serious financial pressure. But those earlier years still remind me that hope matters most when we share it."}</p>
+            <Link to={PAGE_PATHS.personal} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-bold text-primary-foreground shadow-raised hover:bg-primary/90">
+              {lang === "fa" ? "بیشتر درباره مسیرم بخوانید" : "Read the full story"}
+              <Arrow aria-hidden="true" className="size-4" />
+            </Link>
+          </article>
+          <aside className="story-urgent rounded-[1.7rem] p-6 sm:p-9" aria-labelledby="urgent-title">
+            <div className="flex items-center gap-2 text-sm font-bold"><HandHeart aria-hidden="true" className="size-5" />{lang === "fa" ? "نیاز امروز" : "What is happening now"}</div>
+            <h2 id="urgent-title" className="mt-3 font-display text-3xl">{lang === "fa" ? "این روزها به همراهی نیاز دارم." : "I need support through a difficult period."}</h2>
+            <p className="mt-4 text-sm leading-8">{lang === "fa" ? "اجاره‌های عقب‌افتاده و افت شدید درآمد، زندگی و قهوه‌فروشی‌ام را در معرض از دست رفتن قرار داده است. بهاره هم در کنار من با فشارهای این روزها و نیازهای درمانی روبه‌روست. کمک در این مرحله می‌تواند برای حفظ سرپناه، ادامه زندگی و رسیدگی به نیازهای ضروری به کار بیاید." : "Overdue rent and a sharp drop in income have put both my home and coffee shop at risk. Bahareh is facing the strain of this period with me, including important care needs. Support at this point can help us protect our shelter, keep going and address essential needs."}</p>
+            <p className="mt-4 text-sm leading-8">{lang === "fa" ? "در عین حال، با رسیدن زمستان نمی‌توانم آدم‌هایی را فراموش کنم که شب‌های سرد را بی‌سرپناه می‌گذرانند. برای همین، در صفحه حمایت می‌توانید هدف کمک خود را مشخص کنید." : "And as winter arrives, I cannot forget people who are spending cold nights without shelter. On the support page, you can tell me which purpose you want your help to serve."}</p>
+            <Link to={PAGE_PATHS.personal} className="mt-7 inline-flex min-h-12 items-center justify-center rounded-xl border border-current px-5 py-3 font-bold hover:bg-white/10">
+              {lang === "fa" ? "دیدن دو مسیر حمایت" : "See the two ways to help"}
+            </Link>
+          </aside>
+        </div>
       </section>
 
       <PhotoGallery compact />
